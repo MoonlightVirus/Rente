@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Rente | My Dashboard</title>
+        <meta charset="UTF-8">
+
+        <link rel="stylesheet" href="../../css/dashboard.css">
+        <link rel="stylesheet" href="../../css/global-style.css">
+    </head>
+
+    <body>
+        <!--
+        <nav>
+            <a href="index.html" class="logo">
+                <span class="sprite sprite-logo"></span>
+                <span class="logo-text">Rente</span>
+            </a>
+
+            <form class="search-bar">
+                <label for="search-input" class="search-label">Search</label>
+                <input type="search" id="search-input" placeholder="Search for an item">
+                <button type="submit">
+                    <span class="sprite sprite-search"></span>
+                    <span class="icon-text">Search</span>
+                </button>
+            </form>
+
+            <ul class="nav-icons">
+                <li>
+                    <a href="community.html" title="Community">
+                        <span class="sprite sprite-community"></span>
+                        <span class="icon-text">Community</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="cart.html" title="Cart">
+                        <span class="sprite sprite-cart"></span>
+                        <span class="icon-text">Cart</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" title="Settings">
+                        <span class="sprite sprite-settings"></span>
+                        <span class="icon-text">Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="profile.html" title="Profile">
+                        <span class="sprite sprite-profile"></span>
+                        <span class="icon-text">Profile</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        -->
+    
+    <main>
+        <div class="welcome-dash">
+            <h1 id="welcome-title">Welcome back, Juan!</h1>
+            <p>You currently have 4 active items rented. Remember to return the items on time to maintain your 4.7 trust rating</p>
+        </div>
+
+        <div class="dash-header">
+            <h2>My Dashboard</h2>
+            <div class="toggle-group view-toggle">
+                <button type="button" class="toggle-btn active">Listed</button>
+                <button type="button" class="toggle-btn">Rented</button>
+            </div>
+        </div>
+
+        <section>
+            <h3>Summary</h3>
+
+            <div class="summary-grid">
+                <div id="nums">
+                    <div class="num-card">
+                        <p>4</p>
+                        <p>ITEMS OUT FOR RENT</p>
+                    </div>
+                    <div class="num-card">
+                        <p>PHP 2004.05</p>
+                        <p>TOTAL PROFIT</p>
+                    </div>
+                    <div class="num-card">
+                        <p>4</p>
+                        <p>PENDING REQUESTS</p>
+                    </div>
+                </div>
+
+                <div id="profit-chart">
+                    <div class="chart-hdr">
+                        <p>RENTAL EARNINGS</p>
+                        <div class="toggle-group">
+                            <button type="button" class="toggle-btn active">Yearly</button>
+                            <button type="button" class="toggle-btn">Monthly</button>
+                        </div>                        
+                    </div>
+
+                     <div class ="chart-body">
+                        <p>chart goes here</p>
+                    </div>
+                </div>
+
+                <div id="most-rented-chart">
+                     <div class="chart-hdr">
+                        <p>MOST RENTED ITEMS</p>
+                        <div class="toggle-group">
+                            <button type="button" class="toggle-btn active">Yearly</button>
+                            <button type="button" class="toggle-btn">Monthly</button>
+                        </div>
+                    </div>
+                    <div class ="chart-body">
+                        <p>chart goes here</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Current Items Rented Out</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ITEM DETAILS</th>
+                        <th>ITEM ID</th>
+                        <th>RENTAL FEE</th>
+                        <th>BORROWER</th>
+                        <th>RENTAL PERIOD</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>DJI OSMO Pocket</td>
+                        <td>131232313</td>
+                        <td>230.00</td>
+                        <td>Coco Martin</td>
+                        <td>10/12/2026 - 11/12/2026</td>
+                        <td><span class="status rented">RENTED</span></td>
+                    </tr>
+                    <tr>
+                        <td>DJI OSMO Pocket</td>
+                        <td>131232313</td>
+                        <td>230.00</td>
+                        <td>Coco Martin</td>
+                        <td>10/12/2026 - 11/12/2026</td>
+                        <td><span class="status rented">RENTED</span></td>
+                    </tr>
+                    <tr>
+                        <td>DJI OSMO Pocket</td>
+                        <td>131232313</td>
+                        <td>230.00</td>
+                        <td>Coco Martin</td>
+                        <td>10/12/2026 - 11/12/2026</td>
+                        <td><span class="status rented">RENTED</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Record and Trust Standing Metrics</h2>
+            <div id="metrics">
+                <div id="rating" class="metric-card">
+                    <p>SAFETY AND TRUST SCORE</p>
+                    <p class="score">
+                        <span id="score-val">4.8</span>
+                        <span id="score-max">/5</span>
+                    </p>
+
+                    <p class="stars">
+                        <span class="sprite sprite-star"></span>
+                        <span class="sprite sprite-star"></span>
+                        <span class="sprite sprite-star"></span>
+                        <span class="sprite half-star"></span>
+                        <span class="sprite empty-star"></span>
+                    </p>
+
+                    <p id="rating-count">Based on 70 ratings</p>
+
+                    <p id="verification">
+                        <span class="verification-label">Identity Verification</span>
+                        <span class="badge tier-3">Tier-3 Verified</span>
+                    </p>
+                </div>
+
+
+                <div id="renter-metrics" class="metric-card">
+                    <h3>RENTER METRICS</h3>
+
+                    <div class="meter-row">
+                        <p class="meter-label">On-Time Return Rate</p>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="on-time-fill"></div>
+                        </div>
+                        <span class="meter-value">75%</span>
+                    </div>
+
+                    <div class="meter-row">
+                        <p class="meter-label">Item Care Score</p>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="care-score-fill"></div>
+                        </div>
+                        <span class="meter-value">100%</span>
+                    </div>
+
+                    <div class="metric-stats">
+                        <div>
+                            <p>Completed Borrows</p>
+                            <p>48</p>
+                        </div>
+                        <div>
+                            <p>Deposit Refunded</p>
+                            <p>100%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+        
+
+
+    </body>
+</html>
