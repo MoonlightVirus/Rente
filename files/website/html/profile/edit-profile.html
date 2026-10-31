@@ -1,0 +1,345 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your Rente profile information.">
+    <title>Edit Profile | Rente</title>
+
+    <!-- Shared styles are maintained in the global stylesheet. -->
+    <link rel="stylesheet" href="../../css/global-style.css">
+    <link rel="stylesheet" href="../../css/profile.css">
+</head>
+<body>
+    <!-- Global site header -->
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="site-header__brand" href="../index.html" aria-label="Rente home">
+                <img src="../../assets/images/rente-logo.png" alt="Rente">
+            </a>
+
+            <form class="site-search" action="../marketplace/marketplace.html" method="get" role="search">
+                <label class="visually-hidden" for="site-search-input">Search for an item</label>
+                <input
+                    class="site-search__input"
+                    id="site-search-input"
+                    name="search"
+                    type="search"
+                    placeholder="Search for an item"
+                >
+                <button class="site-search__button" type="submit" aria-label="Search">
+                    <span class="icon icon-search" aria-hidden="true"></span>
+                </button>
+            </form>
+
+            <nav class="site-header__actions" aria-label="Main navigation">
+                <a class="site-header__action" href="../dashboard/dashboard-lister.html" aria-label="Dashboard">
+                    <span class="icon icon-dashboard" aria-hidden="true"></span>
+                </a>
+                <a class="site-header__action" href="../marketplace/marketplace.html" aria-label="Marketplace cart">
+                    <span class="icon icon-cart" aria-hidden="true"></span>
+                </a>
+                <a class="site-header__action" href="../profile/edit-profile.html" aria-label="Settings">
+                    <span class="icon icon-settings" aria-hidden="true"></span>
+                </a>
+                <a class="site-header__action" href="../profile/edit-profile.html" aria-label="Account">
+                    <span class="icon icon-user" aria-hidden="true"></span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="profile-page">
+        <div class="profile-page__layout">
+
+            <!-- Profile overview card -->
+            <aside class="profile-summary" aria-labelledby="profile-display-name">
+                <div class="profile-summary__cover">
+                    <img
+                        class="profile-summary__cover-image"
+                        src="../../assets/images/profile-cover-placeholder.jpg"
+                        alt=""
+                    >
+                    <div class="profile-summary__avatar-wrap">
+                        <img
+                            class="profile-summary__avatar"
+                            src="../../assets/images/profile-picture-placeholder.jpg"
+                            alt="Profile picture"
+                        >
+                    </div>
+                </div>
+
+                <div class="profile-summary__content">
+                    <div class="profile-summary__identity">
+                        <h1 class="profile-summary__name" id="profile-display-name">
+                            Juan De La Cruz
+                            <span class="icon icon-verified" aria-label="Verified account"></span>
+                        </h1>
+                        <p class="profile-summary__username">@JuanDeLaCruz</p>
+                    </div>
+
+                    <section class="profile-rating" aria-label="Renter rating">
+                        <h2 class="profile-rating__label">Rating</h2>
+                        <div class="profile-rating__stars" aria-label="4.7 out of 5 stars">
+                            <span class="icon icon-star-filled" aria-hidden="true"></span>
+                            <span class="icon icon-star-filled" aria-hidden="true"></span>
+                            <span class="icon icon-star-filled" aria-hidden="true"></span>
+                            <span class="icon icon-star-filled" aria-hidden="true"></span>
+                            <span class="icon icon-star-outline" aria-hidden="true"></span>
+                        </div>
+                        <p class="profile-rating__score">4.7</p>
+                        <p class="profile-rating__reviews">128 Reviews</p>
+                    </section>
+
+                    <div class="profile-summary__stats">
+                        <a class="profile-stat" href="history-profile.html">
+                            <strong class="profile-stat__count">200</strong>
+                            <span class="profile-stat__label">Followers</span>
+                        </a>
+                        <a class="profile-stat" href="listings-profile.html">
+                            <strong class="profile-stat__count">200</strong>
+                            <span class="profile-stat__label">Following</span>
+                        </a>
+                    </div>
+
+                    <section class="profile-about" aria-labelledby="profile-about-heading">
+                        <h2 class="profile-section-title" id="profile-about-heading">About me</h2>
+                        <p class="profile-about__text">
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                            eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                            Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+                        </p>
+                        <a class="profile-about__more" href="#">Read More</a>
+                    </section>
+
+                    <div class="trust-status">
+                        <span class="trust-status__label">Trusted Renter</span>
+                        <span class="trust-status__description">Account verification status</span>
+                    </div>
+
+                    <section class="account-details" aria-labelledby="account-details-heading">
+                        <h2 class="profile-section-title" id="account-details-heading">Account Details</h2>
+                        <ul class="account-details__list">
+                            <li class="account-details__item">
+                                <span class="icon icon-calendar" aria-hidden="true"></span>
+                                <span>Joined October 19, 2026</span>
+                            </li>
+                            <li class="account-details__item">
+                                <span class="icon icon-location" aria-hidden="true"></span>
+                                <span>Sta. Rosa, Philippines</span>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </aside>
+
+            <!-- Profile editing panel -->
+            <section class="profile-editor" aria-label="Profile settings">
+                <nav class="profile-tabs" aria-label="Profile sections">
+                    <a class="profile-tabs__tab is-active" href="edit-profile.html" aria-current="page">
+                        Profile
+                    </a>
+                    <a class="profile-tabs__tab" href="history-profile.html">History</a>
+                    <a class="profile-tabs__tab" href="listings-profile.html">Listings</a>
+                </nav>
+
+                <form class="edit-profile-form" action="#" method="post" enctype="multipart/form-data">
+                    <h2 class="edit-profile-form__title">Edit Profile</h2>
+
+                    <!-- Basic profile information -->
+                    <section class="form-section" aria-labelledby="profile-information-heading">
+                        <h3 class="visually-hidden" id="profile-information-heading">Profile Information</h3>
+
+                        <div class="form-row form-row--profile">
+                            <div class="form-field form-field--profile-picture">
+                                <span class="form-field__label">Profile Picture</span>
+                                <label class="profile-picture-upload" for="profile-picture">
+                                    <img
+                                        class="profile-picture-upload__preview"
+                                        src="../../assets/images/profile-picture-placeholder.jpg"
+                                        alt="Current profile picture preview"
+                                    >
+                                    <span class="profile-picture-upload__overlay">
+                                        <span class="icon icon-camera" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Choose a profile picture</span>
+                                    </span>
+                                </label>
+                                <input
+                                    class="visually-hidden"
+                                    id="profile-picture"
+                                    name="profile_picture"
+                                    type="file"
+                                    accept="image/*"
+                                >
+                                <span class="form-field__hint">185 × 185</span>
+                            </div>
+
+                            <div class="form-field form-field--profile-details">
+                                <div class="form-field">
+                                    <label class="form-field__label" for="username">Username</label>
+                                    <div class="input-with-action">
+                                        <input
+                                            class="form-control"
+                                            id="username"
+                                            name="username"
+                                            type="text"
+                                            value="Juan De La Cruz"
+                                            autocomplete="username"
+                                        >
+                                        <button class="input-with-action__button" type="button" aria-label="Edit username">
+                                            <span class="icon icon-edit" aria-hidden="true"></span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-field">
+                                    <label class="form-field__label" for="display-name">Display Name</label>
+                                    <div class="input-with-action">
+                                        <input
+                                            class="form-control"
+                                            id="display-name"
+                                            name="display_name"
+                                            type="text"
+                                            value="Juanitos"
+                                            autocomplete="name"
+                                        >
+                                        <button class="input-with-action__button" type="button" aria-label="Edit display name">
+                                            <span class="icon icon-edit" aria-hidden="true"></span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="visually-hidden" for="bio">About me</label>
+                            <textarea
+                                class="form-control form-control--textarea"
+                                id="bio"
+                                name="bio"
+                                rows="4"
+                                maxlength="500"
+                            >Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</textarea>
+                        </div>
+
+                        <div class="form-row form-row--two-columns">
+                            <div class="form-field">
+                                <label class="form-field__label" for="country">Country</label>
+                                <div class="input-with-action">
+                                    <input class="form-control" id="country" name="country" type="text" value="Philippines">
+                                    <button class="input-with-action__button" type="button" aria-label="Edit country">
+                                        <span class="icon icon-edit" aria-hidden="true"></span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-field">
+                                <label class="form-field__label" for="city">City</label>
+                                <div class="input-with-action">
+                                    <input class="form-control" id="city" name="city" type="text" value="Sta. Rosa">
+                                    <button class="input-with-action__button" type="button" aria-label="Edit city">
+                                        <span class="icon icon-edit" aria-hidden="true"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Lister information -->
+                    <section class="form-section" aria-labelledby="lister-details-heading">
+                        <h3 class="form-section__title" id="lister-details-heading">Lister Details</h3>
+
+                        <div class="form-field">
+                            <label class="form-field__label" for="lister-name">Lister Name</label>
+                            <div class="input-with-action">
+                                <input class="form-control" id="lister-name" name="lister_name" type="text" value="Juanitos Rentals">
+                                <button class="input-with-action__button" type="button" aria-label="Edit lister name">
+                                    <span class="icon icon-edit" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-field__label" for="website">Website</label>
+                            <div class="input-with-action">
+                                <input class="form-control" id="website" name="website" type="url" value="JuanDeLaCruz.com.ph">
+                                <button class="input-with-action__button" type="button" aria-label="Edit website">
+                                    <span class="icon icon-edit" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-field__label" for="address">Address</label>
+                            <div class="input-with-action">
+                                <input class="form-control" id="address" name="address" type="text" value="Brgy. Malamig, Sta. Rosa, Laguna, Philippines">
+                                <button class="input-with-action__button" type="button" aria-label="Edit address">
+                                    <span class="icon icon-edit" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Private account information -->
+                    <section class="form-section" aria-labelledby="private-details-heading">
+                        <h3 class="form-section__title" id="private-details-heading">Private Details</h3>
+
+                        <div class="form-field">
+                            <label class="form-field__label" for="email">Email</label>
+                            <div class="input-with-action">
+                                <input
+                                    class="form-control"
+                                    id="email"
+                                    name="email"
+                                    type="email"
+                                    value="JuanDeLaCruz@gmail.com"
+                                    autocomplete="email"
+                                >
+                                <button class="input-with-action__button" type="button" aria-label="Edit email">
+                                    <span class="icon icon-edit" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-field__label" for="phone">Phone Number</label>
+                            <div class="input-with-action">
+                                <input
+                                    class="form-control"
+                                    id="phone"
+                                    name="phone"
+                                    type="tel"
+                                    value="+631234567890"
+                                    autocomplete="tel"
+                                >
+                                <button class="input-with-action__button" type="button" aria-label="Edit phone number">
+                                    <span class="icon icon-edit" aria-hidden="true"></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-field__label" for="password">Password</label>
+                            <div class="input-with-action input-with-action--password">
+                                <input
+                                    class="form-control"
+                                    id="password"
+                                    name="password"
+                                    type="password"
+                                    value="placeholder-password"
+                                    autocomplete="new-password"
+                                >
+                                <a class="button button--small" href="#" aria-label="Change password">Change Password</a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="edit-profile-form__actions">
+                        <button class="button button--text" type="reset">Cancel</button>
+                        <button class="button button--primary" type="submit">Save Changes</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

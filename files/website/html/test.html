@@ -2,20 +2,22 @@
 <html>
 <head>
     <title>BrandBook Example</title>
-    <link rel="preload" href="files/assets/fonts/Mont-HeavyDEMO.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-    <link rel="preload" href="files/assets/fonts/HelveticaNowDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
-    <link rel="preload" href="files/assets/fonts/FreeSans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <!-- Preload Fonts with Corrected Relative Paths -->
+    <link rel="preload" href="../../assets/fonts/Mont-HeavyDEMO.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/HelveticaNowDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="../../assets/fonts/FreeSans.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    
     <style>
         body {
             margin: 5px;
             padding: 5px;
-            background-color: #f4f4f4;
+            background-color: #1b0f0f;
         }
 
         @font-face {
             font-family: 'Mont Heavy DEMO';
-            src: url('files/assets/fonts/Mont-HeavyDEMO.woff2') format('woff2'),
-                url('files/assets/fonts/Mont-HeavyDEMO.woff') format('woff');
+            src: url('../../assets/fonts/Mont-HeavyDEMO.woff2') format('woff2'),
+                url('../../assets/fonts/Mont-HeavyDEMO.woff') format('woff');
             font-weight: 800;
             font-style: normal;
             font-display: swap;
@@ -23,8 +25,8 @@
 
         @font-face {
             font-family: 'HelveticaNowDisplay';
-            src: url('files/assets/fonts/HelveticaNowDisplay-Regular.woff2') format('woff2'),
-                url('files/assets/fonts/HelveticaNowDisplay-Regular.woff') format('woff');
+            src: url('../../assets/fonts/HelveticaNowDisplay-Regular.woff2') format('woff2'),
+                url('../../assets/fonts/HelveticaNowDisplay-Regular.woff') format('woff');
             font-weight: normal;
             font-style: normal;
             font-display: swap;
@@ -32,31 +34,32 @@
 
         @font-face {
             font-family: 'FreeSans';
-            src: url('files/assets/fonts/FreeSans.woff2') format('woff2'),
-                url('FreeSans.woff') format('woff');
+            src: url('../../assets/fonts/FreeSans.woff2') format('woff2'),
+                url('../../assets/fonts/FreeSans.woff') format('woff');
             font-weight: 500;
             font-style: normal;
             font-display: swap;
         }
 
-        .H3Example {
-            font-family: 'FreeSans', sans-serif;
-            font-weight: 500;
-        }
+        .H3Example { font-family: 'FreeSans', sans-serif; font-weight: 500; }
+        .H2Example { font-family: 'HelveticaNowDisplay', sans-serif; font-weight: normal; }
+        .H1Header { font-family: 'Mont Heavy DEMO', sans-serif; font-weight: 800; }
 
-        .H2Example {
-            font-family: 'HelveticaNowDisplay', sans-serif;
-            font-weight: normal;
+        /* Icon Sprite Definition */
+        .icon {
+            width: 92px;
+            height: 92px;
+            background-image: url('../../assets/images/icons/RENTE-SPRITESHEET-WHITE.png');
+            background-repeat: no-repeat;
+            background-position: calc(var(--col, 0) * -98px) calc(var(--row, 0) * -98px);
+            display: inline-block;
         }
-
-        .H1Header {
-            font-family: 'Mont Heavy DEMO', sans-serif;
-            font-weight: 800;
-        }
-
     </style>
 </head>
 <body>
+
+<div class="icon"></div>
+
 <div class="H1Header">
     <h1 style="color: #421800"> Mont Heavy </h1>
     <h1> Heading 1 </h1>
@@ -113,6 +116,8 @@
     <h4> ABCDEFGHIJKLMNOPQRSTUVWXYZ </h4>
     <h4> abcdefghijklmnopqrstuvwxyz </h4>
 </div>
+
+
 
 </body>
 </html>
