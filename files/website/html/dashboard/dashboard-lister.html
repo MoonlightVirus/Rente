@@ -9,51 +9,44 @@
         <link rel="stylesheet" href="../../css/global-style.css">
     </head>
 
-    <body>
-        <!--
-        <nav>
-            <a href="index.html" class="logo">
-                <span class="sprite sprite-logo"></span>
-                <span class="logo-text">Rente</span>
-            </a>
+    <body id="dashbody">
+       <!-- Global site header -->
+        <header class="site-header">
+            <div class="site-header__inner">
+                <a class="site-header__brand" href="../index.html" aria-label="Rente home">
+                    <img src="../../assets/images/icons/RENTE-LOGO.png" alt="Rente">
+                </a>
 
-            <form class="search-bar">
-                <label for="search-input" class="search-label">Search</label>
-                <input type="search" id="search-input" placeholder="Search for an item">
-                <button type="submit">
-                    <span class="sprite sprite-search"></span>
-                    <span class="icon-text">Search</span>
-                </button>
-            </form>
+                <form class="site-search" action="../marketplace/marketplace.html" method="get" role="search">
+                    <label class="visually-hidden" for="site-search-input">Search for an item</label>
+                    <input
+                        class="site-search__input"
+                        id="site-search-input"
+                        name="search"
+                        type="search"
+                        placeholder="Search for an item"
+                    >
+                    <button class="site-search__button" type="submit" aria-label="Search">
+                        <span class="icon icon-search" aria-hidden="true"></span>
+                    </button>
+                </form>
 
-            <ul class="nav-icons">
-                <li>
-                    <a href="community.html" title="Community">
-                        <span class="sprite sprite-community"></span>
-                        <span class="icon-text">Community</span>
+                <nav class="site-header__actions" aria-label="Main navigation">
+                    <a class="site-header__action" href="../dashboard/dashboard-lister.html" aria-label="Dashboard">
+                        <span class="icon icon-dashboard" aria-hidden="true"></span>
                     </a>
-                </li>
-                <li>
-                    <a href="cart.html" title="Cart">
-                        <span class="sprite sprite-cart"></span>
-                        <span class="icon-text">Cart</span>
+                    <a class="site-header__action" href="../marketplace/marketplace.html" aria-label="Marketplace cart">
+                        <span class="icon icon-cart" aria-hidden="true"></span>
                     </a>
-                </li>
-                <li>
-                    <a href="settings.html" title="Settings">
-                        <span class="sprite sprite-settings"></span>
-                        <span class="icon-text">Settings</span>
+                    <a class="site-header__action" href="../profile/edit-profile.html" aria-label="Settings">
+                        <span class="icon icon-settings" aria-hidden="true"></span>
                     </a>
-                </li>
-                <li>
-                    <a href="profile.html" title="Profile">
-                        <span class="sprite sprite-profile"></span>
-                        <span class="icon-text">Profile</span>
+                    <a class="site-header__action" href="../profile/edit-profile.html" aria-label="Account">
+                        <span class="icon icon-user" aria-hidden="true"></span>
                     </a>
-                </li>
-            </ul>
-        </nav>
-        -->
+                </nav>
+            </div>
+        </header>
     
     <main>
         <div class="welcome-dash">
@@ -120,45 +113,103 @@
 
         <section>
             <h2>Current Items Rented Out</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ITEM DETAILS</th>
-                        <th>ITEM ID</th>
-                        <th>RENTAL FEE</th>
-                        <th>BORROWER</th>
-                        <th>RENTAL PERIOD</th>
-                        <th>STATUS</th>
-                    </tr>
-                </thead>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ITEM DETAILS</th>
+                            <th>ITEM ID</th>
+                            <th>RENTAL FEE</th>
+                            <th>BORROWER</th>
+                            <th>RENTAL PERIOD</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
 
-                <tbody>
-                    <tr>
-                        <td>DJI OSMO Pocket</td>
-                        <td>131232313</td>
-                        <td>230.00</td>
-                        <td>Coco Martin</td>
-                        <td>10/12/2026 - 11/12/2026</td>
-                        <td><span class="status rented">RENTED</span></td>
-                    </tr>
-                    <tr>
-                        <td>DJI OSMO Pocket</td>
-                        <td>131232313</td>
-                        <td>230.00</td>
-                        <td>Coco Martin</td>
-                        <td>10/12/2026 - 11/12/2026</td>
-                        <td><span class="status rented">RENTED</span></td>
-                    </tr>
-                    <tr>
-                        <td>DJI OSMO Pocket</td>
-                        <td>131232313</td>
-                        <td>230.00</td>
-                        <td>Coco Martin</td>
-                        <td>10/12/2026 - 11/12/2026</td>
-                        <td><span class="status rented">RENTED</span></td>
-                    </tr>
-                </tbody>
-            </table>
+                    <tbody>
+                        <tr>
+                            <td>DJI OSMO Pocket 3</td>
+                            <td>131232313</td>
+                            <td>230.00</td>
+                            <td>Coco Martin</td>
+                            <td>25/10/2026 - 05/11/2026</td>
+                            <td><span class="status rented">RENTED</span></td>
+                        </tr>
+                        <tr>
+                            <td>Infinity Potty Trainer</td>
+                            <td>131232314</td>
+                            <td>100.00</td>
+                            <td>Patrick Star</td>
+                            <td>10/10/2026 - 24/10/2026</td>
+                            <td><span class="status overdue">OVERDUE</span></td>
+                        </tr>
+                        <tr>
+                            <td>E-Bike</td>
+                            <td>131232315</td>
+                            <td>550.00</td>
+                            <td>John Doe</td>
+                            <td>28/10/2026 - 04/11/2026</td>
+                            <td><span class="status in-transit">IN TRANSIT</span></td>
+                        </tr>
+                        <tr>
+                            <td>Baby Stroller</td>
+                            <td>131232316</td>
+                            <td>180.00</td>
+                            <td>Maria Santos</td>
+                            <td>20/10/2026 - 03/11/2026</td>
+                            <td><span class="status rented">RENTED</span></td>
+                        </tr>
+                        <tr>
+                            <td>Ring Light</td>
+                            <td>131232317</td>
+                            <td>90.00</td>
+                            <td>Jose Rizal</td>
+                            <td>15/10/2026 - 28/10/2026</td>
+                            <td><span class="status overdue">OVERDUE</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bluetooth Speaker</td>
+                            <td>131232318</td>
+                            <td>120.00</td>
+                            <td>Ana Reyes</td>
+                            <td>29/10/2026 - 08/11/2026</td>
+                            <td><span class="status rented">RENTED</span></td>
+                        </tr>
+                        <tr>
+                            <td>Hair Dryer</td>
+                            <td>131232319</td>
+                            <td>60.00</td>
+                            <td>Liza Soberano</td>
+                            <td>01/11/2026 - 05/11/2026</td>
+                            <td><span class="status in-transit">IN TRANSIT</span></td>
+                        </tr>
+                        <tr>
+                            <td>Camping Tent (4-person)</td>
+                            <td>131232320</td>
+                            <td>320.00</td>
+                            <td>Miguel Cruz</td>
+                            <td>22/10/2026 - 02/11/2026</td>
+                            <td><span class="status rented">RENTED</span></td>
+                        </tr>
+                        <tr>
+                            <td>Portable Projector</td>
+                            <td>131232321</td>
+                            <td>410.00</td>
+                            <td>Carla Dizon</td>
+                            <td>05/10/2026 - 19/10/2026</td>
+                            <td><span class="status overdue">OVERDUE</span></td>
+                        </tr>
+                        <tr>
+                            <td>Electric Drill Set</td>
+                            <td>131232322</td>
+                            <td>150.00</td>
+                            <td>Ramon Bautista</td>
+                            <td>30/10/2026 - 06/11/2026</td>
+                            <td><span class="status rented">RENTED</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section>
@@ -171,13 +222,13 @@
                         <span id="score-max">/5</span>
                     </p>
 
-                    <p class="stars">
-                        <span class="sprite sprite-star"></span>
-                        <span class="sprite sprite-star"></span>
-                        <span class="sprite sprite-star"></span>
-                        <span class="sprite half-star"></span>
-                        <span class="sprite empty-star"></span>
-                    </p>
+                    <div class="profile-rating__stars">
+                        <span class="icon icon-star-filled"></span>
+                        <span class="icon icon-star-filled"></span>
+                        <span class="icon icon-star-filled"></span>
+                        <span class="icon icon-star-half"></span>
+                        <span class="icon icon-star-outline"></span>
+                    </div>
 
                     <p id="rating-count">Based on 70 ratings</p>
 
