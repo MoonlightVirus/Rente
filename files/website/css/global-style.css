@@ -47,7 +47,6 @@ button, input, textarea, select {
     font-family: inherit;
 }
 
-/* ---------- Shared icon sprite ---------- */
 
 .icon {
     --icon-sheet: url("../../assets/images/icons/RENTE-SPRITESHEET-ORANGE.png");

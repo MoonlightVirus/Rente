@@ -6,7 +6,7 @@
     --statgreen: #159e1e;
     --statred: #c23030;
     --statblue: #285EA4;
-    --stroke:#b8b8b8;
+    --stroke:#ece3dc;
     --radius: 12px;
     --shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
@@ -49,7 +49,6 @@ button {
     font-family: inherit;
 }
 
-/* Welcome and dashboard header */
 .welcome-dash {
     padding: 28px 32px;
     color: #ffffff;
@@ -129,7 +128,7 @@ button {
 #most-rented-chart,
 .metric-card {
     background: var(--card-bg);
-    border: 1px solid var(--line);
+    border: 1px solid var(--stroke);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
 }
@@ -185,17 +184,14 @@ button {
     color: var(--muted);
 }
  
- 
-/* ---------- 7. Table ---------- */
 
-/* ---------- 7. Table ---------- */
 
 .table-wrap {
     max-height: 340px;
     overflow-y: auto;
     overflow-x: hidden;
     background: #ffffff;
-    border: 1px solid var(--line);
+    border: 1px solid var(--stroke);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
 }
@@ -222,7 +218,7 @@ th {
 
 td {
     padding: 14px 16px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--stroke);
 }
 
 th, td {
@@ -248,8 +244,7 @@ td:first-child {
 .status.overdue    { background: var(--statred); }
 .status.in-transit { background: var(--statblue); }
  
- 
-/* ---------- 8. Record and trust metrics ---------- */
+
  
 #metrics {
     display: grid;
@@ -261,7 +256,6 @@ td:first-child {
     padding: 18px 20px;
 }
  
-/* Safety & trust score card */
 #rating {
     display: flex;
     flex-direction: column;
@@ -335,7 +329,6 @@ td:first-child {
     background: var(--statgreen);
 }
  
-/* Renter metrics card */
 #renter-metrics h3 {
     margin-bottom: 14px;
 }
@@ -406,7 +399,6 @@ td:first-child {
 }
  
  
-/* ---------- 9. Responsive ---------- */
  
 @media (max-width: 900px) {
     .summary-grid {
@@ -445,8 +437,7 @@ td:first-child {
     #welcome-title {
         font-size: 22px;
     }
- 
-    /* let the table scroll sideways instead of squashing */
+
     table {
         display: block;
         overflow-x: auto;
