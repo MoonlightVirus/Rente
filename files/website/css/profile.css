@@ -18,7 +18,6 @@ body {
     flex-direction: row;
     align-items: start;
     justify-content: space-between;
-    background-color: #070707;
     width: 80%;
     height: 60em;
 }
@@ -32,6 +31,8 @@ body {
     border-radius: 1em;
     width: 30%;
     height: 80%;
+    border: 1px solid #8C8C8C;
+    box-shadow: 0px 5px 10px 2px rgba(0, 0, 0, 0.25);
 }
 
 .profile-edit {
@@ -75,33 +76,104 @@ body {
     justify-content: center;
     margin-top: 2em;
     width: 100%;
-    height: 20%;
+    height: 17%;
 }
 
 .nameMain {
     display: flex;
-    margin: 0px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    align-content: center;
-    gap: 0rem;
+    justify-content: center;   
+    align-items: center;  
     width: 100%;
     height: 30%;
-    background-color: pink;
+    margin-top: 32%;
+    margin-left: 4em;
 }
 
+.empty {
+    position: absolute;        
+    left: 20px;                
+    width: 24px;
+    height: 24px;
+}
 
 #icon-verified {
     background-position: -784px -294px;
-    margin-left: 0px;
-    background-color: yellow;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: -24px;
 }
 
 .profile-name {
-    background-color: red;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;       
 }
 
 .profile-username {
-    background-color: green;
+    font-weight: 300;
+    font-size: 1em;
+}
+
+.profile-rating {
+    font-weight: 800;
+    font-size: 1em;
+    position: relative;
+    top: 1em;
+    letter-spacing: 1px;
+}
+
+.star-rating {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;                 
+    width: auto;               
+    margin-top: -0.7em;         
+}
+
+.profile-ratingNumber {
+    font-weight: 800;
+    font-size: 1em;
+    position: relative;
+    margin-top: -1.8em;
+    letter-spacing: 1px;
+}
+
+.profile-numReviews {
+    font-weight: 300;
+    font-size: 12px;
+    position: relative;
+    letter-spacing: 0.5px;
+}
+
+#icon-star {
+    background-position: -98px -686px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -36px;
+    margin-right: -36px;
+    transform: scale(1.2);       
+}
+
+#icon-halfstar {
+    background-position: -196px -686px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -36px;
+    margin-right: -36px;
+    transform: scale(1.2);       
+}
+
+#icon-outlinestar {
+    background-position: -0px -686px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -36px;
+    margin-right: -36px;
+    transform: scale(1.2);        
 }
