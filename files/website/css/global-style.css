@@ -1,5 +1,6 @@
 
 :root {
+    /*colors*/
     --primary: #ff7918;
     --text: #421800;
     --muted: #826757;
@@ -11,6 +12,16 @@
     --stroke:#ece3dc;
     --radius: 12px;
     --shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    /* font weights */
+    --fweight-title: 900;
+    --fweight-sub: 600;
+    --fweight-para: 300;
+    /* font sizes */
+    --title: 2.5rem;
+    --h2:2rem;
+    --h3:1.5rem;
+    --para:1rem;
+    --capts:0.75rem;
 }
 
 * {

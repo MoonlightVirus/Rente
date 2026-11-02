@@ -20,7 +20,7 @@ body {
     justify-content: space-between;
     width: 80%;
     height: 100em;
-    color: #421800;
+    color: var(--text);
 }
 
 /* --- Profile Information CSS -- */
@@ -30,14 +30,14 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: start;
-    background-color: white;
+    background-color: var(--bg);
     border-radius: 1em;
     width: 30%;
     min-width: 300px;
     min-height: 55em;
     height: auto;
-    border: 1px solid #8C8C8C;
-    box-shadow: 0px 5px 10px 2px rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
     overflow: hidden;
     padding-bottom: 2em;
 }
@@ -49,7 +49,7 @@ body {
     background-image: url("../../assets/images/profile-cover-placeholder.jpg");
     background-size: cover;
     background-position: center;
-    border-radius: 1em 1em 0 0;
+    border-radius: var(--radius) var(--radius) 0 0;
     width: 100%;
     height: 13.5em;
 }
@@ -66,7 +66,7 @@ body {
     width: 8em;
     height: 8em;
     border-radius: 100%;
-    border: 4px solid white;
+    border: 4px solid var(--bg);
 }
 
 .nameContainer {
@@ -200,9 +200,9 @@ body {
     gap: 0.5em;
     padding: 12px;
     width: auto;
-    border: solid 1px #8C8C8C;
-    border-radius: 1em;
-    box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.25);
+    border: solid 1px var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
 
 .following {
@@ -213,9 +213,9 @@ body {
     gap: 0.5em;
     padding: 12px;
     width: auto;
-    border: solid 1px #8C8C8C;
-    border-radius: 1em;
-    box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.25);
+    border: solid 1px var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
 
 .follow-count {
@@ -244,7 +244,7 @@ body {
     justify-content: start;
     text-align: justify;
     font-weight: 500;
-    font-size: 14px;
+    font-size: var(--para);
     margin-top: 0.5em;
     width: 85%;
     word-break: break-word;
@@ -258,8 +258,8 @@ body {
     padding: 12px;            
     margin-top: 1em;         
     width: 85%;
-    border: solid 1px #8C8C8C;
-    border-radius: 1em;
+    border: solid 1px var(--stroke);
+    border-radius: var(--radius);
 }
 
 .verified-info {
@@ -358,10 +358,10 @@ body {
     justify-content: space-evenly;
     width: 100%;
     height: 4.5em;
-    background-color: #FEFEFE;
-    border: solid 1px #8C8C8C;
-    box-shadow: 0px 2px 1px 0px rgba(0, 0, 0, 0.25);
-    border-radius: 1em;
+    background-color: var(--bg);
+    border: solid 1px var(--stroke);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
     gap: 1em;
     margin-bottom: 2em;
 }
@@ -390,8 +390,8 @@ body {
 }
 
 #button-active {
-    background-color: #ff7918;
-    border: solid 1px black;
+    background-color: var(--primary);
+    border: solid 1px var(--stroke);
     box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.25);
     border-radius: 0.7em;
     color: #FEFEFE;
@@ -402,10 +402,10 @@ body {
     flex-direction: column;
     gap: 2em;
     width: 100%;
-    background-color: #FEFEFE;
-    border: solid 1px #8C8C8C;
-    box-shadow: 0px 2px 1px 0px rgba(0, 0, 0, 0.25);
-    border-radius: 1em;
+    background-color: var(--bg);
+    border: solid 1px var(--stroke);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
     padding: 2.5em;
 }
 
@@ -413,7 +413,7 @@ body {
     font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
     font-size: 1.8em;
     font-weight: 800;
-    color: #421800;
+    color: var(--text);
 }
 
 .profile-container-1 {
@@ -436,7 +436,7 @@ body {
     font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
     font-weight: 700;
     font-size: 1.1em;
-    color: #421800;
+    color: var(--text);
     margin-left: 12px;
 }
 
@@ -519,16 +519,16 @@ body {
     padding: 0.75em 3em 0.75em 1em;
     font-size: 1em;
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    color: #421800;
-    background-color: #FFFFFF;
-    border: 1px solid #8C8C8C;
-    border-radius: 0.6em;
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
     outline: none;
-    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow);
 }
 
 .username-input:focus {
-    border-color: #ff7918;
+    border-color: var(--primary);
 }
 
 #icon-edit {
@@ -554,7 +554,7 @@ body {
     font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
     font-size: 1.4em;
     font-weight: 800;
-    color: #421800;
+    color: var(--text);
     margin-top: 0.5em;
 }
 
@@ -564,17 +564,17 @@ body {
     padding: 0.75em 1em;
     font-size: 1em;
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    color: #421800;
-    background-color: #FFFFFF;
-    border: 1px solid #8C8C8C;
-    border-radius: 0.6em;
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
     outline: none;
     resize: vertical;
-    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow);
 }
 
 .about-input:focus {
-    border-color: #ff7918;
+    border-color: var(--primary);
 }
 
 .location-container {
@@ -592,19 +592,19 @@ body {
     position: absolute;
     right: 0.4em;
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    background-color: #ff7918;
+    background-color: var(--primary);
     color: #FEFEFE;
     border: none;
-    border-radius: 0.5em;
+    border-radius: var(--radius);
     padding: 0.6em 1em;
-    font-size: 0.85em;
-    font-weight: 700;
+    font-size: var(--para);
+    font-weight: var(--fweight-sub);
     cursor: pointer;
 }
 
 .change-password-btn:hover {
     background-color: rgba(245, 127, 32, 0.75);
-    color: #421800;
+    color: var(--text);
 }
 
 .form-actions {
@@ -621,7 +621,7 @@ body {
     background: transparent;
     border: none;
     padding: 0.75em 1em;
-    color: #421800;
+    color: var(--text);
     font-weight: 700;
     font-size: 1em;
     cursor: pointer;
@@ -629,18 +629,18 @@ body {
 
 .cancel-btn:hover {
     background: rgba(200, 200, 200, 0.25);
-    border-radius: 0.6em;
+    border-radius: var(--radius);
     padding: 0.75em 1em;
-    color: #421800;
+    color: var(--text);
     cursor: pointer;
 }
 
 .save-btn {
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    background-color: #ff7918;
-    color: #FEFEFE;
+    background-color: var(--primary);
+    color: var(--bg);
     border: none;
-    border-radius: 0.6em;
+    border-radius: var(--radius);
     padding: 0.75em 1.5em;
     font-weight: 700;
     font-size: 1em;
@@ -649,5 +649,5 @@ body {
 
 .save-btn:hover {
     background-color: rgba(245, 127, 32, 0.75);
-    color: #421800;
+    color: var(--text);
 }

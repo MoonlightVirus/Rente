@@ -38,7 +38,7 @@ button {
 
 .welcome-dash {
     padding: 28px 32px;
-    color: #ffffff;
+    color: var(--bg);
     background: var(--primary);
     border-radius: var(--radius);
 }
