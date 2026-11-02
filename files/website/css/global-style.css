@@ -61,7 +61,7 @@ html {
     font-display: swap;
 }
 
-body {
+body, p, a, li, span {
     font-family: "HelveticaNowDisplay", "FreeSans", Arial, sans-serif;
 }
 

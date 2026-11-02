@@ -1,0 +1,132 @@
+body {
+    background-color: var(--primary);
+    color: var(--text);
+    --bg-img: url("../../assets/images/market.png");
+
+    background-image: 
+        linear-gradient(to bottom, rgba(255, 102, 0, 0.85), rgba(249, 173, 112, 0.85)), 
+        var(--bg-img);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+#login-page{
+    display:grid;
+    align-items:center;
+    grid-template-columns: 1fr 460px;
+    min-height:100vh;
+    column-gap: 2rem;
+    width: min(1100px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+#login-logo{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+#login-logo img {
+    max-width:320px;
+    height:auto;
+    display:block;
+}
+
+#login-form{
+    display:flex;
+    box-sizing:border-box;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:1.25rem;
+    width:100%;
+    padding:3rem 2.5rem;
+    box-shadow:var(--shadow);
+    border:1px solid var(--stroke);
+    border-radius:var(--radius);
+    background-color:var(--bg);
+}
+
+form {
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+    width:100%;
+}
+
+form input {
+    width:100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    font-size: var(--para);
+    outline: none;
+    box-sizing: border-box;
+}
+
+#login-form a {
+    color:var(--primary);
+    text-decoration:none;
+    font-weight:var(--fweight-title);
+}
+
+#login-form #forgot-password {
+    font-size:var(--capts);
+    color:var(--text);
+    text-decoration:none;
+    display:flex;
+    justify-content:flex-end;
+    width:100%;
+    margin-top: -0.25rem;
+}
+
+a, p {
+    font-size:var(--para);
+    margin:0;
+    
+}
+
+.login-btn {
+    width: 100%;
+    background-color: var(--primary);
+    color: var(--bg);
+    border: none;
+    padding:0.85rem;
+    font-size: var(--para);
+    font-weight: var(--fweight-sub);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    border-radius: var(--radius);
+
+}
+
+#google-login {
+    background-color: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.login-btn:hover, #login-form a:hover{
+    opacity: 0.8;
+}
+
+@media (max-width: 900px) {
+    #login-page {
+        grid-template-columns: 1fr;
+        row-gap: 2rem;
+        padding: 2rem 0;
+    }
+ 
+    #login-logo img {
+        max-width: 220px;
+    }
+ 
+    #login-form {
+        max-width: 460px;
+        justify-self: center;
+        padding: 2rem 1.5rem;
+    }
+}
+
+
