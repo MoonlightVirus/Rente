@@ -1,0 +1,18 @@
+.footerPage-Main{
+    margin: 8rem 10rem 8rem 10rem;
+    color: #ff7918;
+}
+
+.footerPage-Main > p{
+    margin: 1rem 0 1rem 0;
+    color: #421800;
+}
+
+.footerPage-Main > ol{
+    padding-left: 0;
+    margin-top: 1rem;
+    color: #421800;
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    list-style-position: inside;
+
+}
