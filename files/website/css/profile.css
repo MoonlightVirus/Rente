@@ -357,7 +357,7 @@ body {
     align-items: center;
     justify-content: space-evenly;
     width: 100%;
-    height: 4.5em;
+    height: 5em;
     background-color: var(--bg);
     border: solid 1px var(--stroke);
     box-shadow: var(--shadow);
@@ -433,8 +433,9 @@ body {
 }
 
 .input-label {
-    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
-    font-weight: 700;
+    font-family: "HelveticaNowDisplay", "FreeSans", Arial, sans-serif;
+    font-weight: var(--fweight-title);
+    letter-spacing: 1px;
     font-size: var(--h3);
     color: var(--text);
     margin-left: 12px;
