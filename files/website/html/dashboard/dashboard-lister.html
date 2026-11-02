@@ -10,7 +10,6 @@
     </head>
 
     <body id="dashbody">
-       <!-- Global site header -->
         <header class="header">
             <a class="header-logo" href="../index.html">
                 <img src="../../../assets/images/icons/RENTE-LOGO-WHITE.png" alt="Rente Logo">
@@ -49,8 +48,8 @@
         <div class="dash-header">
             <h2>My Dashboard</h2>
             <div class="toggle-group view-toggle">
-                <button type="button" class="toggle-btn active">Listed</button>
-                <button type="button" class="toggle-btn">Rented</button>
+                <a class="toggle-btn active" href="../dashboard/dashboard-lister.html">Listed</a>
+                <a class="toggle-btn" href="../dashboard/dashboard-renter.html">Rented</a>
             </div>
         </div>
 
@@ -214,19 +213,19 @@
                         <span id="score-max">/5</span>
                     </p>
 
-                    <div class="profile-rating__stars">
-                        <span class="icon icon-star-filled"></span>
-                        <span class="icon icon-star-filled"></span>
-                        <span class="icon icon-star-filled"></span>
-                        <span class="icon icon-star-half"></span>
-                        <span class="icon icon-star-outline"></span>
+                     <div class="star-rating">
+                        <div class="iconOrange" id="icon-star"></div>
+                        <div class="iconOrange" id="icon-star"></div>
+                        <div class="iconOrange" id="icon-star"></div>
+                        <div class="iconOrange" id="icon-halfstar"></div>
+                        <div class="iconOrange" id="icon-outlinestar"></div>
                     </div>
 
                     <p id="rating-count">Based on 70 ratings</p>
 
                     <p id="verification">
                         <span class="verification-label">Identity Verification</span>
-                        <span class="badge tier-3">Tier-3 Verified</span>
+                        <span class="badge identified">PH Govt ID Verified</span>
                     </p>
                 </div>
 
@@ -237,7 +236,7 @@
                     <div class="meter-row">
                         <p class="meter-label">On-Time Return Rate</p>
                         <div class="bar-track">
-                            <div class="bar-fill" id="on-time-fill"></div>
+                            <div class="bar-fill" id="klang-fill"></div>
                         </div>
                         <span class="meter-value">75%</span>
                     </div>
@@ -245,7 +244,7 @@
                     <div class="meter-row">
                         <p class="meter-label">Item Care Score</p>
                         <div class="bar-track">
-                            <div class="bar-fill" id="care-score-fill"></div>
+                            <div class="bar-fill" id="verygood-fill"></div>
                         </div>
                         <span class="meter-value">100%</span>
                     </div>
@@ -261,12 +260,33 @@
                         </div>
                     </div>
                 </div>
+
+                <div id="security-rank" class="metric-card">
+                    <div class="rank-top">
+                        <h3>SECURITY GUARDRAIL RANK</h3>
+                        <span class="badge rank">Tier 3 Verified</span>
+                    </div>
+
+                    <h4 class="rank-title">Verified Renter Status</h4>
+                    <p class="rank-limit">Borrow Limit: <span class="rank-limit-value">Up to ₱15,000 Item Value</span></p>
+
+                    <div class="meter-row">
+                        <p class="meter-label">Progress to Tier 4</p>
+                        <div class="bar-track">
+                            <div class="bar-fill" id="rank-fill"></div>
+                        </div>
+                        <span class="meter-value">2 / 5 Rentals</span>
+                    </div>
+
+                    <div class="rank-footer">
+                        <p>Next Rank: <span class="rank-next">Tier 4 Renter</span></p>
+                        <a href="../marketplace/marketplace.html" class="rank-link">Explore Tier 3 Listings →</a>
+                    </div>
+                </div>
             </div>
         </section>
 
     </main>
-        
-
 
     </body>
 </html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+
+<html lang="en">
+     <head>
+        <title>Rente | My Dashboard</title>
+        <meta charset="UTF-8">
+
+        <link rel="stylesheet" href="../../css/dashboard.css">
+        <link rel="stylesheet" href="../../css/global-style.css">
+    </head>
+
+    <body id="dashbody">
+        <header class="header">
+            <a class="header-logo" href="../index.html">
+                <img src="../../../assets/images/icons/RENTE-LOGO-WHITE.png" alt="Rente Logo">
+            </a>
+
+            <form class="headerSearch" action="../marketplace/marketplace.html" method="get" role="search">
+                <input class="headerSearchBar" name="search" type="search" placeholder="Search for an item">
+                <button class="searchButton" type="submit">
+                    <span class="iconWhite" id="icon-search"></span>
+                </button>
+            </form>
+
+            <div class="headerNav">
+                <a class="navButtons" href="../dashboard/dashboard-lister.html">
+                    <span class="iconWhite" id="icon-dashboard"></span>
+                </a>
+                <a class="navButtons" href="../marketplace/marketplace.html">
+                    <span class="iconWhite" id="icon-cart"></span>
+                </a>
+                <a class="navButtons" href="../profile/profile-edit.html">
+                    <span class="iconWhite" id="icon-settings"></span>
+                </a>
+                <a class="navButtons" href="../profile/profile-edit.html">
+                    <span class="iconWhite" id="icon-user"></span>
+                </a>
+            </div>
+        </header>
+
+        <main>
+             <div class="welcome-dash">
+                <h1 id="welcome-title">Welcome back, Juan!</h1>
+                <p>You currently have 4 active items rented. Remember to return the items on time to maintain your 4.7 trust rating</p>
+            </div>
+
+            <div class="dash-header">
+                <h2>My Dashboard</h2>
+                <div class="toggle-group view-toggle">
+                    <a class="toggle-btn" href="../dashboard/dashboard-lister.html">Listed</a>
+                    <a class="toggle-btn active" href="../dashboard/dashboard-renter.html">Rented</a>
+                </div>
+            </div>
+
+        </main>
+
+    </body>
+</html>
