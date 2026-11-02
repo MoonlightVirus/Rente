@@ -161,3 +161,51 @@ button, input, textarea, select {
     border: none;
     cursor: pointer;
 }
+
+footer{
+    position: static;
+    margin: 1rem;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0px;
+    width: 100%;
+
+    border-top: 1px solid #826757;
+}
+
+footer li img {
+    max-width: 50%;
+    height: auto;
+}
+
+.footerDiv{
+    flex-basis: 0;
+    flex-grow: 1;
+    margin: 0.5rem;
+    color: #ff7918;
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+}
+
+#footer-logo{
+    flex-grow: 2;
+    padding-left: 1rem;
+    padding-top: 1rem;
+}
+
+.footerElements{
+    list-style-type: none;
+    color: #421800;
+    font-family: "HelveticaNowDisplay", "FreeSans", Arial, sans-serif;
+}
+
+.footerElements > li > a{
+    color: #421800;
+    text-decoration: none;
+}
+
+.footerElements > li > a:hover{
+    color: #ff7918;
+    text-decoration: none;
+}
