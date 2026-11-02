@@ -3,14 +3,9 @@
     color: #ff7918;
 }
 
-.footerPage-Main > h1{
-    font-size: 18px;
-}
-
 .footerPage-Main > p{
     margin: 1rem 0 1rem 0;
     color: #421800;
-    font-size: 12px;
 }
 
 .footerPage-Main > ol{
