@@ -19,9 +19,11 @@ body {
     align-items: start;
     justify-content: space-between;
     width: 80%;
-    height: 60em;
+    height: 100em;
     color: #421800;
 }
+
+/* --- Profile Information CSS -- */
 
 .profile-info {
     display: flex;
@@ -31,20 +33,9 @@ body {
     background-color: white;
     border-radius: 1em;
     width: 30%;
-    height: 90%;
+    height: 55em;
     border: 1px solid #8C8C8C;
     box-shadow: 0px 5px 10px 2px rgba(0, 0, 0, 0.25);
-}
-
-.profile-edit {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: blue;
-    border-radius: 1em;
-    width: 60%;
-    height: 100%;
 }
 
 .profile-background {
@@ -59,7 +50,7 @@ body {
     position: relative;
     display: flex;
     justify-content: center;
-    top: 8em;
+    top: 9em;
     width: 100%;
     height: 75%;
 }
@@ -71,6 +62,7 @@ body {
 }
 
 .nameContainer {
+    font-family: "HelveticaNowDisplay", "FreeSans", Arial, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -81,6 +73,7 @@ body {
 }
 
 .nameMain {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
     display: flex;
     justify-content: center;   
     align-items: center;  
@@ -336,3 +329,314 @@ body {
     margin-bottom: -32px;
 }
 
+
+/* --- Main Edit Profile CSS --- */
+
+.profile-edit {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    border-radius: 1em;
+    width: 65%;
+}
+
+.profile-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 100%;
+    height: 4.5em;
+    background-color: #FEFEFE;
+    border: solid 1px #8C8C8C;
+    box-shadow: 0px 2px 1px 0px rgba(0, 0, 0, 0.25);
+    border-radius: 1em;
+    gap: 1em;
+    margin-bottom: 2em;
+}
+
+.nav-button {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    background-color: transparent;
+    padding: 12px 24px;
+    width: 30%;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    background-color: rgba(200, 200, 200, 0.25);
+    border: none;
+    box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.25);
+    border-radius: 0.7em;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+}
+
+#button-active {
+    background-color: #ff7918;
+    border: solid 1px black;
+    box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.25);
+    border-radius: 0.7em;
+    color: #FEFEFE;
+}
+
+.edit-profile {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    width: 100%;
+    background-color: #FEFEFE;
+    border: solid 1px #8C8C8C;
+    box-shadow: 0px 2px 1px 0px rgba(0, 0, 0, 0.25);
+    border-radius: 1em;
+    padding: 2.5em;
+}
+
+.edit-profile-title {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 1.8em;
+    font-weight: 800;
+    color: #421800;
+}
+
+.profile-container-1 {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 4em;
+    width: 100%;
+}
+
+/* --- Left Side: Profile Picture --- */
+.pfp-section {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 0.8em;
+}
+
+.input-label {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 1.1em;
+    color: #421800;
+    margin-left: 12px;
+}
+
+.pfp-wrapper {
+    position: relative;
+    width: 10em;
+    height: 10em;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.pfp-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+#icon-photo {
+    background-position: -588px -392px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: -32px;        
+    margin-right: -32px; 
+    margin-top: -32px;
+    margin-bottom: -32px;
+    transform: scale(1.2);
+}
+
+.pfp-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pfp-overlay:hover {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.upload-pfp {
+    display: none;
+}
+
+/* --- Right Side: Text Inputs --- */
+.inputs-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    flex-grow: 1;
+    margin-left: 2em;
+    max-width: 35em;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-left: 1em;
+}
+
+.username-input {
+    width: 100%;
+    padding: 0.75em 3em 0.75em 1em;
+    font-size: 1em;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    color: #421800;
+    background-color: #FFFFFF;
+    border: 1px solid #8C8C8C;
+    border-radius: 0.6em;
+    outline: none;
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.username-input:focus {
+    border-color: #ff7918;
+}
+
+#icon-edit {
+    position: absolute;
+    right: 0.5em;
+    pointer-events: none;
+    background-position: -294px -294px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: -32px;        
+    margin-right: -32px; 
+    margin-top: -32px;
+    margin-bottom: -32px;
+    transform: scale(1.2);
+}
+
+.profile-main {
+    height: auto;
+}
+
+.section-title {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 1.4em;
+    font-weight: 800;
+    color: #421800;
+    margin-top: 0.5em;
+}
+
+.about-input {
+    width: 100%;
+    height: 6.5em;
+    padding: 0.75em 1em;
+    font-size: 1em;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    color: #421800;
+    background-color: #FFFFFF;
+    border: 1px solid #8C8C8C;
+    border-radius: 0.6em;
+    outline: none;
+    resize: vertical;
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.about-input:focus {
+    border-color: #ff7918;
+}
+
+.location-container {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5em;
+    width: 100%;
+}
+
+.location-container .input-group {
+    flex: 1;
+}
+
+.change-password-btn {
+    position: absolute;
+    right: 0.4em;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    background-color: #ff7918;
+    color: #FEFEFE;
+    border: none;
+    border-radius: 0.5em;
+    padding: 0.6em 1em;
+    font-size: 0.85em;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.change-password-btn:hover {
+    background-color: rgba(245, 127, 32, 0.75);
+    color: #421800;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1em;
+    width: 100%;
+    margin-top: 1.5em;
+}
+
+.cancel-btn {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    background: transparent;
+    border: none;
+    padding: 0.75em 1em;
+    color: #421800;
+    font-weight: 700;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.cancel-btn:hover {
+    background: rgba(200, 200, 200, 0.25);
+    border-radius: 0.6em;
+    padding: 0.75em 1em;
+    color: #421800;
+    cursor: pointer;
+}
+
+.save-btn {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    background-color: #ff7918;
+    color: #FEFEFE;
+    border: none;
+    border-radius: 0.6em;
+    padding: 0.75em 1.5em;
+    font-weight: 700;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background-color: rgba(245, 127, 32, 0.75);
+    color: #421800;
+}
