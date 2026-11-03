@@ -140,6 +140,8 @@ button, input, textarea, select {
     transform: scale(1.5); 
 }
 
+
+/* --- Header CSS STuff ---*/
 .header {
     position: fixed;
     top: 0;
@@ -206,6 +208,7 @@ button, input, textarea, select {
 }
 
 .headerNav {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -223,6 +226,114 @@ button, input, textarea, select {
     border: none;
     cursor: pointer;
 }
+
+/* --- Settings Floating Popup --- */
+
+.settings-popup-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#settings-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.settings-popup {
+    position: absolute;
+    top: 4em;
+    right: -5em;
+    width: 17em;
+    background-color: var(--bg);
+    border: 2px solid var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.18);
+    padding: 1.2em;
+    display: none;
+    flex-direction: column;
+    z-index: 1001;
+}
+
+.settings-popup.show {
+    display: flex;
+}
+
+.popup-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+}
+
+.popup-title {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 0.95em;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.3em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.popup-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+}
+
+.popup-list li a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.9em;
+    font-weight: 500;
+    display: block;
+    padding: 0.2em 0;
+    transition: color 0.15s ease;
+}
+
+.popup-list li a:hover {
+    color: var(--primary);
+}
+
+.settings-divider {
+    border: none;
+    border-top: 1px solid var(--stroke);
+    margin: 0.8em 0;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 0.2em;
+    background-color: var(--statred);
+    border-radius: 10px;
+    border: solid 1px var(--stroke);
+    color: white;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-weight: 700;
+    font-size: var(--para);
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+    padding: 10px;
+}
+
+.settings-popup-footer:hover {
+    opacity: 0.8;
+}
+
+
+.logout-btn:hover {
+    opacity: 0.8;
+}
+
+
+/* --- Footer CSS Stuff ---*/
 
 footer{
     position: static;
