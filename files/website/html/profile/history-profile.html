@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>RENTE | Profile</title>
+        <link rel="stylesheet" href="../../css/global-style.css">
+        <link rel="stylesheet" href="../../css/profile.css">
+    </head>
+    <body>
+        <header class="header">
+                <a class="header-logo" href="../index.html">
+                    <img src="../../../assets/images/icons/RENTE-LOGO-WHITE.png" alt="Rente Logo">
+                </a>
+
+                <form class="headerSearch" action="../marketplace/marketplace.html" method="get" role="search">
+                    <input class="headerSearchBar" name="search" type="search" placeholder="Search for an item">
+                    <button class="searchButton" type="submit">
+                        <span class="iconWhite" id="icon-search"></span>
+                    </button>
+                </form>
+
+                <div class="headerNav">
+                    <a class="navButtons" href="../dashboard/dashboard-lister.html">
+                        <span class="iconWhite" id="icon-dashboard"></span>
+                    </a>
+                    <a class="navButtons" href="../marketplace/marketplace.html">
+                        <span class="iconWhite" id="icon-cart"></span>
+                    </a>
+                    <a class="navButtons" href="../profile/profile-edit.html">
+                        <span class="iconWhite" id="icon-settings"></span>
+                    </a>
+                    <a class="navButtons" href="../profile/profile-edit.html">
+                        <span class="iconWhite" id="icon-user"></span>
+                    </a>
+                </div> 
+        </header>
+
+        <div class="profile-main">
+            <div class="profile-info">
+                <div class="profile-background">
+                    <div class="profile-picture">
+                        <img src="../../../assets/images/profile-picture-placeholder.jpg" alt="Profile Picture">
+                    </div>
+                </div>
+                <div class="nameContainer">
+                    <div class="empty_spacer"></div>
+                    <div class="nameMain">
+                        <div class="empty"></div>
+                        <h2 class="profile-name">Juan De La Cruz</h2>
+                        <div class="iconOrange" id="icon-verified"></div>
+                    </div>
+                    <p class="profile-username">@johndoe</p>
+                    <h3 class="profile-rating">Rating</h3>
+                    <div class="star-rating">
+                        <div class="iconOrange" id="icon-star"></div>
+                        <div class="iconOrange" id="icon-star"></div>
+                        <div class="iconOrange" id="icon-star"></div>
+                        <div class="iconOrange" id="icon-halfstar"></div>
+                        <div class="iconOrange" id="icon-outlinestar"></div>
+                    </div>
+                    <h3 class="profile-ratingNumber">4.7</h3>
+                    <p class="profile-numReviews">192 Reviews</p>
+                    <div class="follow-container">
+                        <div class="followers">
+                            <div class="follow-count">1.2k</div>
+                            <div class="follow-label">Followers</div>
+                        </div>
+                        <div class="following">
+                            <div class="follow-count">500</div>
+                            <div class="follow-label">Following</div>
+                        </div>
+                    </div>
+                    <div class="about-me">About Me</div>
+                        <div class="about-me-info">
+                            <p id="about-me-text">
+                                Hi! I'm Juan, based in Sta. Rosa, Laguna. Whether I'm borrowing equipment for a weekend project or renting out my own gear, 
+                                I prioritize clear communication, punctual returns, and keeping items in top condition. Feel free to message me anytime! 
+                            </p>
+                        </div>
+                    <div class="verified-container">
+                        <div class="iconOrange" id="icon-verified2"></div>
+                        <div class="verified-info">
+                            <h3 class="renter-label">Trusted Renter</h3>
+                            <p class="verified-text">Renter with verified status and quality reviews</p>
+                        </div>
+                    </div>
+                    <div class="account-details">
+                        Account Details
+                        <div class="details-container">
+                            <div class="iconOrange" id="icon-calendar"></div>
+                            <p class="date-text">Joined October 19, 2026</p>
+                        </div>
+                        <div class="details-container">
+                            <div class="iconOrange" id="icon-location"></div>
+                            <p class="location-text">Sta. Rosa, Philippines</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-edit">
+                <div class="profile-nav">
+                    <a class="nav-button" href="profile-edit.html">Profile</a>
+                    <a class="nav-button" id="button-active" href="history-profile.html">History</a>
+                    <a class="nav-button" href="listings-profile.html">Listings</a>
+                </div>               
+
+                <div class="history-container">
+                    <div class="history-search-card">
+                        <h2 class="history-title">Rental History 
+                            <span class="title-separator">l</span> 
+                            <span class="history-count">5 Items Rented</span>
+                        </h2>
+                        <div class="history-search-bar">
+                            <div class="history-search-input-wrapper">
+                                <input class="history-search-input" type="search" placeholder="Search your Rental History">
+                                <button class="history-search-btn" type="submit">
+                                    <span class="iconWhite" id="icon-search-btn"></span>
+                                </button>
+                            </div>
+                            <button class="filter-btn" type="button">
+                                <span class="iconOrange" id="icon-filter"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Rental History Item Cards -->
+                    <div class="history-card">
+                        <div class="history-card-header">
+                            <h3 class="lister-name">TechGear PH l Laguna Camera Hub</h3>
+                            <span class="status-badge">Reviewed</span>
+                        </div>
+
+                        <div class="history-card-body">
+                            <div class="history-item-left">
+                                <div class="history-item-img-container">
+                                    <img src="../../../assets/images/items/Camera.jpg" alt="Item Image">
+                                </div>
+                                <div class="history-item-rating">
+                                    <div class="star-rating">
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-halfstar"></div>
+                                    </div>
+                                    <span class="rating-num">4.6</span>
+                                </div>
+                            </div>
+
+                            <div class="history-item-right">
+                                <h3 class="history-item-title">Sony Alpha a7 III Mirrorless Camera Kit</h3>
+                                <p class="history-item-description">
+                                   High-performance 24.2MP full-frame camera kit. Includes 28-70mm lens, 2x extra batteries, 64GB SD card, and a padded travel bag. Perfect for weekend events, vlogging, and portrait photography.
+                                </p>
+                                <h4 class="duration-label">Duration</h4>
+
+                                <div class="history-item-details">
+                                    <div class="details-container">
+                                        <div class="iconOrange" id="icon-calendar"></div>
+                                        <p class="date-text">October 6, 2026 - October 12, 2026</p>
+                                    </div>
+                                    <div class="details-container">
+                                        <div class="iconOrange" id="icon-location"></div>
+                                        <p class="location-text">Sta. Rosa, Philippines</p>
+                                    </div>
+                                    <div class="details-container">
+                                        <span class="peso-icon">₱</span>
+                                        <p class="price-text">120.00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="history-card-footer">
+                            <a class="more-details-btn" href="#">More Details</a>
+                            <div class="history-actions">
+                                <button class="rent-again-btn" type="button">
+                                    <span class="iconOrange" id="icon-refresh"></span>
+                                    Rent Again?
+                                </button>
+                                <button class="edit-review-btn" type="button">Edit Review</button>
+                            </div>
+                        </div>
+                    </div>     
+
+                    <div class="history-card">
+                        <div class="history-card-header">
+                            <h3 class="lister-name">CampOut Sta. Rosa l Adventure Gear</h3>
+                            <span class="status-badge">Reviewed</span>
+                        </div>
+
+                        <div class="history-card-body">
+                            <div class="history-item-left">
+                                <div class="history-item-img-container">
+                                    <img src="../../../assets/images/items/tent.png" alt="Item Image">
+                                </div>
+                                <div class="history-item-rating">
+                                    <div class="star-rating">
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-halfstar"></div>
+                                    </div>
+                                    <span class="rating-num">4.7</span>
+                                </div>
+                            </div>
+
+                            <div class="history-item-right">
+                                <h3 class="history-item-title">Coleman 4-Person Waterproof Camping Tent</h3>
+                                <p class="history-item-description">
+                                   Durable dome tent featuring WeatherTec system to keep you dry. Quick 10-minute setup. Includes rainfly, ground tarp, stakes, and compact carrying bag. Ideal for outdoor weekend trips.
+                                <h4 class="duration-label">Duration</h4>
+
+                                <div class="history-item-details">
+                                    <div class="details-container">
+                                        <div class="iconOrange" id="icon-calendar"></div>
+                                        <p class="date-text">October 12, 2026 - October 18, 2026</p>
+                                    </div>
+                                    <div class="details-container">
+                                        <div class="iconOrange" id="icon-location"></div>
+                                        <p class="location-text">Sta. Rosa, Philippines</p>
+                                    </div>
+                                    <div class="details-container">
+                                        <span class="peso-icon">₱</span>
+                                        <p class="price-text">280.00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="history-card-footer">
+                            <a class="more-details-btn" href="#">More Details</a>
+                            <div class="history-actions">
+                                <button class="rent-again-btn" type="button">
+                                    <span class="iconOrange" id="icon-refresh"></span>
+                                    Rent Again?
+                                </button>
+                                <button class="edit-review-btn" type="button">Edit Review</button>
+                            </div>
+                        </div>
+                    </div>     
+                    
+                    <div class="history-card">
+                        <div class="history-card-header">
+                            <h3 class="lister-name">DIY Depot l Laguna Tool Shed</h3>
+                            <span class="status-badge">Reviewed</span>
+                        </div>
+
+                        <div class="history-card-body">
+                            <div class="history-item-left">
+                                <div class="history-item-img-container">
+                                    <img src="../../../assets/images/items/drill.png" alt="Item Image">
+                                </div>
+                                <div class="history-item-rating">
+                                    <div class="star-rating">
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-outlinestar"></div>
+                                    </div>
+                                    <span class="rating-num">4.2</span>
+                                </div>
+                            </div>
+
+                            <div class="history-item-right">
+                                <h3 class="history-item-title">Bosch 18V Cordless Drill & Driver Kit</h3>
+                                <p class="history-item-description">
+                                   Heavy-duty cordless power drill set with 2 lithium-ion batteries, fast charger, and a 30-piece driver bit set. Lightweight design perfect for home repair and assembly projects.
+                                <h4 class="duration-label">Duration</h4>
+
+                                <div class="history-item-details">
+                                    <div class="details-container">
+                                        <div class="iconOrange" id="icon-calendar"></div>
+                                        <p class="date-text">October 14, 2026 - October 19, 2026</p>
+                                    </div>
+                                    <div class="details-container">
+                                        <div class="iconOrange" id="icon-location"></div>
+                                        <p class="location-text">Sta. Rosa, Philippines</p>
+                                    </div>
+                                    <div class="details-container">
+                                        <span class="peso-icon">₱</span>
+                                        <p class="price-text">140.00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="history-card-footer">
+                            <a class="more-details-btn" href="#">More Details</a>
+                            <div class="history-actions">
+                                <button class="rent-again-btn" type="button">
+                                    <span class="iconOrange" id="icon-refresh"></span>
+                                    Rent Again?
+                                </button>
+                                <button class="edit-review-btn" type="button">Edit Review</button>
+                            </div>
+                        </div>
+                    </div>   
+
+
+                    <div class="history-card">
+                        <div class="history-card-header">
+                            <h3 class="lister-name">PlayCentral Sta. Rosa l Console Rentals</h3>
+                            <span class="status-badge">Reviewed</span>
+                        </div>
+
+                        <div class="history-card-body">
+                            <div class="history-item-left">
+                                <div class="history-item-img-container">
+                                    <img src="../../../assets/images/items/ps5.png" alt="Item Image">
+                                </div>
+                                <div class="history-item-rating">
+                                    <div class="star-rating">
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-halfstar"></div>
+                                    </div>
+                                    <span class="rating-num">4.8</span>
+                                </div>
+                            </div>
+
+                            <div class="history-item-right">
+                                <h3 class="history-item-title">PlayStation 5 Digital Edition + 2 DualSense Controllers</h3>
+                                <p class="history-item-description">
+                                   PS5 console bundled with 2 wireless controllers and pre-loaded popular titles (FC 24, Spider-Man 2, NBA 2K24). Includes HDMI 2.1 cable and dual charging dock. Perfect for weekend gaming marathons and house parties.
+                                <div class="history-item-details">
+                                    <div class="details-container">
+                                        <div class="iconOrange" id="icon-calendar"></div>
+                                        <p class="date-text">October 20, 2026 - October 24, 2026</p>
+                                    </div>
+                                    <div class="details-container">
+                                        <div class="iconOrange" id="icon-location"></div>
+                                        <p class="location-text">Sta. Rosa, Philippines</p>
+                                    </div>
+                                    <div class="details-container">
+                                        <span class="peso-icon">₱</span>
+                                        <p class="price-text">350.00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="history-card-footer">
+                            <a class="more-details-btn" href="#">More Details</a>
+                            <div class="history-actions">
+                                <button class="rent-again-btn" type="button">
+                                    <span class="iconOrange" id="icon-refresh"></span>
+                                    Rent Again?
+                                </button>
+                                <button class="edit-review-btn" type="button">Edit Review</button>
+                            </div>
+                        </div>
+                    </div>   
+
+
+                    <div class="history-card">
+                        <div class="history-card-header">
+                            <h3 class="lister-name">SoundCraft Events l Laguna Audio & Lights</h3>
+                            <span class="status-badge">Reviewed</span>
+                        </div>
+
+                        <div class="history-card-body">
+                            <div class="history-item-left">
+                                <div class="history-item-img-container">
+                                    <img src="../../../assets/images/items/jbl.png" alt="Item Image">
+                                </div>
+                                <div class="history-item-rating">
+                                    <div class="star-rating">
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-star"></div>
+                                        <div class="iconOrange" id="icon-outlinestar"></div>
+                                    </div>
+                                    <span class="rating-num">4.3</span>
+                                </div>
+                            </div>
+
+                            <div class="history-item-right">
+                                <h3 class="history-item-title">JBL PartyBox 310 Portable Bluetooth Speaker</h3>
+                                <p class="history-item-description">
+                                   High-power 240W sound system with built-in dynamic light show, dual microphone/guitar inputs, and rolling wheels. Features up to 18 hours of battery life. Ideal for birthdays, outdoor gatherings, and small events.
+                                <h4 class="duration-label">Duration</h4>
+
+                                <div class="history-item-details">
+                                    <div class="details-container">
+                                        <div class="iconOrange" id="icon-calendar"></div>
+                                        <p class="date-text">October 25, 2026 - October 31, 2026</p>
+                                    </div>
+                                    <div class="details-container">
+                                        <div class="iconOrange" id="icon-location"></div>
+                                        <p class="location-text">Sta. Rosa, Philippines</p>
+                                    </div>
+                                    <div class="details-container">
+                                        <span class="peso-icon">₱</span>
+                                        <p class="price-text">140.00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="history-card-footer">
+                            <a class="more-details-btn" href="#">More Details</a>
+                            <div class="history-actions">
+                                <button class="rent-again-btn" type="button">
+                                    <span class="iconOrange" id="icon-refresh"></span>
+                                    Rent Again?
+                                </button>
+                                <button class="edit-review-btn" type="button">Edit Review</button>
+                            </div>
+                        </div>
+                    </div>   
+
+                </div>
+
+                <!-- End of History Container -->
+                 
+            </div>
+        </div>
+
+
+
+        <footer>
+            <div class="footerDiv" id="footer-logo">
+                <ul class="footerElements">
+                    <li><img src="../../../assets/images/icons/RENTE-LOGO-ORANGE.png" alt="Rente Logo"></li>
+                    <li>© 2026 Rente All Rights Reserved</li>
+                </ul>
+            </div>
+
+            <div class="footerDiv">
+                CONTACT
+                <ul class="footerElements">
+                    <li>rente@email.com</li>
+                    <li>0912 345 6789</li>
+                </ul>
+            </div>
+
+            <div class="footerDiv">
+                RENTE
+                <ul class="footerElements">
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footerDiv">
+                CUSTOMER
+                <ul class="footerElements">
+                    <li><a href="rental-terms-template.html">Rental Terms Template</a></li>
+                    <li><a href="report-user.html">Report User</a></li>
+                </ul>
+            </div>
+
+            <div class="footerDiv">
+                LEGAL
+                <ul class="footerElements">
+                    <li><a href="terms-of-service.html">Terms of Service</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </footer>
+
+    </body>
+</html>

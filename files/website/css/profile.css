@@ -11,6 +11,8 @@ body {
     flex-direction: column;
 }
 
+/* ------------------ Profile Edit CSS ------------------ */
+
 .profile-main {
     margin-top: 8em;
     margin-bottom: 8em;
@@ -20,8 +22,9 @@ body {
     justify-content: space-between;
     width: 80%;
     height: 100em;
-    color: #421800;
+    color: var(--text);
 }
+
 
 /* --- Profile Information CSS -- */
 
@@ -30,14 +33,14 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: start;
-    background-color: white;
+    background-color: var(--bg);
     border-radius: 1em;
     width: 30%;
     min-width: 300px;
     min-height: 55em;
     height: auto;
-    border: 1px solid #8C8C8C;
-    box-shadow: 0px 5px 10px 2px rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
     overflow: hidden;
     padding-bottom: 2em;
 }
@@ -49,7 +52,7 @@ body {
     background-image: url("../../assets/images/profile-cover-placeholder.jpg");
     background-size: cover;
     background-position: center;
-    border-radius: 1em 1em 0 0;
+    border-radius: var(--radius) var(--radius) 0 0;
     width: 100%;
     height: 13.5em;
 }
@@ -66,7 +69,7 @@ body {
     width: 8em;
     height: 8em;
     border-radius: 100%;
-    border: 4px solid white;
+    border: 4px solid var(--bg);
 }
 
 .nameContainer {
@@ -112,7 +115,7 @@ body {
 
 .profile-username {
     font-weight: 300;
-    font-size: 1em;
+    font-size: var(--para);
     margin-top: 0.2em;
 }
 
@@ -122,7 +125,7 @@ body {
 
 .profile-rating {
     font-weight: 800;
-    font-size: 1em;
+    font-size: var(--para);
     position: relative;
     top: 0.5em;
     letter-spacing: 1px;
@@ -139,7 +142,7 @@ body {
 
 .profile-ratingNumber {
     font-weight: 800;
-    font-size: 1em;
+    font-size: var(--para);
     position: relative;
     margin-top: -1.8em;
     letter-spacing: 1px;
@@ -147,7 +150,7 @@ body {
 
 .profile-numReviews {
     font-weight: 300;
-    font-size: 12px;
+    font-size: var(--para);
     position: relative;
     letter-spacing: 0.5px;
 }
@@ -200,9 +203,9 @@ body {
     gap: 0.5em;
     padding: 12px;
     width: auto;
-    border: solid 1px #8C8C8C;
-    border-radius: 1em;
-    box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.25);
+    border: solid 1px var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
 
 .following {
@@ -213,19 +216,19 @@ body {
     gap: 0.5em;
     padding: 12px;
     width: auto;
-    border: solid 1px #8C8C8C;
-    border-radius: 1em;
-    box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.25);
+    border: solid 1px var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
 
 .follow-count {
     font-weight: 800;
-    font-size: 16px;
+    font-size: var(--capts);
 }
 
 .follow-label {
     font-weight: 300;
-    font-size: 14px;
+    font-size: var(--capts);
 }
 
 .about-me {
@@ -233,7 +236,7 @@ body {
     align-items: center;
     justify-content: start;
     font-weight: 800;
-    font-size: 16px;
+    font-size: var(--para);
     margin-top: 1em;
     width: 85%;
 }
@@ -244,7 +247,7 @@ body {
     justify-content: start;
     text-align: justify;
     font-weight: 500;
-    font-size: 14px;
+    font-size: var(--para);
     margin-top: 0.5em;
     width: 85%;
     word-break: break-word;
@@ -258,8 +261,8 @@ body {
     padding: 12px;            
     margin-top: 1em;         
     width: 85%;
-    border: solid 1px #8C8C8C;
-    border-radius: 1em;
+    border: solid 1px var(--stroke);
+    border-radius: var(--radius);
 }
 
 .verified-info {
@@ -274,12 +277,12 @@ body {
 
 .renter-label {
     font-weight: 900;
-    font-size: 16px;
+    font-size: var(--para);
 }
 
 .verified-text {
     font-weight: 500;
-    font-size: 12px;
+    font-size: var(--capts);
     white-space: normal;
 }
 
@@ -297,7 +300,7 @@ body {
 .account-details {
     display: flex;
     font-weight: 800;
-    font-size: 16px;
+    font-size: var(--para);
     align-items: start;
     justify-content: start;
     flex-direction: column;
@@ -315,7 +318,7 @@ body {
     width: auto;
     margin-top: 0.3em;   
     font-weight: 500;
-    font-size: 14px;       
+    font-size: var(--para);      
 }
 
 #icon-calendar {
@@ -357,11 +360,11 @@ body {
     align-items: center;
     justify-content: space-evenly;
     width: 100%;
-    height: 4.5em;
-    background-color: #FEFEFE;
-    border: solid 1px #8C8C8C;
-    box-shadow: 0px 2px 1px 0px rgba(0, 0, 0, 0.25);
-    border-radius: 1em;
+    height: 5em;
+    background-color: var(--bg);
+    border: solid 1px var(--stroke);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
     gap: 1em;
     margin-bottom: 2em;
 }
@@ -369,10 +372,15 @@ body {
 .nav-button {
     font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
     background-color: transparent;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
     padding: 12px 24px;
     width: 30%;
     border: none;
-    font-size: 18px;
+    font-size: var(--h3);
     font-weight: 600;
     letter-spacing: 1.5px;
     cursor: pointer;
@@ -383,15 +391,15 @@ body {
     border: none;
     box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.25);
     border-radius: 0.7em;
-    font-size: 18px;
+    font-size: var(--h3);
     font-weight: 600;
     letter-spacing: 1.5px;
     cursor: pointer;
 }
 
 #button-active {
-    background-color: #ff7918;
-    border: solid 1px black;
+    background-color: var(--primary);
+    border: solid 1px var(--stroke);
     box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.25);
     border-radius: 0.7em;
     color: #FEFEFE;
@@ -402,18 +410,18 @@ body {
     flex-direction: column;
     gap: 2em;
     width: 100%;
-    background-color: #FEFEFE;
-    border: solid 1px #8C8C8C;
-    box-shadow: 0px 2px 1px 0px rgba(0, 0, 0, 0.25);
-    border-radius: 1em;
+    background-color: var(--bg);
+    border: solid 1px var(--stroke);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
     padding: 2.5em;
 }
 
 .edit-profile-title {
     font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
-    font-size: 1.8em;
+    font-size: var(--h3);
     font-weight: 800;
-    color: #421800;
+    color: var(--text);
 }
 
 .profile-container-1 {
@@ -424,7 +432,7 @@ body {
     width: 100%;
 }
 
-/* --- Left Side: Profile Picture --- */
+
 .pfp-section {
     display: flex;
     flex-direction: column;
@@ -433,10 +441,11 @@ body {
 }
 
 .input-label {
-    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
-    font-weight: 700;
-    font-size: 1.1em;
-    color: #421800;
+    font-family: "HelveticaNowDisplay", "FreeSans", Arial, sans-serif;
+    font-weight: var(--fweight-title);
+    letter-spacing: 1px;
+    font-size: var(--h3);
+    color: var(--text);
     margin-left: 12px;
 }
 
@@ -490,7 +499,6 @@ body {
     display: none;
 }
 
-/* --- Right Side: Text Inputs --- */
 .inputs-section {
     display: flex;
     flex-direction: column;
@@ -517,18 +525,18 @@ body {
 .username-input {
     width: 100%;
     padding: 0.75em 3em 0.75em 1em;
-    font-size: 1em;
+    font-size: var(--para);
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    color: #421800;
-    background-color: #FFFFFF;
-    border: 1px solid #8C8C8C;
-    border-radius: 0.6em;
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
     outline: none;
-    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow);
 }
 
 .username-input:focus {
-    border-color: #ff7918;
+    border-color: var(--primary);
 }
 
 #icon-edit {
@@ -552,9 +560,9 @@ body {
 
 .section-title {
     font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
-    font-size: 1.4em;
+    font-size: var(--h3);
     font-weight: 800;
-    color: #421800;
+    color: var(--text);
     margin-top: 0.5em;
 }
 
@@ -562,19 +570,19 @@ body {
     width: 100%;
     height: 6.5em;
     padding: 0.75em 1em;
-    font-size: 1em;
+    font-size: var(--para);
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    color: #421800;
-    background-color: #FFFFFF;
-    border: 1px solid #8C8C8C;
-    border-radius: 0.6em;
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
     outline: none;
     resize: vertical;
-    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow);
 }
 
 .about-input:focus {
-    border-color: #ff7918;
+    border-color: var(--primary);
 }
 
 .location-container {
@@ -592,19 +600,19 @@ body {
     position: absolute;
     right: 0.4em;
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    background-color: #ff7918;
+    background-color: var(--primary);
     color: #FEFEFE;
     border: none;
-    border-radius: 0.5em;
+    border-radius: var(--radius);
     padding: 0.6em 1em;
-    font-size: 0.85em;
-    font-weight: 700;
+    font-size: var(--para);
+    font-weight: var(--fweight-sub);
     cursor: pointer;
 }
 
 .change-password-btn:hover {
     background-color: rgba(245, 127, 32, 0.75);
-    color: #421800;
+    color: var(--text);
 }
 
 .form-actions {
@@ -621,33 +629,367 @@ body {
     background: transparent;
     border: none;
     padding: 0.75em 1em;
-    color: #421800;
+    color: var(--text);
     font-weight: 700;
-    font-size: 1em;
+    font-size: var(--para);
     cursor: pointer;
 }
 
 .cancel-btn:hover {
     background: rgba(200, 200, 200, 0.25);
-    border-radius: 0.6em;
+    border-radius: var(--radius);
     padding: 0.75em 1em;
-    color: #421800;
+    color: var(--text);
     cursor: pointer;
 }
 
 .save-btn {
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    background-color: #ff7918;
-    color: #FEFEFE;
+    background-color: var(--primary);
+    color: var(--bg);
     border: none;
-    border-radius: 0.6em;
+    border-radius: var(--radius);
     padding: 0.75em 1.5em;
     font-weight: 700;
-    font-size: 1em;
+    font-size: var(--para);
     cursor: pointer;
 }
 
 .save-btn:hover {
     background-color: rgba(245, 127, 32, 0.75);
-    color: #421800;
+    color: var(--text);
+}
+
+
+/* ------------------ Profile History CSS ------------------ */
+
+.history-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    width: 100%;
+}
+
+.history-search-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    width: 100%;
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    padding: 1.2em 1.8em;
+}
+
+.history-title {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 1.4em;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.title-separator {
+    font-weight: 300;
+    color: var(--text);
+}
+
+.history-count {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 0.9em;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.history-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    width: 100%;
+}
+
+.history-search-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.history-search-input {
+    width: 100%;
+    padding: 0.6em 3.5em 0.6em 1em;
+    font-size: var(--para);
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    outline: none;
+}
+
+.history-search-input:focus {
+    border-color: var(--primary);
+}
+
+.history-search-btn {
+    position: absolute;
+    right: 0.3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary);
+    border: none;
+    border-radius: 0.5em;
+    width: 2.2em;
+    height: 2.2em;
+    cursor: pointer;
+}
+
+#icon-search-btn {
+    background-position: -588px -588px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -36px;
+    margin-right: -36px;
+    margin-top: -36px;
+    margin-bottom: -36px;
+    transform: scale(0.9);
+}
+
+.filter-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.2em;
+}
+
+#icon-filter {
+    background-position: -686px -294px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -32px;
+    margin-right: -32px;
+    margin-top: -32px;
+    margin-bottom: -32px;
+    transform: scale(1.2);
+}
+
+#icon-filter:hover {
+    background-position: 0px -392px;
+    transform: scale(1.2);
+}
+
+/* --- History Cards --- */
+
+.history-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+    width: 100%;
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    padding: 1.5em 2em;
+}
+
+.history-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.lister-name {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 1.2em;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.status-badge {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+    padding: 0.3em 1.4em;
+    border-radius: 1.2em;
+    font-size: 0.9em;
+    font-weight: 700;
+}
+
+.history-card-body {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5em;
+    width: 100%;
+}
+
+.history-item-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6em;
+    width: 9.5em;
+    flex-shrink: 0;
+}
+
+.history-item-img-container {
+    width: 9.5em;
+    height: 9.5em;
+    border-radius: 0.8em;
+    overflow: hidden;
+    background-color: #f0f0f0;
+}
+
+.history-item-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.history-item-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+}
+
+.rating-num {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.95em;
+    color: var(--text);
+}
+
+.history-item-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    flex: 1;
+}
+
+.history-item-title {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 1.15em;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.history-item-description {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 0.85em;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.4;
+}
+
+.duration-label {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 0.9em;
+    font-weight: 800;
+    color: var(--text);
+    margin-top: 0.4em;
+}
+
+.history-item-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+}
+
+.peso-icon {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: var(--h3);
+    margin-left: 2px;
+    width: 1.2em;
+    text-align: center;
+}
+
+.price-text {
+    font-weight: 500;
+    font-size: var(--para);
+    color: var(--text);
+}
+
+.history-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 0.5em;
+}
+
+.more-details-btn {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 0.9em;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.2s ease-in-out;
+}
+
+.more-details-btn:hover {
+    transform: scale(1.1);
+    text-decoration: underline;
+}
+
+.history-actions {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.rent-again-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
+.rent-again-btn:hover {
+    transform: scale(1.1);
+}
+
+#icon-refresh {
+    background-position: -490px -588px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -34px;
+    margin-right: -34px;
+    margin-top: -34px;
+    margin-bottom: -34px;
+    transform: scale(0.9);
+}
+
+.edit-review-btn {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    background-color: var(--primary);
+    color: #FEFEFE;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.6em 1.2em;
+    font-weight: 700;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+.edit-review-btn:hover {
+    background-color: rgba(245, 127, 32, 0.75);
+    color: var(--text);
 }
