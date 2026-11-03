@@ -96,11 +96,49 @@ button, input, textarea, select {
 }
 
 /* just trial and error lol*/
-#icon-search { background-position: -588px -588px; }
-#icon-dashboard { background-position: 0px -296px; }
-#icon-cart { background-position: -494px -98px; }
-#icon-settings { background-position: -686px -588px; }
-#icon-user { background-position: -98px -588px; }
+#icon-search { 
+    background-position: -588px -588px; 
+}
+
+#icon-dashboard { 
+    background-position: 0px -294px;  
+    transform: scale(1.2);
+    transition: transform 0.2s ease-in-out;
+}
+
+#icon-cart { 
+    background-position: -490px -98px; 
+    transform: scale(1.2);
+    transition: transform 0.2s ease-in-out;
+}
+
+#icon-settings { 
+    background-position: -686px -588px;
+    transform: scale(1.2); 
+    transition: transform 0.2s ease-in-out;
+}
+
+#icon-user { 
+    background-position: -98px -588px;
+    transform: scale(1.2); 
+    transition: transform 0.2s ease-in-out;
+}
+
+#icon-dashboard:hover { 
+    transform: scale(1.5); 
+}
+
+#icon-cart:hover { 
+    transform: scale(1.5); 
+}
+
+#icon-settings:hover { 
+    transform: rotate(180deg) scale(1.2);
+}
+
+#icon-user:hover { 
+    transform: scale(1.5); 
+}
 
 .header {
     position: fixed;
