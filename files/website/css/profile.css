@@ -11,6 +11,8 @@ body {
     flex-direction: column;
 }
 
+/* ------------------ Profile Edit CSS ------------------ */
+
 .profile-main {
     margin-top: 8em;
     margin-bottom: 8em;
@@ -22,6 +24,7 @@ body {
     height: 100em;
     color: var(--text);
 }
+
 
 /* --- Profile Information CSS -- */
 
@@ -369,6 +372,11 @@ body {
 .nav-button {
     font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
     background-color: transparent;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
     padding: 12px 24px;
     width: 30%;
     border: none;
@@ -424,7 +432,7 @@ body {
     width: 100%;
 }
 
-/* --- Left Side: Profile Picture --- */
+
 .pfp-section {
     display: flex;
     flex-direction: column;
@@ -491,7 +499,6 @@ body {
     display: none;
 }
 
-/* --- Right Side: Text Inputs --- */
 .inputs-section {
     display: flex;
     flex-direction: column;
@@ -652,3 +659,6 @@ body {
     background-color: rgba(245, 127, 32, 0.75);
     color: var(--text);
 }
+
+
+/* ------------------ Profile History CSS ------------------ */
