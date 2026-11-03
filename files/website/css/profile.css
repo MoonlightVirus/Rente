@@ -771,7 +771,7 @@ body {
 }
 
 #icon-filter {
-    background-position: 0px -392px;
+    background-position: -686px -294px;
     width: 96px;
     height: 96px;
     flex-shrink: 0;
@@ -779,6 +779,11 @@ body {
     margin-right: -32px;
     margin-top: -32px;
     margin-bottom: -32px;
+    transform: scale(1.2);
+}
+
+#icon-filter:hover {
+    background-position: 0px -392px;
     transform: scale(1.2);
 }
 
@@ -929,9 +934,11 @@ body {
     font-weight: 700;
     color: var(--text);
     text-decoration: none;
+    transition: transform 0.2s ease-in-out;
 }
 
 .more-details-btn:hover {
+    transform: scale(1.1);
     text-decoration: underline;
 }
 
@@ -951,6 +958,11 @@ body {
     font-weight: 700;
     font-size: 0.9em;
     cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
+.rent-again-btn:hover {
+    transform: scale(1.1);
 }
 
 #icon-refresh {
