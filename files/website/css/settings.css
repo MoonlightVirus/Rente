@@ -682,7 +682,7 @@ input:checked + .slider:before {
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
     font-size: var(--para);
     color: var(--muted);
-    margin-top: -0.6em;
+    margin-top: 0.2em;
 }
 
 .settings-textarea {

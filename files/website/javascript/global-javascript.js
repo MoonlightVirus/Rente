@@ -21,6 +21,10 @@ $(document).ready(function() {
         window.location.replace("../dashboard/dashboard-lister.html");
     });
 
+    $('.list-items').on('click', function(){
+        window.location.replace("../marketplace/list-items.html");
+    })
+
     $('.toggle-password-btn').on('click', function() {
         var $btn = $(this);
         var $input = $btn.siblings('.user-input');
