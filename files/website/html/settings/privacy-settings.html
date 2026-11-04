@@ -84,9 +84,9 @@
             <div class="sidebar-group">
                 <span class="group-label">SETTINGS</span>
                 <ul class="sidebar-menu">
-                    <li><a class="sidebar-link" id="settings-nav-active" href="account-settings.html">Accounts & Security</a></li>
+                    <li><a class="sidebar-link" href="account-settings.html">Accounts & Security</a></li>
                     <li><a class="sidebar-link" href="../profile/profile-edit.html">Edit Profile</a></li>
-                    <li><a class="sidebar-link" href="privacy-settings.html">Privacy</a></li>
+                    <li><a class="sidebar-link" id="settings-nav-active" href="privacy-settings.html">Privacy</a></li>
                     <li><a class="sidebar-link" href="notification-settings.html">Notifications</a></li>
                 </ul>
             </div>
@@ -113,7 +113,6 @@
         <div class="settings-content">
             <h2 class="settings-title">Privacy Settings</h2>
 
-            <!-- Section 1: Profile & Activity Visibility -->
             <div class="settings-section">
                 <h3 class="section-subtitle">Profile & Activity Visibility</h3>
                 
@@ -151,7 +150,6 @@
                 </div>
             </div>
 
-            <!-- Section 2: Contact & Location Privacy -->
             <div class="settings-section">
                 <h3 class="section-subtitle">Contact & Location Privacy</h3>
 
@@ -177,7 +175,6 @@
                 </div>
             </div>
 
-            <!-- Section 3: Data & Personalization -->
             <div class="settings-section">
                 <h3 class="section-subtitle">Data & Personalization</h3>
                 
@@ -248,22 +245,6 @@
             </ul>
         </div>
     </footer>
-
-    <div class="warn-overlay" id="confirm-warn">
-        <div class="warn-card">
-            <div class="warn-header">
-                <h3 class="warn-title">Confirm Removal</h3>
-                <button class="warn-close-btn" type="button">&times;</button>
-            </div>
-            <div class="warn-body">
-                <p id="warn-message">Are you sure you want to remove this device session?</p>
-            </div>
-            <div class="warn-footer">
-                <button class="cancel-btn" id="warn-cancel-btn" type="button">Cancel</button>
-                <button class="delete-btn" id="warn-confirm-btn" type="button">Remove</button>
-            </div>
-        </div>
-    </div>
 
     </body>
 </html>

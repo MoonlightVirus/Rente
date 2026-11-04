@@ -180,7 +180,6 @@ body {
     color: var(--text);
 }
 
-/* --- Password Toggle Button --- */
 
 .input-wrapper {
     position: relative;
@@ -190,7 +189,7 @@ body {
 }
 
 .input-wrapper .username-input {
-    padding-right: 4.5em; /* Prevent text overlap with Show/Hide button */
+    padding-right: 4.5em; 
 }
 
 .toggle-password-btn {
@@ -491,6 +490,8 @@ input:checked + .slider:before {
     opacity: 0.9;
 }
 
+/* Warn Overlay */
+
 
 .warn-overlay {
     position: fixed;
@@ -577,6 +578,8 @@ input:checked + .slider:before {
     padding-top: 0.5em;
 }
 
+/* --- Privacy Settings portion --- */
+
 .settings-select {
     width: 100%;
     padding: 0.8em 2.5em 0.8em 1em;
@@ -627,4 +630,119 @@ input:checked + .slider:before {
 
 .download-data-btn:hover {
     background-color: rgba(255, 121, 24, 0.1);
+}
+
+/* --- Help Center Portion ---*/
+
+.help-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1em;
+    width: 100%;
+}
+
+.help-card {
+    padding: 1.2em;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    background-color: #FAFAFA;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.help-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.help-card-title {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.4em;
+}
+
+.help-card-desc {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capts);
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.support-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+    width: 100%;
+}
+
+.section-description {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    color: var(--muted);
+    margin-top: -0.6em;
+}
+
+.settings-textarea {
+    width: 100%;
+    padding: 0.8em 1em;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    resize: vertical;
+    transition: border-color 0.2s ease;
+}
+
+.settings-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.direct-support-section {
+    border-top: 1px solid var(--stroke);
+    padding-top: 1.5em;
+}
+
+.direct-support-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2em;
+    width: 100%;
+}
+
+.contact-info-card {
+    padding: 1.2em;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    background-color: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+}
+
+.contact-card-title {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capts);
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contact-card-value {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--h3);
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.contact-card-sub {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capts);
+    color: var(--muted);
 }
