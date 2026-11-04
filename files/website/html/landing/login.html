@@ -5,10 +5,27 @@
         <meta charset="UTF-8">
 
         <link rel="stylesheet" href="../../css/global-style.css">
-        <link rel="stylesheet" href="../../css/login.css">
+        <link rel="stylesheet" href="../../css/landing.css">
     </head>
 
     <body>
-        
+            <div id="login-page">
+                <div id="login-logo">
+                    <img src="../../../assets/images/icons/RENTE-LOGO-WHITE.png" alt="Rente Logo">
+                </div>
+
+                <form id="login-form">
+                    <h1>Welcome!</h1>
+                    <p>Don't have an account? <a href="sign-up.html">Create Account</a></p>
+
+                    <input type="email" class="user-input" placeholder="Email" required>
+                    <input type="password" class="user-input" placeholder="Password" required>
+
+                    <a id="forgot-password" href="login.html">Forgot Password?</a>
+
+                    <button class="login-btn" type="submit">Login</button>
+                    <button id="google-login" class="login-btn" type="button">Sign in with Google</button>
+                </form>
+            </div>
     </body>
 </html>
