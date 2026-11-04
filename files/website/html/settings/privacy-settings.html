@@ -7,6 +7,7 @@
         <link rel="icon" type="image/png" href="../../../assets/images/icons/RENTE-ICON.png">
         <link rel="stylesheet" type="text/css" href="../../css/global-style.css">
         <link rel="stylesheet" type="text/css" href="../../css/settings.css">
+        <link rel="stylesheet" type="text/css" href="../../css/profile.css">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script src="../../javascript/global-javascript.js"></script>
         <script src="../../javascript/settings.js"></script>
@@ -73,9 +74,139 @@
             </div> 
     </header>
 
-    
+    <div class="settings-main">
+        <!-- Floating Sidebar Navigation Card -->
+        <div class="settings-sidebar">
+            <div class="settings-sidebar-header">
+                <h3 class="sidebar-title">Account Center</h3>
+            </div>
+            
+            <div class="sidebar-group">
+                <span class="group-label">SETTINGS</span>
+                <ul class="sidebar-menu">
+                    <li><a class="sidebar-link" id="settings-nav-active" href="account-settings.html">Accounts & Security</a></li>
+                    <li><a class="sidebar-link" href="../profile/profile-edit.html">Edit Profile</a></li>
+                    <li><a class="sidebar-link" href="privacy-settings.html">Privacy</a></li>
+                    <li><a class="sidebar-link" href="notification-settings.html">Notifications</a></li>
+                </ul>
+            </div>
 
+            <div class="sidebar-group">
+                <span class="group-label">SUPPORT</span>
+                <ul class="sidebar-menu">
+                    <li><a class="sidebar-link" href="help-center.html">Help Center & Support</a></li>
+                    <li><a class="sidebar-link" href="../footerPages/faq.html">FAQ</a></li>
+                    <li><a class="sidebar-link" href="../footerPages/terms-of-service.html">Terms & Policies</a></li>
+                    <li><a class="sidebar-link" href="../footerPages/about-us.html">About Us</a></li>
+                </ul>
+            </div>
 
+            <div class="sidebar-footer">
+                <button class="sidebar-logout-btn" type="button">
+                    <span>Log Out</span>
+                    <span class="iconOrange" id="icon-logout-side"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- THis is where main content will be -->
+        <div class="settings-content">
+            <h2 class="settings-title">Privacy Settings</h2>
+
+            <!-- Section 1: Profile & Activity Visibility -->
+            <div class="settings-section">
+                <h3 class="section-subtitle">Profile & Activity Visibility</h3>
+                
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <h4 class="toggle-label">Public Profile Search</h4>
+                        <p class="toggle-description">Allow non-registered visitors and search engines to view your public profile.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="public-profile-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <h4 class="toggle-label">Rental History Visibility</h4>
+                        <p class="toggle-description">Display your completed rental transactions and public reviews on your profile card.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="rental-history-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <h4 class="toggle-label">Active Listings Visibility</h4>
+                        <p class="toggle-description">Show your active marketplace listings on your public profile page.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="active-listings-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Section 2: Contact & Location Privacy -->
+            <div class="settings-section">
+                <h3 class="section-subtitle">Contact & Location Privacy</h3>
+
+                <div class="input-group">
+                    <label class="input-label" for="phone-privacy">Phone Number Visibility</label>
+                    <div class="input-wrapper">
+                        <select class="settings-select" id="phone-privacy">
+                            <option value="confirmed">Only confirmed listers & renters</option>
+                            <option value="hidden">Hidden from everyone</option>
+                            <option value="public">Publicly visible</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="location-precision">Location Display Precision</label>
+                    <div class="input-wrapper">
+                        <select class="settings-select" id="location-precision">
+                            <option value="city">City level only (e.g., Sta. Rosa, Laguna)</option>
+                            <option value="exact">Exact address (Only after booking confirmation)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Data & Personalization -->
+            <div class="settings-section">
+                <h3 class="section-subtitle">Data & Personalization</h3>
+                
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <h4 class="toggle-label">Personalized Item Recommendations</h4>
+                        <p class="toggle-description">Allow Rente to use your search and view history to customize item suggestions in your marketplace feed.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="personalization-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="data-download-card">
+                    <div class="toggle-info">
+                        <h4 class="toggle-label">Download Account Data</h4>
+                        <p class="toggle-description">Get a copy of your personal data, active listings, rental history, and account logs.</p>
+                    </div>
+                    <button class="download-data-btn" id="request-data-btn" type="button">Request Data Download</button>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="cancel-btn" type="button">Cancel</button>
+                <button class="save-btn" id="privacy-save-btn" type="button">Save Changes</button>
+            </div>
+        </div>
+    </div>
 
     <footer>
         <div class="footerDiv" id="footer-logo">
@@ -117,6 +248,22 @@
             </ul>
         </div>
     </footer>
+
+    <div class="warn-overlay" id="confirm-warn">
+        <div class="warn-card">
+            <div class="warn-header">
+                <h3 class="warn-title">Confirm Removal</h3>
+                <button class="warn-close-btn" type="button">&times;</button>
+            </div>
+            <div class="warn-body">
+                <p id="warn-message">Are you sure you want to remove this device session?</p>
+            </div>
+            <div class="warn-footer">
+                <button class="cancel-btn" id="warn-cancel-btn" type="button">Cancel</button>
+                <button class="delete-btn" id="warn-confirm-btn" type="button">Remove</button>
+            </div>
+        </div>
+    </div>
 
     </body>
 </html>
