@@ -16,7 +16,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce at est auctor, te
 Nulla convallis tempor urna id venenatis. Maecenas mollis elit elit, id elementum erat tristique quis. Aenean rutrum pellentesque egestas. Nulla aliquam risus id dolor malesuada, tristique finibus metus elementum. Nulla eleifend bibendum massa, at tristique tortor aliquet nec. Praesent id tincidunt mauris. Sed rutrum viverra odio, tempus pretium tellus mattis ut. In dictum tellus eu justo euismod dignissim. Donec dapibus nisi diam, convallis aliquet arcu eleifend eget. Nunc dictum, ex in auctor cursus, diam eros commodo nulla, non pharetra mi risus a enim. Quisque vel facilisis nisi. Morbi et velit porta purus commodo tempor. In fringilla, lorem et consectetur convallis, turpis nisl congue odio, at molestie nunc leo ut arcu. Nam vitae commodo lacus. Proin laoreet consectetur nulla, vel maximus eros malesuada quis. Quisque quis risus magna.
 
 
-## 3. Borrower's Responsibility ##
+## 3. Lister's Responsibility ##
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce at est auctor, tempus lacus ac, consectetur leo. Sed ac cursus leo, eget posuere leo. Duis sollicitudin ante leo, et vulputate ante ultrices vel. Phasellus malesuada ac quam sed congue. Curabitur laoreet, libero ut scelerisque fermentum, lorem augue tristique ex, sed mollis quam lacus id ipsum. In id sapien at erat consequat consequat. In hac habitasse platea dictumst. Ut eu mattis leo. Mauris luctus placerat sapien, sit amet sodales neque consequat imperdiet. Fusce suscipit ante sed quam congue, eu sollicitudin risus pretium. Mauris vitae urna eros. Donec vel finibus risus. Etiam vel mauris pharetra, efficitur ipsum sit amet, lacinia nisi.
 
