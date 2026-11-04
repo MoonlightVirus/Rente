@@ -1,5 +1,70 @@
 #marketplace-main{
-    margin-top: 5rem;
+    margin: 5rem 1rem 5rem 1rem;
+    display: grid;
+    grid-template-columns: 20% 80%;
+}
+
+#categories-div{
+    margin: 0 0.5rem 0 0.5rem;
+}
+
+#categories-div > h1{
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+}
+
+#categories-div ul{
+    padding: 0 1rem 0 0;
+    list-style-type: none;
+}
+
+#categories-div li{
+    margin-bottom: 0.5rem;
+}
+
+#categories-div li:hover:not(.active-category){
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.active-category{
+    color: var(--primary);
+    font-weight: normal;
+    padding: 0 5px 0 0;
+    max-width: 70%;
+    cursor: default;
+}
+
+#item-filter{
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: flex-start;
+}
+
+#item-filter select, button{
+    padding: 5px;
+    margin-right: 0.5rem;
+    border: 1px solid var(--text);
+    border-radius: 2rem;
+    font-size: medium;
+}
+
+#item-filter select{
+    field-sizing: content;
+    width: auto;
+    
+}
+
+#item-filter button{
+    background-color: var(--bg);
+}
+
+#item-filter button:hover{
+    background-color: var(--primary);
+    border: 1px solid var(--primary);
+    color: var(--bg);
+    
 }
 
 #all-item-tiles{
