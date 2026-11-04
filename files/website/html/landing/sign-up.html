@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>Rente | Login</title>
+        <title>Rente | Sign Up</title>
         <meta charset="UTF-8">
-
+        <link rel="icon" type="image/png" href="../../../assets/images/icons/RENTE-ICON.png">
         <link rel="stylesheet" href="../../css/global-style.css">
         <link rel="stylesheet" href="../../css/landing.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="../../javascript/global-javascript.js"></script>
     </head>
 
     <body>
@@ -20,9 +22,14 @@
 
                     <input type="text" class="user-input" placeholder="Name" required>
                     <input type="email" class="user-input" placeholder="Email" required>
-                    <input type="password" class="user-input" placeholder="Password" required>
-                    <input type="password" class="user-input" placeholder="Confirm Password" required>
-
+                    <div class="password-wrap">
+                        <input type="password" class="user-input" placeholder="Password" required>
+                        <button class="toggle-password-btn" type="button">Show</button>
+                    </div>
+                    <div class="password-wrap">
+                        <input type="password" class="user-input" placeholder="Confirm Password" required>
+                        <button class="toggle-password-btn" type="button">Show</button>
+                    </div>
                     <a id="forgot-password" href="login.html">Forgot Password?</a>
 
                     <button class="login-btn" type="submit">Sign up</button>

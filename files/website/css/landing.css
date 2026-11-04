@@ -135,4 +135,34 @@ a, p {
     }
 }
 
+.password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
 
+.password-wrap .user-input {
+    padding-right: 4.5em; 
+}
+
+
+
+.toggle-password-btn {
+    position: absolute;
+    right: 0.8em;
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.85em;
+    cursor: pointer;
+    padding: 0.2em 0.4em;
+    transition: color 0.15s ease;
+    z-index: 10;
+}
+
+.toggle-password-btn:hover {
+    color: var(--text);
+}

@@ -11,4 +11,31 @@ $(document).ready(function() {
             $('.settings-popup').removeClass('show');
         }
     });
+
+    $('.logout-btn').on('click', function(){
+        window.location.replace("../landing/login.html");
+    });
+
+    $('#login-form').on('submit', function(event){
+        event.preventDefault();
+        window.location.replace("../dashboard/dashboard-lister.html");
+    });
+
+    $('.list-items').on('click', function(){
+        window.location.replace("../marketplace/list-items.html");
+    })
+
+    $('.toggle-password-btn').on('click', function() {
+        var $btn = $(this);
+        var $input = $btn.siblings('.user-input');
+
+        if ($input.attr('type') === 'password') {
+            $input.attr('type', 'text');
+            $btn.text('Hide');
+        } else {
+            $input.attr('type', 'password');
+            $btn.text('Show');
+        }
+    });
+
 });

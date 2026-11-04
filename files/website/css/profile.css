@@ -19,10 +19,12 @@ body {
     display: flex;
     flex-direction: row;
     align-items: start;
-    justify-content: space-between;
+    justify-content: center;
     width: 80%;
-    height: 100em;
+    min-height: 80em;
+    height: auto;
     color: var(--text);
+    gap: 2em;
 }
 
 

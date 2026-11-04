@@ -1,5 +1,154 @@
 #marketplace-main{
-    margin-top: 5rem;
+    margin: 5rem 1rem 5rem 1rem;
+    display: grid;
+    grid-template-columns: 20% 80%;
+    color: var(--text);
+}
+
+/* sprite location */
+#icon-location{
+    background-position: -308px -495px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: -40px;
+    margin-right: -40px;
+    scale: 0.20;
+}
+
+#icon-verified {
+    background-position: -784px -294px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: -37px;
+    margin-right: -40px;
+    scale: 0.20;
+}
+
+#icon-star {
+    background-position: -98px -686px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -40px;
+    margin-right: -40px;
+    margin-top: 5px;
+    scale: 0.20;       
+}
+
+#icon-halfstar {
+    background-position: -196px -686px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -40px;
+    margin-right: -40px;
+    scale: 0.20;      
+}
+
+#icon-outlinestar {
+    background-position: -0px -686px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -40px;
+    margin-right: -40px;
+    scale: 0.20;        
+}
+
+.categories-sidebar {
+    display: flex;
+    flex-direction: column;
+    margin-top: 3em;
+    margin-left: 1em;
+    align-items: flex-start;
+    justify-content: flex-start;
+    background-color: var(--bg);
+    border-radius: var(--radius);
+    width: 30%;
+    min-width: 280px;
+    height: 50%;
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+    padding: 1.8em 1.5em;
+    gap: 1.8em;
+}
+
+#categories-div{
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    width: 100%;
+    margin: 0 0.5rem 0 0.5rem;
+}
+
+#categories-div > h1{
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+}
+
+#categories-div ul{
+    padding: 0 1rem 0 0;
+    list-style-type: none;
+}
+
+#categories-div li{
+    margin-bottom: 0.5rem;
+}
+
+#categories-div li:hover:not(.active-category){
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.active-category{
+    color: var(--primary);
+    padding: 0 5px 0 0;
+    max-width: 70%;
+    cursor: default;
+}
+
+
+#item-filter{
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: flex-start;
+    
+}
+
+#item-filter select, button{
+    padding: 10px;
+    margin-right: 0.5rem;
+    border: 1px solid var(--text);
+    border-radius: 2rem;
+    font-size: medium;
+    color: var(--text);
+}
+
+#item-filter select{
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding: 10px 2.2rem 10px 1.2rem; 
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%231E1E1E' d='M1 0l4 4 4-4 1 1-5 5-5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center; 
+    cursor: pointer;
+}
+
+#item-filter button{
+    background-color: var(--bg);
+}
+
+#item-filter button:hover{
+    background-color: var(--primary);
+    border: 1px solid var(--primary);
+    color: var(--bg);
+    
 }
 
 #all-item-tiles{
@@ -8,11 +157,74 @@
 }
 
 .item-tile{
-    border: 1px solid black;
+    padding: 0.5rem;
+    margin: 0 0.5rem 0.5rem 0;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+        
+}
+
+.item-tile:hover{
+    border: 1px solid var(--primary);
+    cursor: pointer;
 }
 
 .item-tile img{
     max-width: 100%;
+    height: 50%;
     height: auto;
     object-fit: contain;
+    border-radius: var(--radius);
+}
+
+.item-tile div:not(.item-name, .item-rating){
+    margin: 0.5rem 0 0.5rem 0;
+}
+
+.item-name{
+    margin-bottom: 0.5rem;
+}
+
+.username-and-badge{
+    margin-bottom: 0.5em;
+}
+
+.username-and-badge, .item-location, .item-rating{
+    display: flex;
+    gap: 0;
+    justify-content: flex-start;
+    align-items: center;
+    height: 1rem;
+}
+
+.price-and-type{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    height: 1rem;
+}
+
+.price{
+    font-size: large;
+}
+
+.item-type{
+    font-size: smaller;
+    margin-right: 5px;
+    color: var(--bg);
+    background-color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 5px;
+    padding: 1px 3px 1px 3px;
+    max-width: max-content;
+}
+
+.item-rating{
+    margin: 1.5rem 0 0.5rem 0;
+}
+
+.num-of-reviews{
+    margin-left: 5px;
 }

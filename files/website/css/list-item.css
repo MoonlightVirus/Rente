@@ -1,0 +1,175 @@
+/* --- For listing items CSS --- */
+.list-item-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 8em;
+    margin-bottom: 8em;
+}
+
+
+.list-item-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2em;
+    width: 55%;
+    min-width: 640px;
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    padding: 2.5em;
+    color: var(--text);
+}
+
+.form-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+
+.listing-type-options {
+    display: flex;
+    flex-direction: row;
+    gap: 1em;
+    width: 100%;
+}
+
+.radio-card {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8em;
+    padding: 1.2em;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    background-color: #FAFAFA;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.radio-card:hover {
+    border-color: var(--primary);
+    background-color: rgba(255, 121, 24, 0.02);
+}
+
+/* Highlight active selected option */
+.radio-card:has(input[type="radio"]:checked) {
+    border: 1.5px solid var(--primary);
+    background-color: rgba(255, 121, 24, 0.05);
+    box-shadow: 0px 4px 10px rgba(255, 121, 24, 0.1);
+}
+
+.radio-card input[type="radio"] {
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    cursor: pointer;
+}
+
+.radio-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+}
+
+.radio-title {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.radio-sub {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capts);
+    color: var(--muted);
+    line-height: 1.3;
+}
+
+
+.image-upload-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1em;
+    padding: 1.5em;
+    border: 2px dashed var(--stroke);
+    border-radius: var(--radius);
+    background-color: #FAFAFA;
+    align-items: center;
+}
+
+.image-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.8em;
+    width: 100%;
+    margin-top: 0.5em;
+}
+
+.image-preview-item {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.6em;
+    overflow: hidden;
+    border: 1px solid var(--stroke);
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.image-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-photo-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background-color: rgba(0, 0, 0, 0.65);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.remove-photo-btn:hover {
+    background-color: var(--statred);
+}
+
+
+.cover-photo-badge {
+    position: absolute;
+    bottom: 4px;
+    left: 4px;
+    background-color: var(--primary);
+    color: #FFFFFF;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+    opacity: 0.5;
+}
+

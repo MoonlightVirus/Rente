@@ -26,6 +26,9 @@ button {
 }
 
 .welcome-dash {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     padding: 28px 32px;
     color: var(--bg);
     background: var(--primary);
@@ -50,6 +53,53 @@ button {
     justify-content: space-between;
     margin-top: 32px;
 }
+
+#icon-plus {
+    position: absolute;
+    background-position: -294px -98px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -36px;
+    margin-right: -132px;
+    margin-top: -36px;
+    margin-bottom: -36px;
+    transform: scale(0.8) rotate(45deg);  
+}
+
+.list-items {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg);
+    border: solid 2px var(--stroke);
+    border-radius: 50px;
+    width: 8em;
+    padding-right: 1.2em;
+    white-space: no-wrap;
+}
+
+.list-btn {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    background: transparent;
+    border: none;
+    padding-right: 1em;
+    padding: 0.75em 1em;
+    color: var(--text);
+    font-weight: 700;
+    font-size: var(--para);
+    cursor: pointer;
+}
+
+.list-items:hover {
+    background: rgba(247, 247, 247, 0.75);
+    border-radius: 50px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+
 
 /* Listed or Rented Toggle */
 .toggle-group {
