@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="../../css/global-style.css">
+    <link rel="stylesheet" href="../../css/payment/payment-page.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../javascript/global-javascript.js" type="text/javascript"></script>
+</head>
+
+<body>
+
+    <form>
+        <label for = "creditcardoption">Credit Card Option</label>
+        <input type="radio" id="creditcardoption" name = "paymentMethod" value="Credit Card" required>
+        <label for="ccn">Credit Card Number</label>
+        <input type="tel" id="ccn" name="ccn" required inputmode="numeric" pattern="[0-9-]{13,16}"
+            title="Please enter a valid credit card number" placeholder="xxxx-xxxx-xxxx-xxxx" maxlength="19">
+
+        <label for="expDate">Expiration Date</label>
+        <input type="month" id="expDate" name="expDate" required>
+
+        <label for="cvv">CVV</label>
+        <input type="password" id="cvv" name="cvv" required inputmode="numeric" pattern="[0-9]{3,4}"
+            title="Please enter a valid CVV number you dumbass" placeholder="xxx" maxlength="4">
+
+<li>
+    <label for="GCash">GCash</label>
+    <input type="radio" id="GCash" name="paymentMethod" value="GCash" required>
+    <label for="PayPal">PayPal</label>
+    <input type="radio" id="PayPal" name="paymentMethod" value="PayPal">
+
+</li>
+
+
+
+
+
+
+<label for="returnDate">Return Date</label>
+<input type="date" id="returnDate" name="returnDate" required>
+<input type="submit" value="Submit">
+</form>
+
+<div>
+    <div class = "payment-summary-text">
+        <h1>Your about to rent something!</h1>
+        <h2>from lister</h2>
+
+        <h3>Php 69</h3>
+    </div>
+
+    <div class = "payment-image">
+        
+    </div>
+</div>
+
+</body>
+</html>
