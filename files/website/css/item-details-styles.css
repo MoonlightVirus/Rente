@@ -69,6 +69,7 @@
     width: 96px;                 
     height: 96px;     
     flex-shrink: 0;
+    margin-top: 3px;
     margin-left: -40px;
     margin-right: -40px;
     scale: 0.20;
@@ -273,6 +274,19 @@
     font-size: large;
 }
 
+.star-rating{
+    max-height: fit-content;
+    margin: -2em  0 -2.5em 0;
+}
+
+#item-rating .iconOrange{
+    margin-bottom: 5px;
+}
+
+#num-of-reviews{
+    margin-left: 0.5em;
+}
+
 /* other pages */
 
 .renter-review{
@@ -289,10 +303,7 @@
     font-weight: bold;
 }
 
-.star-rating{
-    max-height: fit-content;
-    margin: -2em 0 -2.5em 0;
-}
+
 
 #review-date{
     margin-left: -2.5em;
