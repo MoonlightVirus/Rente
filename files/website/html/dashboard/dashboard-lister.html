@@ -9,6 +9,7 @@
         <link rel="stylesheet" type="text/css" href="../../css/global-style.css">
         <link rel="stylesheet" type="text/css" href="../../css/dashboard.css">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
         <script src="../../javascript/global-javascript.js" type="text/javascript"></script>
     </head>
 
@@ -97,7 +98,7 @@
             <h3>Summary</h3>
 
             <div class="summary-grid">
-                <div id="nums">
+                <div class="nums">
                     <div class="num-card">
                         <p>4</p>
                         <p>ITEMS OUT FOR RENT</p>
@@ -111,33 +112,32 @@
                         <p>PENDING REQUESTS</p>
                     </div>
                 </div>
-
-                <div id="profit-chart">
-                    <div class="chart-hdr">
-                        <p>RENTAL EARNINGS</p>
-                        <div class="toggle-group">
-                            <button type="button" class="toggle-btn active">Yearly</button>
-                            <button type="button" class="toggle-btn">Monthly</button>
-                        </div>                        
-                    </div>
-
-                     <div class ="chart-body">
-                        <p>chart goes here</p>
-                    </div>
-                </div>
-
-                <div id="most-rented-chart">
-                     <div class="chart-hdr">
-                        <p>MOST RENTED ITEMS</p>
-                        <div class="toggle-group">
-                            <button type="button" class="toggle-btn active">Yearly</button>
-                            <button type="button" class="toggle-btn">Monthly</button>
+                <div class="chart-container">
+                    <div id="profit-chart">
+                        <div class="chart-hdr">
+                            <p>RENTAL EARNINGS</p>
+                            <div class="toggle-group">
+                                <button type="button" class="toggle-btn active">Yearly</button>
+                                <button type="button" class="toggle-btn">Monthly</button>
+                            </div>                        
+                        </div>
+                        <div class ="chart-body">
+                            <canvas id="profit-chart-js"></canvas>
                         </div>
                     </div>
-                    <div class ="chart-body">
-                        <p>chart goes here</p>
+
+                    <div id="most-rented-chart">
+                        <div class="chart-hdr">
+                            <p>MOST RENTED ITEMS</p>
+                            <div class="toggle-group">
+                                <button type="button" class="toggle-btn active">Yearly</button>
+                                <button type="button" class="toggle-btn">Monthly</button>
+                            </div>
+                        </div>
+                        <div class ="chart-body">
+                            <canvas id="most-rented-chart-js"></canvas>
+                        </div>
                     </div>
-                    
                 </div>
             </div>
         </section>
@@ -286,6 +286,6 @@
         </div>
     </footer>
 
-
+    <script src="../../javascript/dashboard.js"></script>
     </body>
 </html>
