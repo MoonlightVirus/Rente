@@ -222,3 +222,7 @@
 .num-of-reviews{
     margin-left: 5px;
 }
+
+.item-category {
+    display: none;
+}
