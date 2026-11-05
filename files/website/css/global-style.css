@@ -94,7 +94,14 @@ button, input, textarea, select {
     background-repeat: no-repeat;
     scale: 0.25;
 }
-
+.icon-arrow-up{
+    background-position: 0px 0px;
+    margin:-40px
+}
+.icon-arrow-down{
+    background-position: -98px 0px;
+    margin:-40px
+}
 /* just trial and error lol*/
 #icon-search { 
     background-position: -588px -588px; 
@@ -123,7 +130,23 @@ button, input, textarea, select {
     transform: scale(1.2); 
     transition: transform 0.2s ease-in-out;
 }
+#icon-check {
+    background-position: -588px -98px;
+    margin: -35px -40px -40px -35px;
+    transform: scale(0.9); 
 
+}
+
+#icon-cross {
+    background-position: -490px -196px;
+    margin: -30px;
+    transform: scale(1.5); 
+}
+#icon-circle-check{
+    background-position: -672px -98px;
+    margin: -30px;
+    transform: scale(1.5); 
+}
 #icon-dashboard:hover { 
     transform: scale(1.5); 
 }

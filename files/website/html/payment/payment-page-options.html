@@ -1,22 +1,181 @@
+<!DOCTYPE html>
 <html>
 
 <head>
-    <link rel="stylesheet" href="/css/global-styles.css">
-    <link rel="stylesheet" href="/css/payment/payment-page.css">
+
+    <link rel="stylesheet" href="../../css/global-style.css">
+    <link rel="stylesheet" href="../../css/marketplace-styles.css">
+    <link rel="stylesheet" href="../../css/payments.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="../../javascript/global-javascript.js" type="text/javascript"></script>
+    <script src="../../javascript/payment-page-options.js" type="text/javascript"></script>
+
 </head>
 
 <body>
-    <div class="paymentTypeContainer">
-        This is the payment page
-        <h2 class = "paymentTypeTitle " id = "monthly">MONTHLY</h2>
 
+
+
+
+    <div class="paymentHeader">
+        <div>
+            <h1>You're about to buy: Sony</h1>
+            <span>User: John Doe</span>
+            <span class="iconOrange icon-verified"></span>
+        </div>
+        <div class="page-buttons">
+            <span class="subtitles">1-2</span>
+            <div class="page-buttons">
+                <button class="small-button">
+                    <span class="iconWhite icon-arrow-up" id="left"></span>
+                    <span>Right</span>
+                </button>
+                <button class="small-button">
+                    <span class="iconWhite icon-arrow-down" id="right"></span>
+                    <span>Back</span>
+                </button>
+            </div>
+        </div>
     </div>
+    <form>
+        <div class="full-wrapper">
+            <div class="payment-wrapper">
+                <label for="button1" class="labelcard">
+                    <div class="card-basic">
+                        <div class="full-card">
+                            <div class="card-header">
+                                <h2 class="type">MONTHLY</h2>
+                                <span class="fullprice">
+                                    <span class="currency">Php</span>
+                                    <span class="price">68</span>
+                                </span>
+                            </div>
+                            <span class="subtitle">Must be paid at the end of the month i.e. January 31</span>
+                            <hr class="card-line">
+
+
+
+                            <div class="card-description">
+                                <ul>
+                                    <li>
+                                        <span class="list-line">
+                                            Access to all basic features
+                                            <span class="iconOrange" id="icon-check"></span>
+                                        </span>
+                                    </li>
+                                    <li>
+                                        <span class="list-line">
+                                            1 month subscription
+                                            <span class="iconOrange" id="icon-check"></span>
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <input type="radio" id="button1" class="button-card" name="payment-option">
+                        </div>
+
+                    </div>
+
+
+                </label>
+
+
+
+
+            </div>
+            <div class="payment-wrapper">
+                <label for="button2" class="labelcard">
+                    <div class="card-basic">
+                        <div class="full-card">
+                            <div class="card-header">
+                                <h2 class="type">YEARLY</h2>
+                                <span class="fullprice">
+                                    <span class="currency">Php</span>
+                                    <span class="price">68</span>
+                                </span>
+                            </div>
+                            <span class="subtitle">Must be paid at the end of the year since this transaction started
+                                i.e. January 31</span>
+                            <hr class="card-line">
+
+
+
+                            <div class="card-description">
+                                <ul class="description-list">
+                                    <li>
+                                        <span class="list-line">
+                                            Access to item in a year
+                                            <span class="iconOrange" id="icon-check"></span>
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <input type="radio" id="button2" class="button-card" name="payment-option">
+                        </div>
+
+                    </div>
+
+
+                </label>
+
+
+
+
+            </div>
+        </div>
+
+
+        <button type="submit" class="submit-button">Submit</button>
+    </form>
+
+
+
+
+
     <template id="paymentTypeTemplate">
-        <div class="paymentTypeContainer">
-            This is the payment page
-            <p>{{listerPaymentMethod}}</p>
+        <div class="payment-wrapper">
+            <label class="labelcard">
+                <div class="card-basic">
+                    <div class="full-card">
+                        <div class="card-header">
+                            <h2 class="type">MONTHLY</h2>
+                            <span class="fullprice">
+                                <span class="currency">Php</span>
+                                <span class="price">68</span>
+                            </span>
+                        </div>
+                        <span class="subtitle">Must be paid at the end of the month i.e. January 31</span>
+                        <hr class="card-line">
+
+
+
+                        <div class="description-list-div">
+                            <ul class="description-list">
+                                <li>
+                                    <span class="list-line">
+                                        Access to all basic features
+                                        <span class="iconOrange" id="icon-check"></span>
+                                    </span>
+                                </li>
+                                <li>
+                                    <span class="list-line">
+                                        1 month subscription
+                                        <span class="iconOrange" id="icon-check"></span>
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                        <input type="radio" id="button" class="button-card" name="payment-option">
+                    </div>
+
+                </div>
+
+
+            </label>
+
+
+
+
         </div>
     </template>
 </body>
