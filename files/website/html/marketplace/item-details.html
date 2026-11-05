@@ -86,15 +86,75 @@
         </div>
 
         <div id="item-rent">
-            <h1>item-rent</h1>
+            <div id="item-name-loc-rating-div">
+                <h1 id="item-name">Sony Alpha a7 III Mirrorless Camera Kit</h1>
+                <div id="loc-and-rating">
+                    <div id="item-location">
+                        <span class="iconOrange" id="icon-location"></span>
+                        <p>Laguna</p>
+                    </div>
+                    <div id="item-rating">
+                        <div class="star-rating">
+                            <span class="iconOrange" id="icon-star"></span>
+                            <span class="iconOrange" id="icon-star"></span>
+                            <span class="iconOrange" id="icon-star"></span>
+                            <span class="iconOrange" id="icon-halfstar"></span>
+                            <span class="iconOrange" id="icon-outlinestar"></span>
+                        </div>
+                        <p id="num-of-reviews">&lpar;13&rpar;</p>
+                    </div>
+                </div>
+            </div>
+            
+
+            <div class="price-div">
+                <p>Rent Price:</p>
+                <p id="rent-price">Php 1,500 &sol;day</p>
+            </div>
+
+            <div class="price-div">
+                <p>Try-Before-Buy Price:</p>
+                <p id="tbb-price">Php 80,000</p>
+            </div>
+
+            <div id="item-rent-duration-div">
+                <h2>Select a Date:</h2>
+                <div class="label-input-div">
+                    <label for="start">Start date</label>
+                    <input type="date" id="rent-start-date" name="rent-start-date" value="2026-11-07" min="2026-11-07">
+                </div>
+                
+                <div class="label-input-div">
+                    <label for="start">Return date</label>
+                    <input type="date" id="rent-start-date" name="rent-return-date" value="2026-11-08" min="2026-11-08">
+                </div>
+            </div>
+
+            <button>Rent Now</button>
         </div>
 
         <div id="item-more-info">
-            <h1>item-more-info</h1>
+            <div id="info-tabs">
+                <a class="nav-button" id="button-active" href="item-details.html">Description</a>
+                <a class="nav-button" href="item-details-reviews.html">Reviews</a>
+                <a class="nav-button" href="item-details-rentalterms.html">Rental Terms</a>
+            </div>
+            <div id="item-more-info-content">
+                <p>High-performance 24.2MP full-frame camera kit. Includes 28-70mm lens, 2x extra batteries, 64GB SD card, and a padded travel bag. Perfect for weekend events, vlogging, and portrait photography.</p>
+            </div>
         </div>
 
         <div id="item-user">
-            <h1>item-user</h1>
+    
+            <img src="../../../assets/images/profile-picture-placeholder.jpg" alt="Profile Picture">
+          
+            <div class="lister-name">
+                <div class="disp-name-and-badge">
+                    <h2 id="user-display-name">Juan De La Cruz</h2>
+                    <span class="iconOrange" id="icon-verified"></span>
+                </div>
+                <p id="username">@johndoe</p>
+            </div>
         </div>
     </main>
     
