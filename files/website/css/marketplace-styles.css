@@ -276,3 +276,8 @@ display: grid;
 .item-category {
     display: none;
 }
+
+.item-detail-link{
+    text-decoration: none;
+    color: var(--text);
+}
