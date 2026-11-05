@@ -21,6 +21,10 @@ $(document).ready(function() {
         window.location.replace("../dashboard/dashboard-lister.html");
     });
 
+    $('.rent-items').on('click', function(){
+        window.location.replace("../marketplace/marketplace.html");
+    })
+
     $('.list-items').on('click', function(){
         window.location.replace("../marketplace/list-items.html");
     })

@@ -75,7 +75,7 @@ button {
     background-color: var(--bg);
     border: solid 2px var(--stroke);
     border-radius: 50px;
-    width: 8em;
+    width: 8.5em;
     padding-right: 1.2em;
     white-space: no-wrap;
 }
@@ -92,7 +92,39 @@ button {
     cursor: pointer;
 }
 
+.rent-items {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg);
+    border: solid 2px var(--stroke);
+    border-radius: 50px;
+    width: 8.5em;
+    padding-right: 1.2em;
+    white-space: no-wrap;
+}
+
+.rent-btn {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    background: transparent;
+    border: none;
+    padding-right: 1em;
+    padding: 0.75em 1em;
+    color: var(--text);
+    font-weight: 700;
+    font-size: var(--para);
+    cursor: pointer;
+}
+
 .list-items:hover {
+    background: rgba(247, 247, 247, 0.75);
+    border-radius: 50px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.rent-items:hover {
     background: rgba(247, 247, 247, 0.75);
     border-radius: 50px;
     color: var(--text);
@@ -340,6 +372,20 @@ td:first-child {
     height:30px;
     width:30px;
 }
+
+#icon-cart2 {
+    background-position: -490px -98px;
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -36px;
+    margin-right: -136px;
+    margin-top: -36px;
+    margin-bottom: -36px;
+    transform: scale(0.8);       
+}
+
 
 #icon-star {
     background-position: -98px -686px;
