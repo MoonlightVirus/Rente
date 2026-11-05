@@ -810,12 +810,6 @@ body {
     width: 100%;
 }
 
-.lister-name {
-    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
-    font-size: 1.2em;
-    font-weight: 800;
-    color: var(--text);
-}
 
 .status-badge {
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
