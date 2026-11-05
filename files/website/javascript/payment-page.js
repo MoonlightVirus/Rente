@@ -1,5 +1,6 @@
 $(document).ready(function () {
     console.log("Working")
+    loadHeader()
     const paymentfullcard = $("#paymentTypeTemplate");
     const wrapperReference = $(".full-wrapper");
 
@@ -18,7 +19,11 @@ $(document).ready(function () {
         return radioButtons
     }
   
-
+    function loadHeader(){
+        $(".paymentHeader-placeholder").load(
+            "header-payment.html"
+        );
+    }
 
     function longListToArrayWords(longList){
         return longList.split("\n")
@@ -63,13 +68,27 @@ $(document).ready(function () {
         newPaymentFullCard.find(".labelcard").attr("for", newButtonID)
         wrapperReference.append(newPaymentFullCard)
     }
-    createNewPaymentCard(
-        "DAILY",
-        "₱268",
-        "Perfect for short-term users!",
-        `Access to all daily features
-        Unlimited browsing
-        Standard customer support
-        No recurring payments`
-    );
+    if (paymentfullcard.length > 0 && wrapperReference.length > 0) {
+        createNewPaymentCard(
+            "DAILY!",
+            "₱268",
+            "Perfect for short-term users!",
+            `Access to all daily features
+            Unlimited browsing
+            Standard customer support
+            No recurring payments`
+        );
+
+        createNewPaymentCard(
+            "Try then Buy!",
+            "Final Price 268",
+            "Perfect for short-term users!",
+            `Access to all daily features
+            Unlimited browsing
+            Standard customer support
+            No recurring payments`
+        );
+    }
+
+    loadFooter();
 });
