@@ -46,4 +46,17 @@ $(document).ready(function() {
         }
     });
 
+
+
 });
+
+    function loadFooter(){
+        $(".footer-placeholder").load("../footerPages/reusable-footer.html",
+        function (response, status, xhr) {
+            console.log("Footer loading status:", status);
+
+            if (status === "error") {
+                console.error(xhr.status, xhr.statusText);
+            }
+        });
+    }

@@ -372,6 +372,7 @@ footer{
 footer li img {
     max-width: 50%;
     height: auto;
+    
 }
 
 .footerDiv{
@@ -380,12 +381,14 @@ footer li img {
     margin: 0.5rem;
     color: #ff7918;
     font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    align-self:flex-start
 }
 
 #footer-logo{
     flex-grow: 2;
     padding-left: 1rem;
     padding-top: 1rem;
+
 }
 
 .footerElements{
@@ -393,6 +396,10 @@ footer li img {
     color: #421800;
     font-family: "HelveticaNowDisplay", "FreeSans", Arial, sans-serif;
     padding: 0;
+    justify-self: flex-start;
+}
+.footerRights{
+    justify-self: center;
 }
 
 .footerElements > li > a{
