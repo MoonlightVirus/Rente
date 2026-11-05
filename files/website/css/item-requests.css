@@ -1,0 +1,214 @@
+/* --- Item Request Page CSS*/
+
+.request-items-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    width: 100%;
+    margin-left: 1.2em;
+    margin-right: 1.2em;
+    margin-top: 1.7em;
+    padding: 2em;
+}
+
+.post-request-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    background-color: var(--bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+    padding: 2em;
+    padding-bottom: 1em;
+    width: 100%;
+}
+
+.request-form-header {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--h3);
+    font-weight: var(--fweight-sub);
+    color: var(--text);
+}
+
+.post-inputs {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+}
+
+.post-title {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    font-weight: var(--fweight-sub);
+    width: 98%;
+    height: 2.5rem;
+    border: none;
+    padding-top: 2em;
+    padding-bottom: 2em;
+    margin-top: 0.5em;
+    margin-bottom: 1.2em;
+    margin-left: 1em;
+    border-bottom: solid 2px var(--stroke);
+}
+
+.post-title:focus {
+    outline: none;
+}
+
+.post-description {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capt);
+    font-weight: var(--fweight-para);
+    width: 100%;
+    border: none;
+    padding: 1em;
+}
+
+.post-description:focus {
+    outline: none;
+}
+
+.cat-select {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 11.5rem;
+    margin-left: 1em;
+    gap: 4px;
+    border: solid 1px var(--primary);
+    border-radius: 20px;
+    padding-left: 2px;
+}
+
+#post-category {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capt);
+    font-weight: var(--fweight-para);
+    height: 2.5em;
+    border: none;
+    outline: none;
+    appearance: none;
+    width: 70%;
+}
+#icon-tag {
+    background-position: -294px -686px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: -32px;
+    margin-right: -32px;
+    margin-top: -32px;
+    margin-bottom: -32px;
+    transform: scale(0.9);
+}
+
+.post-form-foot {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start; 
+    justify-content: space-between;
+    gap: 1em;
+    width: 100%;
+    margin-left: 1em;
+    margin-top: 1em;
+}
+
+#post-attach-pic::file-selector-button {
+    display: flex;
+    align-items: flex-start;
+    width: 15em;
+    height: 2.5em;
+    outline: none;
+    border: solid 1px var(--primary);
+    border-radius: 20px;
+
+}
+
+.attach-pic-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.attach-pic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5em;
+    padding: 0 1.2em;
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+    background-color: var(--bg);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.attach-pic:hover {
+    background-color: rgba(255, 121, 24, 0.05);
+}
+
+.attach-btn-text {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capt);
+    font-weight: var(--fweight-sub);
+    color: var(--text);
+}
+
+.attach-pic input[type="file"] {
+    display: none;
+}
+
+#icon-photo {
+    background-position: -588px -392px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: -35px;        
+    margin-right: -35px; 
+    transform: scale(0.9);
+}
+
+.file-name-preview {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 0.4em;
+    text-align: center;
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.foot-left {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1.2em;
+}
+
+.post-form-btn {
+    height: 2.5em;
+    padding: 0 1.5em;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capt);
+    font-weight: var(--fweight-sub);
+    background-color: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.post-form-btn:hover {
+    opacity: 0.9;
+}
+

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RENTE | Request Items</title>
+    <link rel="icon" type="image/png" href="../../../assets/images/icons/RENTE-ICON.png">
+    <link rel="stylesheet" href="../../css/global-style.css">
+    <link rel="stylesheet" href="../../css/marketplace-styles.css">
+    <link rel="stylesheet" href="../../css/item-requests.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../../javascript/global-javascript.js" type="text/javascript"></script>
+    <script src="../../javascript/item-requests.js" type="text/javascript" defer></script>
+</head>
+<body>
+
+    <header class="header">
+            <a class="header-logo" href="../index.html">
+                <img src="../../../assets/images/icons/RENTE-LOGO-WHITE.png" alt="Rente Logo">
+            </a>
+
+            <form class="headerSearch" action="../marketplace/marketplace.html" method="get" role="search">
+                <input class="headerSearchBar" name="search" type="search" placeholder="Search for an item">
+                <button class="searchButton" type="submit">
+                    <span class="iconWhite" id="icon-search"></span>
+                </button>
+            </form>
+
+            <div class="headerNav">
+                <a class="navButtons" href="../dashboard/dashboard-lister.html">
+                    <span class="iconWhite" id="icon-dashboard"></span>
+                </a>
+                <a class="navButtons" href="../marketplace/marketplace.html">
+                    <span class="iconWhite" id="icon-cart"></span>
+                </a>
+
+                <div class="settings-popup-container">
+                    <button class="navButtons" id="settings-btn" type="button">
+                        <span class="iconWhite" id="icon-settings"></span>
+                    </button>
+
+                    <div class="settings-popup">
+                        <div class="popup-section">
+                            <h4 class="popup-title">Settings</h4>
+                            <ul class="popup-list">
+                                <li><a href="../settings/account-settings.html">Accounts & Security</a></li>
+                                <li><a href="../profile/profile-edit.html">Edit Profile</a></li>
+                                <li><a href="../settings/privacy-settings.html">Privacy</a></li>
+                                <li><a href="Language-idk">Language</a></li>
+                                <li><a href="../settings/notification-settings.html">Notifications</a></li>
+                            </ul>
+                        </div>
+
+                        <hr class="settings-divider">
+
+                        <div class="popup-section">
+                            <h4 class="popup-title">Support</h4>
+                            <ul class="popup-list">
+                                <li><a href="../settings/help-center.html">Help Center</a></li>
+                                <li><a href="../footerPages/faq.html">Frequently Asked Questions</a></li>
+                                <li><a href="../footerPages/terms-of-service.html">Terms & Policies</a></li>
+                                <li><a href="../footerPages/about-us.html">About Us</a></li>
+                            </ul>
+                        </div>
+
+                        <hr class="settings-divider">
+                        <button class="logout-btn" type="button">Log out</button>
+                    </div>
+                </div>
+
+                <a class="navButtons" href="../profile/profile-edit.html">
+                    <span class="iconWhite" id="icon-user"></span>
+                </a>
+            </div> 
+    </header>
+
+<!-- Sidebar -->
+    <main id="marketplace-main">
+        <div class="sidebar-main">
+            <h2 class="marketplace-title">Items Requests</h2>
+            <div id="categories-div">
+                <h1>All Categories</h1>
+                <ul>
+                    <li id="active-category">Digital Devices</li>
+                    <li>Power Tools</li>
+                    <li>Lighting Equipment</li>
+                    <li>Hair Care Tools</li>
+                    <li>Childcare Items</li>
+                </ul>
+            </div>
+
+            <div class="request-items">
+                <a class="request-nav-btn" href="../marketplace/marketplace.html" style="text-decoration: none;"> Back to Marketplace</a>
+            </div>
+        </div>
+  
+
+        <div class="request-items-container">
+            <form class="post-request-card" id="post-request-form">
+                <h3 class="request-form-header">Can't Find What You Need? Post a Request!</h3>
+
+                <div class="post-inputs">
+                    <input class="post-title" id="title-post" type="text" placeholder="What item are you looking for? (e.g. Sony Alpha A7 III Camera)" required>
+                    <textarea class="post-description" id="desc-post" type="text" rows="4" placeholder="Add specifics such as budget, target dates, locations, and others" required></textarea>
+                </div>
+
+                <div class="post-form-foot">
+                    <div class="foot-left">
+                        <div class="cat-select">
+                            <span class="iconOrange" id="icon-tag"></span>
+                            <select id="post-category" required>
+                                <option value="" disabled selected>Select Category</option>
+                                <option value="Digital Devices">Digital Devices</option>
+                                <option value="Power Tools">Power Tools</option>
+                                <option value="Lighting Equipment">Lighting Equipment</option>
+                                <option value="Hair Care Tools">Hair Care Tools</option>
+                                <option value="Childcare Items">Childcare Items</option>
+                            </select>
+                        </div>
+                        <div class="attach-pic-container">
+                            <label class="attach-pic" for="post-attach-pic">
+                                <span class="iconOrange" id="icon-photo"></span>
+                                <span class="attach-btn-text">Attach Photo</span>
+                                <input id="post-attach-pic" type="file" accept="image/*">
+                            </label>
+                            <span class="file-name-preview" id="file-name-preview">No file chosen</span>
+                        </div>
+                    </div>
+
+                    <div class="post-container">
+                        <button class="post-form-btn" id="submit-request-btn" type="submit">Post Request</button>
+                    </div>
+                </div>
+            </form>
+
+
+
+        </div>
+
+
+
+
+
+    </main>
+
+    <footer>
+        <div class="footerDiv" id="footer-logo">
+            <ul class="footerElements">
+                <li><img src="../../../assets/images/icons/RENTE-LOGO-ORANGE.png" alt="Rente Logo"></li>
+                <li>© 2026 Rente All Rights Reserved</li>
+            </ul>
+        </div>
+
+        <div class="footerDiv">
+            CONTACT
+            <ul class="footerElements">
+                <li>rente@email.com</li>
+                <li>0912 345 6789</li>
+            </ul>
+        </div>
+
+        <div class="footerDiv">
+            RENTE
+            <ul class="footerElements">
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </div>
+
+        <div class="footerDiv">
+            CUSTOMER
+            <ul class="footerElements">
+                <li><a href="rental-terms-template.html">Rental Terms Template</a></li>
+                <li><a href="report-user.html">Report User</a></li>
+            </ul>
+        </div>
+
+        <div class="footerDiv">
+            LEGAL
+            <ul class="footerElements">
+                <li><a href="terms-of-service.html">Terms of Service</a></li>
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            </ul>
+        </div>
+    </footer>
+    
+</body>
+</html>
