@@ -768,6 +768,13 @@ td:first-child {
     gap: 6px;
 }
 
+.request-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
 .request-wrapper h4{
     font-size: var(--para);
     font-weight: 700;
