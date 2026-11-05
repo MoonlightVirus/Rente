@@ -100,7 +100,6 @@ button {
 }
 
 
-
 /* Listed or Rented Toggle */
 .toggle-group {
     display: inline-flex;
@@ -147,15 +146,16 @@ button {
 
 /* Summary Grid */
 .summary-grid {
-    display: grid;
-    grid-template-columns: 200px 1fr 1fr;
-    gap: 16px;
+    display: flex;
+    align-items:stretch;
+    gap:20px;
 }
  
 #nums {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
+    flex: 0 0 250px;
 }
  
 .num-card,
@@ -169,12 +169,11 @@ button {
 }
  
 .num-card {
-    display: flex;
     flex: 1;
+    display:flex;
     flex-direction: column;
-    align-items: center;
+    align-items:center;
     justify-content: center;
-    padding: 14px 8px;
     text-align: center;
 }
  
@@ -191,18 +190,28 @@ button {
     font-weight: 600;
     letter-spacing: 0.03em;
 }
+
+.chart-container {
+    display:flex;
+    gap: 20px;
+    flex: 1;
+    min-width:0;
+}
  
 #profit-chart,
 #most-rented-chart {
-    display: flex;
-    flex-direction: column;
-    padding: 14px 16px;
+    flex: 1;
+    min-width: 0;
+    display:flex;
+    flex-direction:column;
+    padding:20px;
 }
  
 .chart-hdr {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-bottom: 16px;
 }
  
 .chart-hdr p {
@@ -211,11 +220,9 @@ button {
 }
  
 .chart-body {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: center;
-    min-height: 200px;
+    position:relative;
+    flex:1;
+    min-height: 300px;
     color: var(--muted);
 }
 
@@ -539,45 +546,17 @@ td:first-child {
  
 @media (max-width: 1200px) {
     .summary-grid {
-        grid-template-columns: 1fr;
+        flex-direction:column;
     }
  
     #nums {
         flex-direction: row;
+        flex:none;
     }
  
-    #metrics {
-        grid-template-columns: 1fr;
+    .num-card{
+        flex:1;
+        padding:16px;
     }
 }
  
-@media (max-width: 640px) {
-    nav {
-        flex-wrap: wrap;
-        gap: 12px;
-    }
- 
-    .search-bar {
-        order: 3;
-        flex-basis: 100%;
-        max-width: none;
-    }
- 
-    .nav-icons {
-        margin-left: auto;
-    }
- 
-    #nums {
-        flex-direction: column;
-    }
- 
-    #welcome-title {
-        font-size: var(--h3);
-    }
-
-    table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-}
