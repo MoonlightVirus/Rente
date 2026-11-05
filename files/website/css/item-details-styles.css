@@ -8,7 +8,7 @@
 
 #item-details-main > div{
     min-height: max-content;
-    padding: 1rem;
+    padding: 2rem;
     border: 1px solid var(--stroke);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
@@ -115,7 +115,8 @@
     outline: 1px solid var(--primary);
 }
 
-#item-pics, #item-rent, #item-more-info, #item-reviews-div{
+
+#item-pics, #item-more-info, #item-reviews-div{
     display: flex;
     gap: 1em;
     padding: 1em;
@@ -127,18 +128,24 @@
     align-items: center;
 }
 
-#item-rent, #item-rent-duration-div{
-    justify-content: flex-start;
-    align-items:flex-start;
-}
-
-#item-rent-duration-div{
+#item-rent {
     display: flex;
-    gap: 0.5em;
     flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 2rem 2.2rem;
+    gap: 1.25rem;
+    box-sizing: border-box;
 }
 
-#loc-and-rating, #item-location, #item-rating, .disp-name-and-badge{
+#item-rent-duration-div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: inherit;
+}
+.disp-name-and-badge{
     display: flex;
     gap: 0;
     justify-content: flex-start;
@@ -146,46 +153,81 @@
     height: 1rem;
 }
 
+#loc-and-rating {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 0.2rem;
+}
+
+#item-location {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding-right: 1rem;
+    border-right: 1px solid var(--stroke);
+    height: 1rem;
+}
+
+#item-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
 #loc-and-rating{
     margin-top: 0.5em;
 }
 
-#item-location{
-    padding-right: 1em;
-    margin-right: 1em;
-    border-right: 1px solid var(--stroke);
+.price-div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    width: 100%;
 }
 
-.price-div{
-    min-width: max-content;
-}
-
-.price-div > p:not(#rent-price, #tbb-price){
+.price-div > p:not(#rent-price, #tbb-price) {
     color: var(--muted);
+    font-size: var(--capt);
 }
 
-#rent-price{
-    font-weight: bold;
-    font-size: xx-large;
+#rent-price {
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--text);
+    line-height: 1.1;
 }
 
 #tbb-price, .label-input-div > label{
     font-size: larger;
 }
 
+#tbb-price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
 #item-rent > button{
     min-width: 80%;
-    padding: 1em;
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    margin-top: 0.5rem;
     align-self: center;
     background-color: var(--primary);
     border: solid 1px var(--stroke);
     box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.25);
     border-radius: 0.7em;
-
     font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
-    font-size: large;
+    font-size: 1.1rem;
     color: #FEFEFE;
+    cursor: pointer;
+    transition: all 0.15s ease;
 }
+
+
 
 #item-rent > button:hover{
     background-color: #d64b0f;
@@ -197,12 +239,18 @@
     transform: translateY(2px);
 }
 
-#item-user{
+#item-user {
     display: flex;
     flex-direction: row;
-    padding: 1em 6em 1em 6em;
-    max-height: fit-content;
     align-items: center;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    box-sizing: border-box;
+    height: 5em;
+    gap: 1rem;
 }
 
 .lister-name{
@@ -258,35 +306,50 @@
     border-bottom: 1px solid var(--primary);
 }
 
-.label-input-div{
+.label-input-div {
     display: flex;
     flex-direction: column;
+    gap: 0.4rem;
+    width: 100%;
 }
 
-.label-input-div > input{
-    width: 200%;
-    height: 200%;
-    padding: 0.5em;
+.label-input-div > label {
+    font-size: var(--para);
+    font-weight: var(--fweight-sub);
+    color: var(--text);
+}
+
+.label-input-div > input {
+    width: 100%;
+    padding: 0.75rem 1rem;
     border: 1px solid var(--stroke);
     border-radius: var(--radius);
     color: var(--text);
-    text-align: center;
-    font-size: large;
+    font-size: var(--para);
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.15s ease;
 }
 
-.star-rating{
-    max-height: fit-content;
-    margin: -2em  0 -2.5em 0;
+.label-input-div > input:focus {
+    border-color: var(--primary);
 }
 
-#item-rating .iconOrange{
-    margin-bottom: 5px;
+.star-rating {
+    display: inline-flex;
+    align-items: center;
+    height: 1rem;
 }
 
-#num-of-reviews{
-    margin-left: 0.5em;
+#item-rating .iconOrange {
+    margin-bottom: 0;
 }
 
+#num-of-reviews {
+    font-size: var(--capt);
+    color: var(--muted);
+    margin-left: 0.2rem;
+}
 /* other pages */
 
 .renter-review{
@@ -314,6 +377,13 @@
 .renter-review #icon-verified{
     margin-bottom: 0px;
     scale: 0.18;
+}
+
+#item-more-info-content {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1em;
 }
 
 #item-more-info-content > h2{
