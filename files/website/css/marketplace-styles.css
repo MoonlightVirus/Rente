@@ -100,7 +100,7 @@
     cursor: pointer;
 }
 
-.active-category{
+#active-category{
     color: var(--primary);
     padding: 0 5px 0 0;
     cursor: default;
