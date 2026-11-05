@@ -1,12 +1,13 @@
 #item-details-main{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    margin: 5rem 2rem 5rem 2rem;
+    margin: 5rem 5rem 5rem 5rem;
     color: var(--text);
     gap: 1em;
 }
 
 #item-details-main > div{
+    min-height: max-content;
     padding: 1rem;
     border: 1px solid var(--stroke);
     border-radius: var(--radius);
@@ -113,7 +114,7 @@
     outline: 1px solid var(--primary);
 }
 
-#item-pics, #item-rent{
+#item-pics, #item-rent, #item-more-info, #item-reviews-div{
     display: flex;
     gap: 1em;
     padding: 1em;
@@ -125,9 +126,15 @@
     align-items: center;
 }
 
-#item-rent{
+#item-rent, #item-rent-duration-div{
     justify-content: flex-start;
     align-items:flex-start;
+}
+
+#item-rent-duration-div{
+    display: flex;
+    gap: 0.5em;
+    flex-direction: column;
 }
 
 #loc-and-rating, #item-location, #item-rating, .disp-name-and-badge{
@@ -161,12 +168,12 @@
     font-size: xx-large;
 }
 
-#tbb-price{
+#tbb-price, .label-input-div > label{
     font-size: larger;
 }
 
 #item-rent > button{
-    min-width: 60%;
+    min-width: 80%;
     padding: 1em;
     align-self: center;
     background-color: var(--primary);
@@ -179,10 +186,22 @@
     color: #FEFEFE;
 }
 
+#item-rent > button:hover{
+    background-color: #d64b0f;
+}
+
+#item-rent > button:active{
+    background-color: #d64b0f;
+    box-shadow: none;
+    transform: translateY(2px);
+}
+
 #item-user{
     display: flex;
     flex-direction: row;
     padding: 1em 6em 1em 6em;
+    max-height: fit-content;
+    align-items: center;
 }
 
 .lister-name{
@@ -191,6 +210,8 @@
     justify-content: center;
     align-items: flex-start;
     gap: 0.3em;
+
+    max-height: max-content;
 }
 
 #item-user img {
@@ -199,4 +220,95 @@
     border-radius: 100%;
     border: 4px solid var(--bg);
     margin-right: 1em;
+}
+
+#info-tabs{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 100%;
+    height: 3em;
+    background-color: var(--bg);
+    border-bottom: solid 1px var(--stroke);
+    box-shadow: 0 0 1em 0 var(--shadow);
+    gap: 1em;
+}
+
+.nav-button {
+    background-color: transparent;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    padding: 12px 24px;
+    width: 30%;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-button:hover {
+    background-color: rgba(200, 200, 200, 0.25);
+    border-bottom: 1px solid var(--primary);
+    cursor: pointer;
+}
+
+#button-active{
+    border-bottom: 1px solid var(--primary);
+}
+
+.label-input-div{
+    display: flex;
+    flex-direction: column;
+}
+
+.label-input-div > input{
+    width: 200%;
+    height: 200%;
+    padding: 0.5em;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-align: center;
+    font-size: large;
+}
+
+/* other pages */
+
+.renter-review{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items:flex-start;
+
+    padding-bottom: 1em;
+    border-bottom: 1px solid var(--stroke);
+}
+
+#reviewer-name{
+    font-weight: bold;
+}
+
+.star-rating{
+    max-height: fit-content;
+    margin: -2em 0 -2.5em 0;
+}
+
+#review-date{
+    margin-left: -2.5em;
+    font-size: small;
+    color: var(--muted);
+}
+
+.renter-review #icon-verified{
+    margin-bottom: 0px;
+    scale: 0.18;
+}
+
+#item-more-info-content > h2{
+    margin: 1px 0 1px 0;
+}
+
+#item-more-info-content > p{
+    margin-bottom: 5px;
 }
