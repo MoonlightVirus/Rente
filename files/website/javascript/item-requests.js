@@ -71,4 +71,38 @@ $(document).ready(function(){
 
     });
 
+
+    // sample expanded post comment js
+
+    $(document).on('submit', '#offer-form', function(event){
+        event.preventDefault();
+
+        let commentText = $('#offer-text-input').val().trim();
+
+        if(!commentText){
+            return;
+        }
+
+        const newCommentCard = `
+            <div class="comment-card">
+                <img class="comment-avatar" src="../../../assets/images/profile-picture-placeholder.jpg" alt="Lister Avatar">
+                <div class="comment-body">
+                    <div class="comment-header">
+                        <h4 class="comment-author">You <span class="badge-lister">Lister</span></h4>
+                        <span class="comment-time">Just Now</span>
+                    </div>
+                    <p class="comment-text">${commentText}</p>
+                </div>
+            </div>
+        `;
+
+        $('#comments-feed-list').append(newCommentCard);
+
+        let currentCount = parseInt($('#comments-count-num').text(), 10);
+        $('#comments-count-num').text(currentCount+1);
+
+        $('#offer-text-input').val('');
+
+    });
+
 });
