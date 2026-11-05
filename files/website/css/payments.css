@@ -1,0 +1,308 @@
+.page-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.small-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 18px;
+
+    background-color: var(--primary);
+    color: white;
+
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+
+    font-size: var(--para);
+    font-weight: var(--fweight-sub);
+
+    cursor: pointer;
+
+    transition: 
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.small-button:hover {
+    background-color: #e8660d;
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.small-button:active {
+    transform: translateY(0px);
+    box-shadow: none;
+}
+
+.small-button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+#left{
+    rotate:90deg;
+}
+
+#right{
+    rotate:90deg;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.full-wrapper {
+    display: flex;
+
+    height: 500px;
+    padding: 20px;
+    width: 100%;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 5px;
+}
+
+
+.payment-wrapper {
+    padding: 20px;
+    flex: 1;
+    min-width: 275px;
+    max-width: 400px;
+}
+
+
+/* sprite location */
+.icon-location{
+    background-position: -308px -495px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: -40px;
+    margin-right: -40px;
+    scale: 0.20;
+}
+
+.icon-verified {
+    background-position: -784px -294px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: -37px;
+    margin-right: -40px;
+    margin-top: -40px;
+    margin-bottom: -40px;
+    scale: 0.20;
+}
+
+.icon-star {
+    background-position: -98px -686px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -40px;
+    margin-right: -40px;
+    margin-top: 5px;
+    scale: 0.20;       
+}
+
+.icon-halfstar {
+    background-position: -196px -686px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -40px;
+    margin-right: -40px;
+    scale: 0.20;      
+}
+
+.icon-outlinestar {
+    background-position: -0px -686px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -40px;
+    margin-right: -40px;
+    scale: 0.20;        
+}
+
+
+.card-basic {
+    transition: box-shadow 0.3s ease, scale 1s ease;
+    padding: 20px;
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.075);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.8) 80%, rgba(194, 107, 0, 0.054) 100%);
+    height: 100%;
+}
+
+.card-basic:hover {
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.3s ease-in;
+    background-color: rgb(249, 248, 247);
+    transition: scale 0.5s;
+    scale: 1.05;
+    cursor: pointer;
+}
+
+.card-basic:default {
+    transition: all 0.3s ease-in 5s;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.075);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.8) 80%, rgba(194, 107, 0, 0.054) 100%);
+
+}
+
+
+
+.card-basic:active {
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.3);
+    background-color: rgb(255, 253, 239);
+}
+
+.full-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+}
+
+.card-description{
+    display: flex;
+    flex: 8;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.card-line {
+    width: 100%;
+    border: 1px solid var(--muted);
+    margin: 10px 0;
+}
+
+.card-header {
+    display: flex;
+
+    flex-direction: row;
+    justify-content:center;
+    align-items:flex-start;
+    gap: 20px;
+}
+.subtitle{
+
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.button-card {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    cursor: grab;
+    margin-top: auto;
+    align-self:flex-end;
+}
+
+.button-card:checked {
+    transition: all 0.3s ease-in;
+    background-color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+.card-basic:has(.button-card:checked) {
+    transition: all 0.3s ease-in;
+    box-shadow:
+        0 0 10px rgba(255, 0, 0, 0.303),
+        0 0 20px rgba(255, 166, 0, 0.346)
+}
+.card-basic:has(.button-card:checked):hover {
+    transition: all 0.3s ease-in;
+    background-color: rgba(255, 183, 0, 0.216);
+}
+
+
+
+.fullprice {
+    display: flex;
+    flex-direction: row;
+
+}
+
+
+.type {
+    letter-spacing: -0.05em;
+
+}
+
+
+
+.currency {
+    font-style: italic;
+    letter-spacing: -0.05rem;
+
+}
+
+
+.price {
+    margin:2%;
+    font-size: 2rem;
+    letter-spacing: -0.05rem;
+    font-weight: bold;
+    color: var(--primary);
+    font-family: var(--font-family);
+
+}
+
+
+
+.card-description {}
+
+
+
+.list-line {
+    font-size: 1.2rem;
+}
+
+
+
+
+
+
+
+.submit-button {}
+
+
+
+.paymentTypeContainer {}
