@@ -190,17 +190,23 @@
 }
 
 #all-item-tiles{
-    display: grid;
+display: grid;
     grid-template-columns: repeat(4, 1fr);
+    gap: 1em;
 }
 
 .item-tile{
-    padding: 0.5rem;
-    margin: 0 0.5rem 0.5rem 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0.8em;
     border: 1px solid var(--stroke);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
-        
+    background-color: var(--bg);
+    box-sizing: border-box;
+    transition: border-color 0.15s ease;
 }
 
 .item-tile:hover{
