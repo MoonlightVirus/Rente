@@ -209,13 +209,13 @@ button {
     text-align: center;
 }
  
-.num-card > div:first-child p:first-child {
+.big-num {
     color: var(--primary);
     font-size: var(--h3);
     font-weight: 700;
 }
  
-.num-card > div:first-child p:last-child {
+.num-label {
     margin-top: 6px;
     color: var(--muted);
     font-size: var(--capts);
