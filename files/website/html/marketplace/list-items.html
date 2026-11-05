@@ -1,0 +1,271 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>RENTE | List an Item</title>
+        <link rel="icon" type="image/png" href="../../../assets/images/icons/RENTE-ICON.png">
+        <link rel="stylesheet" type="text/css" href="../../css/global-style.css">
+        <link rel="stylesheet" type="text/css" href="../../css/settings.css">
+        <link rel="stylesheet" type="text/css" href="../../css/profile.css">
+        <link rel="stylesheet" type="text/css" href="../../css/list-item.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="../../javascript/global-javascript.js"></script>
+        <script src="../../javascript/list-item.js"></script>
+    </head>
+    <body>
+
+    <header class="header">
+            <a class="header-logo" href="../index.html">
+                <img src="../../../assets/images/icons/RENTE-LOGO-WHITE.png" alt="Rente Logo">
+            </a>
+
+            <form class="headerSearch" action="../marketplace/marketplace.html" method="get" role="search">
+                <input class="headerSearchBar" name="search" type="search" placeholder="Search for an item">
+                <button class="searchButton" type="submit">
+                    <span class="iconWhite" id="icon-search"></span>
+                </button>
+            </form>
+
+            <div class="headerNav">
+                <a class="navButtons" href="../dashboard/dashboard-lister.html">
+                    <span class="iconWhite" id="icon-dashboard"></span>
+                </a>
+                <a class="navButtons" href="../marketplace/marketplace.html">
+                    <span class="iconWhite" id="icon-cart"></span>
+                </a>
+
+                <div class="settings-popup-container">
+                    <button class="navButtons" id="settings-btn" type="button">
+                        <span class="iconWhite" id="icon-settings"></span>
+                    </button>
+
+                    <div class="settings-popup">
+                        <div class="popup-section">
+                            <h4 class="popup-title">Settings</h4>
+                            <ul class="popup-list">
+                                <li><a href="../settings/account-settings.html">Accounts & Security</a></li>
+                                <li><a href="../profile/profile-edit.html">Edit Profile</a></li>
+                                <li><a href="../settings/privacy-settings.html">Privacy</a></li>
+                                <li><a href="Language-idk">Language</a></li>
+                                <li><a href="../settings/notification-settings.html">Notifications</a></li>
+                            </ul>
+                        </div>
+
+                        <hr class="settings-divider">
+
+                        <div class="popup-section">
+                            <h4 class="popup-title">Support</h4>
+                            <ul class="popup-list">
+                                <li><a href="../settings/help-center.html">Help Center</a></li>
+                                <li><a href="../footerPages/faq.html">Frequently Asked Questions</a></li>
+                                <li><a href="../footerPages/terms-of-service.html">Terms & Policies</a></li>
+                                <li><a href="../footerPages/about-us.html">About Us</a></li>
+                            </ul>
+                        </div>
+
+                        <hr class="settings-divider">
+                        <button class="logout-btn" type="button">Log out</button>
+                    </div>
+                </div>
+
+                <a class="navButtons" href="../profile/profile-edit.html">
+                    <span class="iconWhite" id="icon-user"></span>
+                </a>
+            </div> 
+    </header>
+
+    <div class="list-item-container">
+        <form class="list-item-card" id="list-item-form">
+            <div class="form-header">
+                <h2 class="settings-title">List an Item for Rent</h2>
+                <p class="section-description">Fill in details about your item to publish it on the RENTE marketplace.</p>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="section-subtitle">Item Details</h3>
+
+                <div class="input-group">
+                    <label class="input-label" for="item-title">Item Name / Title</label>
+                    <div class="input-wrapper">
+                        <input class="username-input" id="item-title" type="text" placeholder="e.g. PlayStation 5 Console with 2 Controllers" required>
+                    </div>
+                </div>
+
+                <div class="location-container">
+                    <div class="input-group">
+                        <label class="input-label" for="item-category">Category</label>
+                        <div class="input-wrapper">
+                            <select class="settings-select" id="item-category" required>
+                                <option value="Digital Devices">Digital Devices</option>
+                                <option value="Power Tools">Power Tools</option>
+                                <option value="Lighting Equipment">Lighting Equipment</option>
+                                <option value="Hair Care Tools">Hair Care Tools</option>
+                                <option value="Childcare Items">Childcare Items</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="item-condition">Item Condition</label>
+                        <div class="input-wrapper">
+                            <select class="settings-select" id="item-condition" required>
+                                <option value="Brand New">Brand New</option>
+                                <option value="Like New">Like New</option>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="item-description">Description & Included Accessories</label>
+                    <div class="input-wrapper">
+                        <textarea class="settings-textarea" id="item-description" rows="5" placeholder="Provide details about the item's condition, included cables/cases, and usage instructions..." required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="section-subtitle">Item Photos</h3>
+                <div class="image-upload-box">
+                    <p class="upload-hint">Upload up to 5 clear photos of your actual item. First photo will be the cover image.</p>
+                    <label class="upload-id-btn" for="item-pic-input">
+                        <span id="photo-upload-label">Choose Photos</span>
+                        <input type="file" id="item-pic-input" accept="image/*" multiple>
+                    </label>
+                    <div class="image-preview-grid" id="image-preview-grid"></div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="section-subtitle">Pricing & Rental Terms</h3>
+
+                <div class="input-group">
+                    <label class="input-label">Listing Type</label>
+                    <div class="listing-type-options">
+                        <label class="radio-card">
+                            <input type="radio" name="listing_type" value="Rent Only" checked>
+                            <div class="radio-info">
+                                <span class="radio-title">Rent Only</span>
+                                <span class="radio-sub">Item is available exclusively for temporary rental.</span>
+                            </div>
+                        </label>
+
+                        <label class="radio-card">
+                            <input type="radio" name="listing_type" value="Try-Before-Buy">
+                            <div class="radio-info">
+                                <span class="radio-title">Try-Before-Buy</span>
+                                <span class="radio-sub">Renters can buy the item if they like it after renting.</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="location-container">
+                    <div class="input-group">
+                        <label class="input-label" for="daily-rate">Daily Rental Rate (PHP)</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="daily-rate" type="number" min="1" placeholder="e.g. 300" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="security-deposit">Security Deposit (PHP)</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="security-deposit" type="number" min="0" placeholder="e.g. 1000" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-container">
+                    <div class="input-group">
+                        <label class="input-label" for="min-duration">Min. Rental Period (Days)</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="min-duration" type="number" min="1" value="1" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="max-duration">Max. Rental Period (Days)</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="max-duration" type="number" min="1" value="30" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="section-subtitle">Location & Fulfillment</h3>
+
+                <div class="input-group">
+                    <label class="input-label" for="item-location-select">Primary Pickup Area</label>
+                    <div class="input-wrapper">
+                        <select class="settings-select" id="item-location-select" required>
+                            <option value="Taft">Taft, Manila</option>
+                            <option value="Laguna">Sta. Rosa / Laguna</option>
+                            <option value="Quezon City">Quezon City</option>
+                            <option value="Makati">Makati City</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="lister-rules">Lister Guidelines / Special Rules (Optional)</label>
+                    <div class="input-wrapper">
+                        <textarea class="settings-textarea" id="lister-rules" rows="3" placeholder="e.g. Must present 1 valid government ID upon pickup. No pets or smoking near equipment."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="cancel-btn" type="button" onclick="history.back()">Cancel</button>
+                <button class="save-btn" id="publish-item-btn" type="submit">Publish Listing</button>
+            </div>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footerDiv" id="footer-logo">
+            <ul class="footerElements">
+                <li><img src="../../../assets/images/icons/RENTE-LOGO-ORANGE.png" alt="Rente Logo"></li>
+                <li>© 2026 Rente All Rights Reserved</li>
+            </ul>
+        </div>
+
+        <div class="footerDiv">
+            CONTACT
+            <ul class="footerElements">
+                <li>rente@email.com</li>
+                <li>0912 345 6789</li>
+            </ul>
+        </div>
+
+        <div class="footerDiv">
+            RENTE
+            <ul class="footerElements">
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </div>
+
+        <div class="footerDiv">
+            CUSTOMER
+            <ul class="footerElements">
+                <li><a href="rental-terms-template.html">Rental Terms Template</a></li>
+                <li><a href="report-user.html">Report User</a></li>
+            </ul>
+        </div>
+
+        <div class="footerDiv">
+            LEGAL
+            <ul class="footerElements">
+                <li><a href="terms-of-service.html">Terms of Service</a></li>
+                <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    </body>
+</html>

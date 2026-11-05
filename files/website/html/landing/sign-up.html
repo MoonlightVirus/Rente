@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Rente | Sign Up</title>
+        <meta charset="UTF-8">
+        <link rel="icon" type="image/png" href="../../../assets/images/icons/RENTE-ICON.png">
+        <link rel="stylesheet" href="../../css/global-style.css">
+        <link rel="stylesheet" href="../../css/landing.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="../../javascript/global-javascript.js"></script>
+    </head>
+
+    <body>
+            <div id="login-page">
+                <div id="login-logo">
+                    <img src="../../../assets/images/icons/RENTE-LOGO-WHITE.png" alt="Rente Logo">
+                </div>
+
+                <form id="login-form">
+                    <h1>Welcome!</h1>
+                    <p>Create your account to get started.</p>
+
+                    <input type="text" class="user-input" placeholder="Name" required>
+                    <input type="email" class="user-input" placeholder="Email" required>
+                    <div class="password-wrap">
+                        <input type="password" class="user-input" placeholder="Password" required>
+                        <button class="toggle-password-btn" type="button">Show</button>
+                    </div>
+                    <div class="password-wrap">
+                        <input type="password" class="user-input" placeholder="Confirm Password" required>
+                        <button class="toggle-password-btn" type="button">Show</button>
+                    </div>
+                    <a id="forgot-password" href="login.html">Forgot Password?</a>
+
+                    <button class="login-btn" type="submit">Sign up</button>
+                    <button id="google-login" class="login-btn" type="button">Sign up with Google</button>
+                </form>
+            </div>
+    </body>
+</html>

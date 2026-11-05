@@ -1,0 +1,748 @@
+/* --- For all the settings pages --- */
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Layout stuff --- */
+.settings-main {
+    margin-top: 8em;
+    margin-bottom: 8em;
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    justify-content: center;
+    width: 80%;
+    min-height: 80em;
+    height: auto;
+    color: var(--text);
+    gap: 2em;
+}
+
+/* --- Sidebar Nav Card --- */
+
+.settings-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    background-color: var(--bg);
+    border-radius: var(--radius);
+    width: 30%;
+    min-width: 280px;
+    height: auto;
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+    padding: 1.8em 1.5em;
+    gap: 1.8em;
+}
+
+.settings-sidebar-header {
+    width: 100%;
+    border-bottom: 1px solid var(--stroke);
+    padding-bottom: 0.8em;
+}
+
+.sidebar-title {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--h3);
+    font-weight: 800;
+    color: var(--text);
+}
+
+.sidebar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    width: 100%;
+}
+
+.group-label {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capts);
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    width: 100%;
+}
+
+.sidebar-link {
+    display: block;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.6em 1em;
+    border-radius: 0.6em;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover {
+    background-color: rgba(200, 200, 200, 0.2);
+    color: var(--primary);
+}
+
+#settings-nav-active {
+    background-color: var(--primary);
+    color: #FEFEFE;
+    font-weight: 700;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-footer {
+    width: 100%;
+    border-top: 1px solid var(--stroke);
+    padding-top: 1.2em;
+    margin-top: 1em;
+}
+
+.sidebar-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--statred);
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-weight: 700;
+    font-size: var(--para);
+    padding: 0.5em 0.8em;
+    cursor: pointer;
+    border-radius: 0.6em;
+}
+
+.sidebar-logout-btn:hover {
+    background-color: rgba(194, 48, 48, 0.08);
+}
+
+#icon-logout-side {
+    background-position: -588px -490px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -32px;
+    margin-right: -32px;
+    margin-top: -32px;
+    margin-bottom: -32px;
+    transform: scale(1);
+}
+
+/* -------------------- Accounts and Security Settings ------------------- */
+
+/* --- For the Main content --- */
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    width: 68%;
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+    border-radius: var(--radius);
+    padding: 2.5em;
+}
+
+.settings-title {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--h2);
+    font-weight: 800;
+    color: var(--text);
+    border-bottom: 2px solid var(--stroke);
+    padding-bottom: 0.4em;
+}
+
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+    width: 100%;
+}
+
+.section-subtitle {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--h3);
+    font-weight: 800;
+    color: var(--text);
+}
+
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-wrapper .username-input {
+    padding-right: 4.5em; 
+}
+
+.toggle-password-btn {
+    position: absolute;
+    right: 0.8em;
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.85em;
+    cursor: pointer;
+    padding: 0.2em 0.4em;
+    transition: color 0.15s ease;
+}
+
+.toggle-password-btn:hover {
+    color: var(--text);
+}
+
+
+.toggle-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1em 1.2em;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    background-color: #FAFAFA;
+}
+
+.toggle-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+    max-width: 80%;
+}
+
+.toggle-label {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.toggle-description {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capts);
+    font-weight: 400;
+    color: var(--muted);
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary);
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+
+.verification-card {
+    width: 100%;
+}
+
+#icon-verified {
+    background-position: -784px -294px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: -32px;
+    margin-right: -32px;
+    margin-top: -32px;
+    margin-bottom: -32px;
+}
+
+.upload-id-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.upload-hint {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capts);
+    color: var(--muted);
+    margin-left: 12px;
+}
+
+.upload-id-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12em;
+    padding: 0.7em 1em;
+    background-color: var(--bg);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: var(--radius);
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-weight: 700;
+    font-size: var(--para);
+    cursor: pointer;
+    margin-left: 12px;
+    transition: background-color 0.2s ease;
+}
+
+.upload-id-btn:hover {
+    background-color: rgba(255, 121, 24, 0.1);
+}
+
+.upload-id-btn input[type="file"] {
+    display: none;
+}
+
+
+.device-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+    width: 100%;
+}
+
+.device-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1em 1.2em;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+}
+
+.device-name {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.device-metainfo {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capts);
+    color: var(--muted);
+}
+
+.active-now {
+    color: var(--statgreen);
+    font-weight: 700;
+}
+
+.device-badge {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capts);
+    font-weight: 700;
+    background-color: rgba(21, 158, 30, 0.12);
+    color: var(--statgreen);
+    padding: 0.3em 0.8em;
+    border-radius: 1em;
+}
+
+.remove-btn {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    background: transparent;
+    border: 1px solid var(--statred);
+    color: var(--statred);
+    padding: 0.4em 0.9em;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: var(--capts);
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    background-color: rgba(194, 48, 48, 0.1);
+}
+
+.logout-all-btn {
+    align-self: flex-start;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    background: transparent;
+    border: 1px solid var(--stroke);
+    color: var(--text);
+    padding: 0.6em 1.2em;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: var(--para);
+    cursor: pointer;
+}
+
+.logout-all-btn:hover {
+    background-color: rgba(200, 200, 200, 0.2);
+}
+
+#dangerZone {
+    border: 1.5px solid var(--statred);
+    border-radius: var(--radius);
+    padding: 1.5em;
+    background-color: rgba(194, 48, 48, 0.02);
+}
+
+.danger-section-container {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5em;
+}
+
+#icon-danger {
+    background-position: -784px -686px;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    margin-left: -32px;
+    margin-right: -32px;
+    margin-top: -32px;
+    margin-bottom: -32px;
+    transform: scale(1);   
+}
+
+#dangerTitle {
+    color: var(--statred);
+}
+
+.danger-description {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    color: var(--muted);
+}
+
+.danger-actions {
+    display: flex;
+    gap: 1em;
+    margin-top: 0.5em;
+}
+
+.deactivate-btn {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    background-color: transparent;
+    border: 1px solid var(--statred);
+    color: var(--statred);
+    padding: 0.75em 1.2em;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: var(--para);
+    cursor: pointer;
+}
+
+.deactivate-btn:hover {
+    background-color: rgba(194, 48, 48, 0.1);
+}
+
+.delete-btn {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    background-color: var(--statred);
+    border: none;
+    color: #FEFEFE;
+    padding: 0.75em 1.2em;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: var(--para);
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    opacity: 0.9;
+}
+
+/* Warn Overlay */
+
+
+.warn-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.warn-overlay.show {
+    display: flex;
+}
+
+.warn-card {
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 420px;
+    padding: 1.8em;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+    animation: warnFadeIn 0.2s ease-out;
+}
+
+@keyframes warnFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.warn-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--stroke);
+    padding-bottom: 0.8em;
+}
+
+.warn-title {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--h3);
+    font-weight: 800;
+    color: var(--text);
+}
+
+.warn-close-btn {
+    background: transparent;
+    border: none;
+    font-size: 1.6em;
+    color: var(--muted);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.warn-close-btn:hover {
+    color: var(--text);
+}
+
+.warn-body p {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    color: var(--text);
+    line-height: 1.4;
+}
+
+.warn-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1em;
+    padding-top: 0.5em;
+}
+
+/* --- Privacy Settings portion --- */
+
+.settings-select {
+    width: 100%;
+    padding: 0.8em 2.5em 0.8em 1em;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%231E1E1E' d='M1 0l4 4 4-4 1 1-5 5-5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.settings-select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.data-download-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2em;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    background-color: var(--bg);
+}
+
+.download-data-btn {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    background-color: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 0.65em 1.2em;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: var(--para);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.download-data-btn:hover {
+    background-color: rgba(255, 121, 24, 0.1);
+}
+
+/* --- Help Center Portion ---*/
+
+.help-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1em;
+    width: 100%;
+}
+
+.help-card {
+    padding: 1.2em;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    background-color: #FAFAFA;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.help-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.help-card-title {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.4em;
+}
+
+.help-card-desc {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capts);
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.support-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2em;
+    width: 100%;
+}
+
+.section-description {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    color: var(--muted);
+    margin-top: 0.2em;
+}
+
+.settings-textarea {
+    width: 100%;
+    padding: 0.8em 1em;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    color: var(--text);
+    background-color: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    resize: vertical;
+    transition: border-color 0.2s ease;
+}
+
+.settings-textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.direct-support-section {
+    border-top: 1px solid var(--stroke);
+    padding-top: 1.5em;
+}
+
+.direct-support-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2em;
+    width: 100%;
+}
+
+.contact-info-card {
+    padding: 1.2em;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    background-color: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+}
+
+.contact-card-title {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capts);
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contact-card-value {
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--h3);
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.contact-card-sub {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capts);
+    color: var(--muted);
+}
