@@ -89,6 +89,6 @@ $(document).ready(function () {
             No recurring payments`
         );
     }
-
+    
     loadFooter();
 });

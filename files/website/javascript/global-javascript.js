@@ -13,7 +13,7 @@ $(document).ready(function() {
     });
 
     $('.logout-btn').on('click', function(){
-        window.location.replace("../landing/login.html");
+        window.location.replace("../landing/index.html");
     });
 
     $('#login-form').on('submit', function(event){
@@ -32,6 +32,16 @@ $(document).ready(function() {
     $('.request-nav-btn').on('click', function(){
         window.location.replace("../marketplace/item-requests.html");
     });
+
+    $('#rent-btn').on('click', function(){
+        window.location.replace("../payment/payment-page-options.html");
+    });
+
+    $(document).on('submit', '#payment-options-form', function(event){
+        event.preventDefault();
+        window.location.replace('../payment/payment-page-payment.html');
+    });
+
 
     $('.toggle-password-btn').on('click', function() {
         var $btn = $(this);
