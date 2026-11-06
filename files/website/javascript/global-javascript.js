@@ -37,9 +37,19 @@ $(document).ready(function() {
         window.location.replace("../payment/payment-page-options.html");
     });
 
+    $('#cancel-btn').on('click', function(){
+        window.location.replace("../dashboard/dashboard-lister.html");
+    });
+
     $(document).on('submit', '#payment-options-form', function(event){
         event.preventDefault();
         window.location.replace('../payment/payment-page-payment.html');
+    });
+
+    $(document).on('submit', '#payment-form', function(event){
+        event.preventDefault();
+        window.location.replace('../marketplace/item-details.html');
+        alert('Successfully Paid! Kindly Contact the Lister for more details!');
     });
 
 

@@ -13,7 +13,7 @@
 <body>
 
     <div class="paymentHeader-placeholder"></div>
-    <form>
+    <form id="payment-form">
         <div class="full-body">
             <div class="full-wrapper-column">
                 <div class="payment-label-wrapper">
@@ -28,17 +28,17 @@
 
                             <div class="label-normal">
                                 <h3>Security Code</h3>
-                                <input type="tel" id="ccn" name="ccn" required inputmode="numeric"
+                                <input type="tel" id="ccn" name="ccn" inputmode="numeric"
                                     pattern="[0-9-]{13,16}" title="Please enter a valid credit card number"
                                     placeholder="xxxx-xxxx-xxxx-xxxx" maxlength="19">
                             </div>
                             <div class="label-normal">
                                 <h3>Expiration Date</h3>
-                                <input type="month" id="expDate" name="expDate" class="date" required>
+                                <input type="month" id="expDate" name="expDate" class="date" >
                             </div>
                             <div class="label-normal">
                                 <h3>CVV</h3>
-                                <input type="password" id="cvv" name="cvv" required inputmode="numeric"
+                                <input type="password" id="cvv" name="cvv"  inputmode="numeric"
                                     pattern="[0-9]{3,4}" title="Please enter a valid CVV number you dumbass"
                                     placeholder="xxx" maxlength="4">
                             </div>
