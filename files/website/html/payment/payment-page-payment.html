@@ -11,54 +11,65 @@
 </head>
 
 <body>
+
     <div class="paymentHeader-placeholder"></div>
     <form>
-    <div class="full-wrapper">
-        <div class = "payment-label-wrapper">
-            <label class="labelcard">
-            <div class="card-basic">
-                <span class="type">Credit Card</span>
-                <div class="label-normal">
-                   
-                    <input type="radio" id="creditcardoption" name="paymentMethod" value="Credit Card" required  class="button-card bottom">
+        <div class="full-body">
+            <div class="full-wrapper-column">
+                <div class="payment-label-wrapper">
+                    <label class="labelcard">
+                        <div class="card-basic">
+                            <input type="radio" id="creditcardoption" name="paymentMethod" value="Credit Card" required
+                                class="button-card bottom">
+
+                            <span class="type">Credit Card</span>
+
+
+
+                            <div class="label-normal">
+                                <h3>Security Code</h3>
+                                <input type="tel" id="ccn" name="ccn" required inputmode="numeric"
+                                    pattern="[0-9-]{13,16}" title="Please enter a valid credit card number"
+                                    placeholder="xxxx-xxxx-xxxx-xxxx" maxlength="19">
+                            </div>
+                            <div class="label-normal">
+                                <h3>Expiration Date</h3>
+                                <input type="month" id="expDate" name="expDate" class="date" required>
+                            </div>
+                            <div class="label-normal">
+                                <h3>CVV</h3>
+                                <input type="password" id="cvv" name="cvv" required inputmode="numeric"
+                                    pattern="[0-9]{3,4}" title="Please enter a valid CVV number you dumbass"
+                                    placeholder="xxx" maxlength="4">
+                            </div>
+                        </div>
+                    </label>
+                    <label for="GCash">
+                        <div class="card-basic">
+                            <input type="radio" id="GCash" name="paymentMethod" value="GCash" required
+                                class="button-card bottom">
+                            <span class="type">GCash</span>
+
+                        </div>
+                    </label>
+                    <label for="PayPal">
+                        <div class="card-basic">
+                            <input type="radio" id="PayPal" name="paymentMethod" value="PayPal"
+                                class="button-card bottom">
+                            <span class="type">PayPal</span>
+
+                        </div>
+                    </label>
                 </div>
-                <div class="label-normal">
-                    <h3>Security Code</h3>
-                    <input type="tel" id="ccn" name="ccn" required inputmode="numeric" pattern="[0-9-]{13,16}"
-                        title="Please enter a valid credit card number" placeholder="xxxx-xxxx-xxxx-xxxx" maxlength="19">
-                </div>
-                <div class="label-normal">
-                    <label for="expDate">Expiration Date</label>
-                    <input type="month" id="expDate" name="expDate" required>
-                </div>
-                <div class="label-normal">
-                    <h3>CVV</h3>
-                    <input type="password" id="cvv" name="cvv" required inputmode="numeric" pattern="[0-9]{3,4}"
-                        title="Please enter a valid CVV number you dumbass" placeholder="xxx" maxlength="4">
-                </div>
+
             </div>
-            </label>
-            <label for="GCash">
-            <div class="card-basic">
-                <span class="type">GCash</span>
-                <input type="radio" id="GCash" name="paymentMethod" value="GCash" required class="button-card bottom">
-            </div>
-            </label>
-            <label for="PayPal">
-            <div class="card-basic">
-                <span class="type">PayPal</span>
-                <input type="radio" id="PayPal" name="paymentMethod" value="PayPal"  class="button-card bottom">
-            </div>
-            </label>
         </div>
 
-
-    </div>
-
-
-        <label for="returnDate">Return Date</label>
-        <input type="date" id="returnDate" name="returnDate" required>
-        <input type="submit" value="Submit"  class="small-button submit-button">
+        <div class="return-group">
+        <h3>Return Date</h3>
+        <input type="date" id="returnDate" name="returnDate" class="date"required>
+        <input type="submit" value="Submit" class="small-button submit-button">
+        </div>
     </form>
 
 
