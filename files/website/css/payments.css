@@ -103,13 +103,22 @@
 }
 
 
-
-
-
-
-
-
-
+.payment-label-wrapper{
+    display: flex;
+    flex-direction: column;
+    margin:20px;
+    padding: 20px;
+    border-radius: 20px;
+    outline: 2px;
+    border: 2px solid var(--primary);
+    width:50vw;
+    gap: 20px
+}
+.label-card-group{
+    padding:20px;
+    border: 2px solid var(--primary);
+    border-radius: 20px;
+}
 
 
 
