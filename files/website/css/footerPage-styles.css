@@ -16,3 +16,12 @@
     list-style-position: inside;
 
 }
+
+strong, .tos{
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+}
+
+.tos > p {
+    display: inline;
+    font-family: "HelveticaNowDisplay", "FreeSans", Arial, sans-serif;   
+}
