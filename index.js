@@ -2,6 +2,7 @@ const dotenv = require(`dotenv`);
 const express = require(`express`);
 const bodyParser = require(`body-parser`);
 const hbs = require(`hbs`);
+const routes = require('./routes/routes.js');
 
 //const db = require('./models/db.js'); TODO: change to actual db file path
 //TODO: change html files to hbs 
@@ -16,10 +17,7 @@ dotenv.config();
 port = process.env.PORT;
 hostname = process.env.HOSTNAME;
 
-app.get('/', function(req,res){
-    res.render('landing/index'); 
-});
-
+app.use('/', routes);
 
 //connection
 app.listen(port, hostname, function() {
