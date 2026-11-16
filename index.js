@@ -1,27 +1,28 @@
-require('dotenv').config();
-const express = require('express');
-const path = require('path');
-const hbs = require('hbs');
-const { MongoClient } = require('mongodb');
+const dotenv = require(`dotenv`);
+const express = require(`express`);
+const bodyParser = require(`body-parser`);
+const hbs = require(`hbs`);
+
+//const db = require('./models/db.js'); TODO: change to actual db file path
+//TODO: change html files to hbs 
 
 const app = express();
-const PORT = process.env.PORT;
+app.use(bodyParser.urlencoded({extended: false}));
+app.use(express.static(`public`));
 
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.set(`view engine`, `hbs`);
 
+dotenv.config();
+port = process.env.PORT;
+hostname = process.env.HOSTNAME;
 
-app.set('view engine', 'hbs');
-app.set('views', path.join(__dirname, 'views'));
-hbs.registerPartials(path.join(__dirname, 'views/partials'));
-
-
-app.get('/', (req, res) => {
-  res.render('landing/index');
+app.get('/', function(req,res){
+    res.render('landing/index'); 
 });
 
 
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
+//connection
+app.listen(port, hostname, function() {
+    console.log(`Server running at: `);
+    console.log(`http://` + hostname + `:` + port);
 });
