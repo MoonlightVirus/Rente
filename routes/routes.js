@@ -20,6 +20,10 @@ app.get('/', controller.getIndex);
 app.get('/login', controller.getLogin);
 app.get('/signup', signupController.getSignUp);
 
+// User auth
+app.post('/signup', signupController.registerUser);
+app.post('/login', signupController.loginUser);
+
 // Dashboard
 app.get('/dashboard', dashboardController.getDashboardLister);
 app.get('/dashboard/renter', dashboardController.getDashboardRenter);
@@ -35,6 +39,8 @@ app.get('/item-details-rentalterms', marketplaceController.getItemDetailsRentalT
 
 // Profile
 app.get('/profile/edit', profileController.getProfileEdit);
+app.post('/profile/edit', profileController.updateProfile);
+app.get('/profile', profileController.getProfileEdit);
 app.get('/profile/listings', profileController.getProfileListings);
 app.get('/profile/history', profileController.getProfileHistory);
 

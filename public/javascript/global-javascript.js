@@ -16,10 +16,6 @@ $(document).ready(function() {
         window.location.replace("/");
     });
 
-    $('#login-form').on('submit', function(event){
-        event.preventDefault();
-        window.location.replace("/dashboard");
-    });
 
     $('.rent-items').on('click', function(){
         window.location.replace("/marketplace");
