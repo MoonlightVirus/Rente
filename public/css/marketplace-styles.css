@@ -8,7 +8,6 @@
 
 .marketplace-title {
     font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
-    font-size: var(--h2);
     font-weight: 800;
     color: var(--text);
 }
@@ -97,7 +96,7 @@
 #categories-div > h1{
     font-size: 1.5rem;
     margin-bottom: 0.5rem;
-    color: var(--primary);
+    color: var(--text);
 }
 
 #categories-div ul{
@@ -110,7 +109,7 @@
     width: 100%;
 }
 
-#categories-div li:hover:not(.active-category){
+#categories-div li:hover:not(#active-category), h2:hover:not(#active-category){
     color: var(--primary);
     cursor: pointer;
 }
