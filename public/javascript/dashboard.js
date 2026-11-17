@@ -8,17 +8,26 @@ document.addEventListener('DOMContentLoaded', function() {
     Chart.defaults.color=textColor;
 
 
-    /* dummy data */
+    /* Chart data is rendered into #dashboard-data by
+       dashboardController.getDashboardLister (see dashboard-lister.hbs). */
+    const dataEl = document.getElementById('dashboard-data');
+    const dashboardData = dataEl ? JSON.parse(dataEl.textContent) : {};
 
-    const yearlyProfLabel = ['MAY','JUNE','JULY','AUG','SEP','OCT','NOV'];
-    const yearlyProfData=[200, 4800, 900,2200, 3000, 6000, 4000, 500];
+    const earnings = dashboardData.earnings || {};
+    const mostRented = dashboardData.mostRented || {};
 
-    const monthProfLbl = ['WK 1', 'WK 2', 'WK 3', 'WK 4'];
-    const monthProfData = [300,400,200,1500];
+    const yearlyProfLabel = (earnings.yearly && earnings.yearly.labels) || [];
+    const yearlyProfData = (earnings.yearly && earnings.yearly.values) || [];
 
-    const itemNames = ['DSLR Camera', 'E-Bike', 'Badminton Racket', 'Hair Dryer', 'Baby Stroller', 'Ring Light'];
-    const yearlyRentedData = [39, 33, 27, 23, 19, 13];
-    const monthlyRentedData = [6, 5, 4, 3, 3, 2];
+    const monthProfLbl = (earnings.monthly && earnings.monthly.labels) || [];
+    const monthProfData = (earnings.monthly && earnings.monthly.values) || [];
+
+    const yearlyRented = mostRented.yearly || { labels: [], values: [] };
+    const monthlyRented = mostRented.monthly || { labels: [], values: [] };
+
+    const itemNames = yearlyRented.labels;
+    const yearlyRentedData = yearlyRented.values;
+    const monthlyRentedData = monthlyRented.values;
 
     /*profit chart*/
     const profitCanvas = document.getElementById('profit-chart-js');
@@ -80,8 +89,10 @@ document.addEventListener('DOMContentLoaded', function() {
         $(this).addClass('active');
 
         if ($(this).text() === 'Yearly') {
+            rentedChart.data.labels = yearlyRented.labels;
             rentedChart.data.datasets[0].data = yearlyRentedData;
         } else {
+            rentedChart.data.labels = monthlyRented.labels;
             rentedChart.data.datasets[0].data = monthlyRentedData;
         }
         rentedChart.update();
