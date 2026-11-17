@@ -1,17 +1,28 @@
 const dotenv = require(`dotenv`);
 const express = require(`express`);
 const bodyParser = require(`body-parser`);
+const fs = require(`fs`);
 const hbs = require(`hbs`);
 const routes = require('./routes/routes.js');
 
 //const db = require('./models/db.js'); TODO: change to actual db file path
-//TODO: change html files to hbs 
 
 const app = express();
-app.use(bodyParser.urlencoded({extended: false}));
+
+// Necessary setups so HTML forms can submit data to the Express server
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 app.use(express.static(`public`));
 
 app.set(`view engine`, `hbs`);
+
+// Register all partials (shared headers/footers)
+hbs.registerPartials(__dirname + '/views/partials');
+
+// Register additional header/footer partials used by some pages
+hbs.registerPartial('header-payment', fs.readFileSync(__dirname + '/views/payment/header-payment.hbs', 'utf8'));
+hbs.registerPartial('reusable-footer', fs.readFileSync(__dirname + '/views/footerPages/reusable-footer.hbs', 'utf8'));
 
 dotenv.config();
 port = process.env.PORT;

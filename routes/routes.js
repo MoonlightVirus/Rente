@@ -6,12 +6,54 @@
 // import module `express`
 const express = require('express');
 const app = express();
-// import module `controller` from `../controllers/controller.js`
+// import controllers
 const controller = require('../controllers/controller.js');
 const signupController = require('../controllers/signupController.js');
+const dashboardController = require('../controllers/dashboardController.js');
+const marketplaceController = require('../controllers/marketplaceController.js');
+const paymentController = require('../controllers/paymentController.js');
+const profileController = require('../controllers/profileController.js');
+const settingsController = require('../controllers/settingsController.js');
+const pageController = require('../controllers/pageController.js');
 
-app.get('/',controller.getIndex);
+app.get('/', controller.getIndex);
+app.get('/login', controller.getLogin);
+app.get('/signup', signupController.getSignUp);
 
-app.get('/signup',signupController.getSignUp);
+// Dashboard
+app.get('/dashboard', dashboardController.getDashboardLister);
+app.get('/dashboard/renter', dashboardController.getDashboardRenter);
+
+// Marketplace
+app.get('/marketplace', marketplaceController.getMarketplace);
+app.get('/item-requests', marketplaceController.getItemRequests);
+app.get('/list-items', marketplaceController.getListItems);
+app.get('/item-details', marketplaceController.getItemDetails);
+app.get('/sample-expanded-post', marketplaceController.getSampleExpandedPost);
+app.get('/item-details-reviews', marketplaceController.getItemDetailsReviews);
+app.get('/item-details-rentalterms', marketplaceController.getItemDetailsRentalTerms);
+
+// Profile
+app.get('/profile/edit', profileController.getProfileEdit);
+app.get('/profile/listings', profileController.getProfileListings);
+app.get('/profile/history', profileController.getProfileHistory);
+
+// Settings
+app.get('/settings/account', settingsController.getAccountSettings);
+app.get('/settings/privacy', settingsController.getPrivacySettings);
+app.get('/settings/notifications', settingsController.getNotificationSettings);
+app.get('/settings/help', settingsController.getHelpCenter);
+
+// Static pages (footer pages)
+app.get('/about', pageController.getAboutUs);
+app.get('/faq', pageController.getFaq);
+app.get('/terms', pageController.getTermsOfService);
+app.get('/privacy-policy', pageController.getPrivacyPolicy);
+app.get('/rental-terms', pageController.getRentalTerms);
+
+// Payment
+app.get('/payment/options', paymentController.getPaymentOptions);
+app.get('/payment/payment', paymentController.getPaymentPayment);
+app.get('/payment/terms', paymentController.getPaymentTerms);
 
 module.exports = app;

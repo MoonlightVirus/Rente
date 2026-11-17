@@ -13,42 +13,42 @@ $(document).ready(function() {
     });
 
     $('.logout-btn').on('click', function(){
-        window.location.replace("../landing/index.html");
+        window.location.replace("/");
     });
 
     $('#login-form').on('submit', function(event){
         event.preventDefault();
-        window.location.replace("../dashboard/dashboard-lister.html");
+        window.location.replace("/dashboard");
     });
 
     $('.rent-items').on('click', function(){
-        window.location.replace("../marketplace/marketplace.html");
+        window.location.replace("/marketplace");
     })
 
     $('.list-items').on('click', function(){
-        window.location.replace("../marketplace/list-items.html");
+        window.location.replace("/list-items");
     })
 
     $('.request-nav-btn').on('click', function(){
-        window.location.replace("../marketplace/item-requests.html");
+        window.location.replace("/item-requests");
     });
 
     $('#rent-btn').on('click', function(){
-        window.location.replace("../payment/payment-page-options.html");
+        window.location.replace("/payment/options");
     });
 
     $('#cancel-btn').on('click', function(){
-        window.location.replace("../dashboard/dashboard-lister.html");
+        window.location.replace("/dashboard");
     });
 
     $(document).on('submit', '#payment-options-form', function(event){
         event.preventDefault();
-        window.location.replace('../payment/payment-page-payment.html');
+        window.location.replace('/payment/payment');
     });
 
     $(document).on('submit', '#payment-form', function(event){
         event.preventDefault();
-        window.location.replace('../marketplace/item-details.html');
+        window.location.replace('/item-details');
         alert('Successfully Paid! Kindly Contact the Lister for more details!');
     });
 

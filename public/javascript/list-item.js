@@ -90,7 +90,7 @@ $(document).ready(function(){
             $submitBtn.text('Listing Published!').css('background-color', 'var(--statgreen)');
 
             setTimeout(function () {
-                window.location.href = '../marketplace/marketplace.html';
+                window.location.href = '/marketplace';
             }, 1200);
         }, 1000);
     });
