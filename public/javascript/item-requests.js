@@ -21,7 +21,7 @@ $(document).ready(function(){
     });
 
     $('.open-post-btn').on('click', function(){
-        window.location.replace("../marketplace/sample-expanded-post.html");
+        window.location.replace("/sample-expanded-post");
     });
 
     $(document).on('submit', '#post-request-form', function (event){
