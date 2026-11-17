@@ -25,10 +25,10 @@
                 <div class="empty_spacer"></div>
                 <div class="nameMain">
                     <div class="empty"></div>
-                    <h2 class="profile-name">Juan De La Cruz</h2>
+                    <h2 class="profile-name">{{#if user}}{{user.displayName}}{{/if}}</h2>
                     <div class="iconOrange" id="icon-verified"></div>
                 </div>
-                <p class="profile-username">@juanitos</p>
+                <p class="profile-username">@{{#if user}}{{user.username}}{{/if}}</p>
                 <h3 class="profile-rating">Rating</h3>
                 <div class="star-rating">
                     <div class="iconOrange" id="icon-star"></div>
@@ -37,24 +37,22 @@
                     <div class="iconOrange" id="icon-halfstar"></div>
                     <div class="iconOrange" id="icon-outlinestar"></div>
                 </div>
-                <h3 class="profile-ratingNumber">4.3</h3>
-                <p class="profile-numReviews">192 Reviews</p>
+                <h3 class="profile-ratingNumber">{{#if user}}{{user.renterScore}}{{/if}}</h3>
+                <p class="profile-numReviews">{{#if user}}{{user.reviewCount}}{{/if}} Reviews</p>
                 <div class="follow-container">
                     <div class="followers">
-                        <div class="follow-count">1.2k</div>
+                        <div class="follow-count">{{#if user}}{{user.followersCount}}{{/if}}</div>
                         <div class="follow-label">Followers</div>
                     </div>
                     <div class="following">
-                        <div class="follow-count">500</div>
+                        <div class="follow-count">{{#if user}}{{user.followingCount}}{{/if}}</div>
                         <div class="follow-label">Following</div>
                     </div>
                 </div>
                 <div class="about-me">About Me</div>
                     <div class="about-me-info">
                         <p id="about-me-text">
-                            Hi! I'm Juan, based in Sta. Rosa, Laguna. Whether I'm borrowing equipment for a weekend project or renting out my own gear, 
-                            I prioritize clear communication, punctual returns, and keeping items in top condition. Feel free to message me anytime! 
-                            via WhatsApp +639876543210
+                            {{#if user}}{{user.bio}}{{/if}}
                         </p>
                     </div>
                 <div class="verified-container">
@@ -68,11 +66,11 @@
                     Account Details
                     <div class="details-container">
                         <div class="iconOrange" id="icon-calendar"></div>
-                        <p class="date-text">Joined October 19, 2026</p>
+                        <p class="date-text">Joined {{#if user}}{{user.createdAt}}{{/if}}</p>
                     </div>
                     <div class="details-container">
                         <div class="iconOrange" id="icon-location"></div>
-                        <p class="location-text">Sta. Rosa, Philippines</p>
+                        <p class="location-text">{{#if user}}{{user.location.city}}, {{user.location.country}}{{/if}}</p>
                     </div>
                 </div>
             </div>
@@ -86,112 +84,106 @@
                 <a class="nav-button" href="/profile/listings">Listings</a>
             </div>
 
-            <div class="edit-profile">
-                <h2 class="edit-profile-title">Edit Profile</h2>
-                
-                <div class="profile-container-1">
-                    <div class="pfp-section">
-                        <label class="input-label" for="upload-pfp-input">Profile Picture</label>
-                        <div class="pfp-wrapper">
-                            <img class="pfp-img" src="../../../assets/images/profile-picture-placeholder.jpg" alt="Profile Picture">
-                            <label class="pfp-overlay" for="upload-pfp-input">
-                                <span class="iconWhite" id="icon-photo"></span>
-                                <input class="upload-pfp" id="upload-pfp-input" type="file" accept="image/*">
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="inputs-section">
-                        <div class="input-group">
-                            <label class="input-label" for="username-input">Username</label>
-                            <div class="input-wrapper">
-                                <input class="username-input" id="username-input" name="username" type="text" value="juanitos">
-                                <div class="iconOrange" id="icon-edit"></div>
+            <form class="edit-profile-form" action="/profile/edit" method="POST">
+                <div class="edit-profile">
+                    <h2 class="edit-profile-title">Edit Profile</h2>
+                    
+                    <div class="profile-container-1">
+                        <div class="pfp-section">
+                            <label class="input-label" for="upload-pfp-input">Profile Picture</label>
+                            <div class="pfp-wrapper">
+                                <img class="pfp-img" src="../../../assets/images/profile-picture-placeholder.jpg" alt="Profile Picture">
+                                <label class="pfp-overlay" for="upload-pfp-input">
+                                    <span class="iconWhite" id="icon-photo"></span>
+                                    <input class="upload-pfp" id="upload-pfp-input" type="file" accept="image/*">
+                                </label>
                             </div>
                         </div>
 
+                        <div class="inputs-section">
+                            <div class="input-group">
+                                <label class="input-label" for="username-input">Username</label>
+                                <div class="input-wrapper">
+                                    <input class="username-input" id="username-input" name="username" type="text" value="{{#if user}}{{user.username}}{{else}}juanitos{{/if}}">
+                                    <div class="iconOrange" id="icon-edit"></div>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label" for="display-input">Display Name</label>
+                                <div class="input-wrapper">
+                                    <input class="username-input" id="display-input" name="display" type="text" value="{{#if user}}{{user.displayName}}{{else}}Juan De La Cruz{{/if}}">
+                                    <div class="iconOrange" id="icon-edit"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="about-input">About Me</label>
+                        <textarea class="about-input" id="about-input" name="about">{{#if user}}{{user.bio}}{{/if}}</textarea>
+                    </div>
+
+                    <div class="location-container">
                         <div class="input-group">
-                            <label class="input-label" for="display-input">Display Name</label>
+                            <label class="input-label" for="country-input">Country</label>
                             <div class="input-wrapper">
-                                <input class="username-input" id="display-input" name="display" type="text" value="Juan De La Cruz">
+                                <input class="username-input" id="country-input" name="country" type="text" value="{{#if user}}{{user.location.country}}{{/if}}">
+                                <div class="iconOrange" id="icon-edit"></div>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" for="city-input">City</label>
+                            <div class="input-wrapper">
+                                <input class="username-input" id="city-input" name="city" type="text" value="{{#if user}}{{user.location.city}}{{/if}}">
                                 <div class="iconOrange" id="icon-edit"></div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="input-group">
-                    <label class="input-label" for="about-input">About Me</label>
-                    <textarea class="about-input" id="about-input" name="about">Hi! I'm Juan, based in Sta. Rosa, Laguna. Whether I'm borrowing equipment for a weekend project or renting out my own gear, I prioritize clear communication, punctual returns, and keeping items in top condition. Feel free to message me anytime! via WhatsApp +639876543210</textarea>
-                </div>
+                    <h3 class="section-title">Lister Details</h3>
 
-                <div class="location-container">
                     <div class="input-group">
-                        <label class="input-label" for="country-input">Country</label>
+                        <label class="input-label" for="website-input">Website</label>
                         <div class="input-wrapper">
-                            <input class="username-input" id="country-input" name="country" type="text" value="Philippines">
+                            <input class="username-input" id="website-input" name="website" type="text" value="JuanDeLaCruz.com.ph">
                             <div class="iconOrange" id="icon-edit"></div>
                         </div>
                     </div>
+
                     <div class="input-group">
-                        <label class="input-label" for="city-input">City</label>
+                        <label class="input-label" for="address-input">Address</label>
                         <div class="input-wrapper">
-                            <input class="username-input" id="city-input" name="city" type="text" value="Sta. Rosa">
+                            <input class="username-input" id="address-input" name="address" type="text" value="{{#if user}}{{user.location.address}}{{/if}}">
                             <div class="iconOrange" id="icon-edit"></div>
                         </div>
                     </div>
-                </div>
 
-                <h3 class="section-title">Lister Details</h3>
+                    <h3 class="section-title">Private Details</h3>
 
-                <div class="input-group">
-                    <label class="input-label" for="lister-name-input">Lister Name</label>
-                    <div class="input-wrapper">
-                        <input class="username-input" id="lister-name-input" name="listerName" type="text" value="Juanitos Rentals">
-                        <div class="iconOrange" id="icon-edit"></div>
+                    <div class="input-group">
+                        <label class="input-label" for="email-input">Email</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="email-input" name="email" type="email" value="{{#if user}}{{user.email}}{{/if}}">
+                            <div class="iconOrange" id="icon-edit"></div>
+                        </div>
                     </div>
-                </div>
 
-                <div class="input-group">
-                    <label class="input-label" for="website-input">Website</label>
-                    <div class="input-wrapper">
-                        <input class="username-input" id="website-input" name="website" type="text" value="JuanDeLaCruz.com.ph">
-                        <div class="iconOrange" id="icon-edit"></div>
+                    <div class="input-group">
+                        <label class="input-label" for="phone-input">Phone Number</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="phone-input" name="phone" type="tel" value="{{#if user}}{{user.phoneNumber}}{{/if}}">
+                            <div class="iconOrange" id="icon-edit"></div>
+                        </div>
                     </div>
-                </div>
 
-                <div class="input-group">
-                    <label class="input-label" for="address-input">Address</label>
-                    <div class="input-wrapper">
-                        <input class="username-input" id="address-input" name="address" type="text" value="Brgy. Malamig, Sta. Rosa, Laguna, Philippines">
-                        <div class="iconOrange" id="icon-edit"></div>
+                    <div class="form-actions">
+                        <button class="cancel-btn" type="button">Cancel</button>
+                        <button class="save-btn" type="submit">Save Changes</button>
                     </div>
+
                 </div>
-
-                <h3 class="section-title">Private Details</h3>
-
-                <div class="input-group">
-                    <label class="input-label" for="email-input">Email</label>
-                    <div class="input-wrapper">
-                        <input class="username-input" id="email-input" name="email" type="email" value="JuanDeLaCruz@email.com">
-                        <div class="iconOrange" id="icon-edit"></div>
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <label class="input-label" for="phone-input">Phone Number</label>
-                    <div class="input-wrapper">
-                        <input class="username-input" id="phone-input" name="phone" type="tel" value="+631234567890">
-                        <div class="iconOrange" id="icon-edit"></div>
-                    </div>
-                </div>
-
-                <div class="form-actions">
-                    <button class="cancel-btn" type="button">Cancel</button>
-                    <button class="save-btn" type="submit">Save Changes</button>
-                </div>
-
-            </div>
+            </form>
         </div>
     </div>
 

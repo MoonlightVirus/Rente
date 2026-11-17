@@ -1,10 +1,14 @@
+const User = require(`../models/UserModel.js`);
+
 const dashboardController = {
-    getDashboardLister: function (req, res) {
-        res.render('dashboard/dashboard-lister');
+    getDashboardLister: async function (req, res) {
+        const user = await User.findOne().sort({ createdAt: -1 });
+        res.render('dashboard/dashboard-lister', {user: user});
     },
 
-    getDashboardRenter: function (req, res) {
-        res.render('dashboard/dashboard-renter');
+    getDashboardRenter: async function (req, res) {
+        const user = await User.findOne().sort({ createdAt: -1 });
+        res.render('dashboard/dashboard-renter', {user: user});
     }
 };
 

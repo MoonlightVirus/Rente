@@ -1,212 +1,99 @@
-// brew services start mongodb-community@9.0
-// brew services stop mongodb-community@9.0
 
-// import module `mongodb`
-const { MongoClient } = require(`mongodb`);
+// import module `mongoose`
+const mongoose = require('mongoose');
 
-// MongoDB connection details
-const url = `mongodb://127.0.0.1:27017`;
-const dbName = `database`;
+// import module `User` from `../models/UserModel.js`
+const User = require('./UserModel.js');
+
+// RenteDatabase is the name of the database
+const url = 'mongodb://localhost:27017/RenteDatabase';
+
+// additional connection options
 const options = {};
 
 // defines an object which contains necessary database functions
 const database = {
 
     /*
-        creates database
+        connects to database
     */
-    createDatabase: async function () {
-        const client = new MongoClient(url, options);
-        try {
-            await client.connect();
-            console.log(`Database created!`);
-        } catch (err) {
-            console.error(`Error creating database:`, err);
-        } finally {
-            await client.close();
-        }
+    connect: async function () {
+        await mongoose.connect(url, options);
+        console.log('Connected to: ' + url);
     },
 
     /*
-        creates collection `collection`
+        inserts a single `doc` to the database based on the model `model`
     */
-    createCollection: async function (collection) {
-        const client = new MongoClient(url, options);
-        try {
-            await client.connect();
-            const db = client.db(dbName);
-            await db.createCollection(collection);
-            console.log(`Collection ${collection} created`);
-        } catch (err) {
-            console.error(`Error creating collection:`, err);
-        } finally {
-            await client.close();
-        }
+    insertOne: async function(model, doc) {
+        return await model.create(doc);
     },
 
     /*
-        inserts document `doc` to collection `collection`
+        inserts multiple `docs` to the database based on the model `model`
     */
-    insertOne: async function (collection, doc) {
-        const client = new MongoClient(url, options);
-        try {
-            await client.connect();
-            const db = client.db(dbName);
-            await db.collection(collection).insertOne(doc);
-            console.log(`1 document inserted`);
-        } catch (err) {
-            console.error(`Error inserting document:`, err);
-        } finally {
-            await client.close();
-        }
+    insertMany: async function(model, docs) {
+        return await model.insertMany(docs);
     },
 
     /*
-        inserts array of documents `docs` to collection `collection`
+        searches for a single document based on the model `model`
+        filtered through the object `query`
+        limits the fields returned based on the string `projection`
+        callback function is called after the execution of findOne() function
     */
-    insertMany: async function (collection, docs) {
-        const client = new MongoClient(url, options);
-        try {
-            await client.connect();
-            const db = client.db(dbName);
-            const res = await db.collection(collection).insertMany(docs);
-            console.log(`Documents inserted: ${res.insertedCount}`);
-        } catch (err) {
-            console.error(`Error inserting many documents:`, err);
-        } finally {
-            await client.close();
-        }
+    findOne: async function(model, query, projection) {
+        return await model.findOne(query, projection);
     },
 
     /*
-        searches for a single document in the collection `collection`
-        based on the contents of object `query`
+        searches for multiple documents based on the model `model`
+        filtered through the object `query`
+        limits the fields returned based on the string `projection`
+        callback function is called after the execution of findMany() function
     */
-    findOne: async function (collection, query) {
-        const client = new MongoClient(url, options);
-        try {
-            await client.connect();
-            const db = client.db(dbName);
-            const result = await db.collection(collection).findOne(query);
-            return result;
-        } catch (err) {
-            console.error(`Error finding one document:`, err);
-        } finally {
-            await client.close();
-        }
-    },
-
-    /*
-        searches for multiple documents in the collection `collection`
-        based on the contents of object `query`
-    */
-    findMany: async function (collection, query, sort = null, projection = null) {
-        const client = new MongoClient(url, options);
-        try {
-            await client.connect();
-            const db = client.db(dbName);
-            const cursor = db.collection(collection).find(query, { projection });
-            if (sort) cursor.sort(sort);
-            const result = await cursor.toArray();
-            return result;
-        } catch (err) {
-            console.error(`Error finding many documents:`, err);
-        } finally {
-            await client.close();
-        }
-    },
-
-    /*
-        deletes a single document in the collection `collection`
-        based on the object `filter`
-    */
-    deleteOne: async function (collection, filter) {
-        const client = new MongoClient(url, options);
-        try {
-            await client.connect();
-            const db = client.db(dbName);
-            await db.collection(collection).deleteOne(filter);
-            console.log(`1 document deleted`);
-        } catch (err) {
-            console.error(`Error deleting document:`, err);
-        } finally {
-            await client.close();
-        }
-    },
-
-    /*
-        deletes multiple documents in the collection `collection`
-        based on the object `filter`
-    */
-    deleteMany: async function (collection, filter) {
-        const client = new MongoClient(url, options);
-        try {
-            await client.connect();
-            const db = client.db(dbName);
-            const res = await db.collection(collection).deleteMany(filter);
-            console.log(`Documents deleted: ${res.deletedCount}`);
-        } catch (err) {
-            console.error(`Error deleting many documents:`, err);
-        } finally {
-            await client.close();
-        }
-    },
-
-    /*
-        drops the collection `collection`
-    */
-    dropCollection: async function (collection) {
-        const client = new MongoClient(url, options);
-        try {
-            await client.connect();
-            const db = client.db(dbName);
-            await db.collection(collection).drop();
-            console.log(`Collection ${collection} deleted`);
-        } catch (err) {
-            console.error(`Error dropping collection:`, err);
-        } finally {
-            await client.close();
-        }
+    findMany: async function(model, query, projection) {
+        return await model.find(query, projection);
     },
 
     /*
         updates the value defined in the object `update`
-        on a single document in the collection `collection`
-        based on the object `filter`
+        on a single document based on the model `model`
+        filtered by the object `filter`
     */
-    updateOne: async function (collection, filter, update) {
-        const client = new MongoClient(url, options);
-        try {
-            await client.connect();
-            const db = client.db(dbName);
-            await db.collection(collection).updateOne(filter, update);
-            console.log(`1 document updated`);
-        } catch (err) {
-            console.error(`Error updating document:`, err);
-        } finally {
-            await client.close();
-        }
+    updateOne: async function(model, filter, update) {
+        return await model.updateOne(filter, update);
     },
 
     /*
         updates the value defined in the object `update`
-        on multiple documents in the collection `collection`
-        based on the object `filter`
+        on multiple documents based on the model `model`
+        filtered using the object `filter`
     */
-    updateMany: async function (collection, filter, update) {
-        const client = new MongoClient(url, options);
-        try {
-            await client.connect();
-            const db = client.db(dbName);
-            const res = await db.collection(collection).updateMany(filter, update);
-            console.log(`Documents updated: ${res.modifiedCount}`);
-        } catch (err) {
-            console.error(`Error updating many documents:`, err);
-        } finally {
-            await client.close();
-        }
+    updateMany: async function(model, filter, update) {
+        return await model.updateMany(filter, update);
+    },
+
+    /*
+        deletes a single document based on the model `model`
+        filtered using the object `conditions`
+    */
+    deleteOne: async function(model, conditions) {
+        return await model.deleteOne(conditions);
+    },
+
+    /*
+        deletes multiple documents based on the model `model`
+        filtered using the object `conditions`
+    */
+    deleteMany: async function(model, conditions) {
+        return await model.deleteMany(conditions);
     }
-};
 
-// exports the object `database`
+}
+
+/*
+    exports the object `database` (defined above)
+    when another script exports from this file
+*/
 module.exports = database;

@@ -3,9 +3,10 @@ const express = require(`express`);
 const bodyParser = require(`body-parser`);
 const fs = require(`fs`);
 const hbs = require(`hbs`);
+const database = require('./models/db.js');
 const routes = require('./routes/routes.js');
 
-//const db = require('./models/db.js'); TODO: change to actual db file path
+const db = require('./models/db.js'); 
 
 const app = express();
 
@@ -17,7 +18,7 @@ app.use(express.static(`public`));
 
 app.set(`view engine`, `hbs`);
 
-// Register all partials (shared headers/footers)
+// Register all partials 
 hbs.registerPartials(__dirname + '/views/partials');
 
 // Register additional header/footer partials used by some pages
@@ -28,7 +29,17 @@ dotenv.config();
 port = process.env.PORT;
 hostname = process.env.HOSTNAME;
 
+// MongoDB connection (via models/db.js)
+database.connect()
+    .then(function () {
+        console.log(`MongoDB connected`);
+    })
+    .catch(function (err) {
+        console.error(`MongoDB connection error:`, err);
+    });
+
 app.use('/', routes);
+
 
 //connection
 app.listen(port, hostname, function() {

@@ -18,8 +18,8 @@
         <main>
         <div class="welcome-dash">
             <div id="welcome-dash-left">
-                <h1 id="welcome-title">Welcome back, Juan!</h1>
-                <p>You currently have 3 active items listed. Remember to return the items on time to maintain your 4.7 trust rating</p>
+                <h1 id="welcome-title">Welcome back, {{#if user}}{{user.firstName}}{{/if}}!</h1>
+                <p>You currently have 3 active items listed. Remember to return the items on time to maintain your {{#if user}}{{user.renterScore}}{{/if}} trust rating</p>
             </div>
             <div class="rent-items">
                 <button class="rent-btn" type="button">Rent Items</button>
