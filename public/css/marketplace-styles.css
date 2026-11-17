@@ -52,6 +52,7 @@
     flex-shrink: 0;
     margin-left: -40px;
     margin-right: -40px;
+    margin-top: 5px;
     scale: 0.20;      
 }
 
@@ -62,6 +63,7 @@
     flex-shrink: 0;
     margin-left: -40px;
     margin-right: -40px;
+    margin-top: 5px;
     scale: 0.20;        
 }
 
