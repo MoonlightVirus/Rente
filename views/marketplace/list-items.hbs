@@ -18,7 +18,7 @@
     {{> header}}
 
     <div class="list-item-container">
-        <form class="list-item-card" id="list-item-form">
+        <form class="list-item-card" id="list-item-form" action="/list-items" method="post">
             <div class="form-header">
                 <h2 class="settings-title">List an Item for Rent</h2>
                 <p class="section-description">Fill in details about your item to publish it on the RENTE marketplace.</p>
@@ -30,7 +30,7 @@
                 <div class="input-group">
                     <label class="input-label" for="item-title">Item Name / Title</label>
                     <div class="input-wrapper">
-                        <input class="username-input" id="item-title" type="text" placeholder="e.g. PlayStation 5 Console with 2 Controllers" required>
+                        <input class="username-input" id="item-title" name="title" type="text" placeholder="e.g. PlayStation 5 Console with 2 Controllers" required>
                     </div>
                 </div>
 
@@ -38,7 +38,7 @@
                     <div class="input-group">
                         <label class="input-label" for="item-category">Category</label>
                         <div class="input-wrapper">
-                            <select class="settings-select" id="item-category" required>
+                            <select class="settings-select" id="item-category" name="category" required>
                                 <option value="Digital Devices">Digital Devices</option>
                                 <option value="Power Tools">Power Tools</option>
                                 <option value="Lighting Equipment">Lighting Equipment</option>
@@ -51,7 +51,7 @@
                     <div class="input-group">
                         <label class="input-label" for="item-condition">Item Condition</label>
                         <div class="input-wrapper">
-                            <select class="settings-select" id="item-condition" required>
+                            <select class="settings-select" id="item-condition" name="condition" required>
                                 <option value="Brand New">Brand New</option>
                                 <option value="Like New">Like New</option>
                                 <option value="Good">Good</option>
@@ -64,7 +64,7 @@
                 <div class="input-group">
                     <label class="input-label" for="item-description">Description & Included Accessories</label>
                     <div class="input-wrapper">
-                        <textarea class="settings-textarea" id="item-description" rows="5" placeholder="Provide details about the item's condition, included cables/cases, and usage instructions..." required></textarea>
+                        <textarea class="settings-textarea" id="item-description" name="description" rows="5" placeholder="Provide details about the item's condition, included cables/cases, and usage instructions..." required></textarea>
                     </div>
                 </div>
             </div>
@@ -88,7 +88,7 @@
                     <label class="input-label">Listing Type</label>
                     <div class="listing-type-options">
                         <label class="radio-card">
-                            <input type="radio" name="listing_type" value="Rent Only" checked>
+                            <input type="radio" name="listingType" value="Rent Only" checked>
                             <div class="radio-info">
                                 <span class="radio-title">Rent Only</span>
                                 <span class="radio-sub">Item is available exclusively for temporary rental.</span>
@@ -109,14 +109,14 @@
                     <div class="input-group">
                         <label class="input-label" for="daily-rate">Daily Rental Rate (PHP)</label>
                         <div class="input-wrapper">
-                            <input class="username-input" id="daily-rate" type="number" min="1" placeholder="e.g. 300" required>
+                            <input class="username-input" id="daily-rate" name="dailyRate" type="number" min="1" placeholder="e.g. 300" required>
                         </div>
                     </div>
 
                     <div class="input-group">
                         <label class="input-label" for="security-deposit">Security Deposit (PHP)</label>
                         <div class="input-wrapper">
-                            <input class="username-input" id="security-deposit" type="number" min="0" placeholder="e.g. 1000" required>
+                            <input class="username-input" id="security-deposit" name="deposit" type="number" min="0" placeholder="e.g. 1000" required>
                         </div>
                     </div>
                 </div>
@@ -125,14 +125,14 @@
                     <div class="input-group">
                         <label class="input-label" for="min-duration">Min. Rental Period (Days)</label>
                         <div class="input-wrapper">
-                            <input class="username-input" id="min-duration" type="number" min="1" value="1" required>
+                            <input class="username-input" id="min-duration" name="minDays" type="number" min="1" value="1" required>
                         </div>
                     </div>
 
                     <div class="input-group">
                         <label class="input-label" for="max-duration">Max. Rental Period (Days)</label>
                         <div class="input-wrapper">
-                            <input class="username-input" id="max-duration" type="number" min="1" value="30" required>
+                            <input class="username-input" id="max-duration" name="maxDays" type="number" min="1" value="30" required>
                         </div>
                     </div>
                 </div>
@@ -144,7 +144,7 @@
                 <div class="input-group">
                     <label class="input-label" for="item-location-select">Primary Pickup Area</label>
                     <div class="input-wrapper">
-                        <select class="settings-select" id="item-location-select" required>
+                        <select class="settings-select" id="item-location-select" name="location" required>
                             <option value="Taft">Taft, Manila</option>
                             <option value="Laguna">Sta. Rosa / Laguna</option>
                             <option value="Quezon City">Quezon City</option>
@@ -156,7 +156,7 @@
                 <div class="input-group">
                     <label class="input-label" for="lister-rules">Lister Guidelines / Special Rules (Optional)</label>
                     <div class="input-wrapper">
-                        <textarea class="settings-textarea" id="lister-rules" rows="3" placeholder="e.g. Must present 1 valid government ID upon pickup. No pets or smoking near equipment."></textarea>
+                        <textarea class="settings-textarea" id="lister-rules" name="rules" rows="3" placeholder="e.g. Must present 1 valid government ID upon pickup. No pets or smoking near equipment."></textarea>
                     </div>
                 </div>
             </div>

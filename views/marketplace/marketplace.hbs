@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RENTE | Marketplace</title>
-    <link rel="icon" type="image/png" href="../../../assets/images/icons/RENTE-ICON.png">
-    <link rel="stylesheet" href="../../css/global-style.css">
-    <link rel="stylesheet" href="../../css/marketplace-styles.css">
+    <link rel="icon" type="image/png" href="/assets/images/icons/RENTE-ICON.png">
+    <link rel="stylesheet" href="/css/global-style.css">
+    <link rel="stylesheet" href="/css/marketplace-styles.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="../../javascript/global-javascript.js" type="text/javascript"></script>
+    <script src="/javascript/global-javascript.js" type="text/javascript"></script>
 </head>
 <body>
 
@@ -67,27 +67,31 @@
 
             <div id="all-item-tiles">
 
+                {{#each listings}}
                 <a href="/item-details" class="item-detail-link">
                     <div class="item-tile">
                         <div class="username-and-badge">
-                            <p class="username">Sophia Cruz</p>
+                            <p class="username">{{ownerName}}</p>
+                            {{#if verified}}
                             <span class="iconOrange" id="icon-verified"></span>
+                            {{/if}}
                         </div>
 
                         <div class="item-tile-img">
-                            <img class="item-img" src="../../../assets/images/items/Camera.jpg" alt="Camera">
+                            <img class="item-img" src="{{image}}" alt="{{title}}">
                         </div>
-                        
+
                         <div class="item-tile-info">
-                            <p class="item-name">Sony Alpha a7 III Mirrorless Camera</p>
+                            <p class="item-name">{{title}}</p>
                             <div class="item-location">
                                 <span class="iconOrange" id="icon-location"></span>
-                                <p>Binan, Laguna</p>
+                                <p>{{location}}</p>
                             </div>
                             <div class="price-and-type">
-                                <p class="price">Php 300 /day</p>
-                                <p class="item-type">Rent Only</p>
+                                <p class="price">Php {{dailyRate}} /day</p>
+                                <p class="item-type">{{listingType}}</p>
                             </div>
+                            <div class="item-category">{{category}}</div>
                             <div class="item-rating">
                                 <div class="star-rating">
                                     <span class="iconOrange" id="icon-star"></span>
@@ -96,157 +100,15 @@
                                     <span class="iconOrange" id="icon-halfstar"></span>
                                     <span class="iconOrange" id="icon-outlinestar"></span>
                                 </div>
-                                <p class="num-of-reviews">&lpar;16&rpar;</p>
+                                <p class="num-of-reviews">&lpar;{{reviewCount}}&rpar;</p>
                             </div>
                         </div>
                     </div>
                 </a>
+                {{else}}
+                <p class="empty-listings">No items are listed yet. <a href="/list-items">Publish the first listing.</a></p>
+                {{/each}}
 
-                <a href="/item-details" class="item-detail-link">
-                    <div class="item-tile">
-                        <div class="username-and-badge">
-                            <p class="username">Leon Kennedy</p>
-                            <span class="iconOrange" id="icon-verified"></span>
-                        </div>
-
-                        <div class="item-tile-img">
-                            <img class="item-img" src="../../../assets/images/items/ps5.png" alt="PlayStation 5">
-                        </div>
-
-                        <div class="item-tile-info">
-                            <p class="item-name">2020 PlayStation 5</p>
-                            <div class="item-location">
-                                <span class="iconOrange" id="icon-location"></span>
-                                <p>Taft</p>
-                            </div>
-                            <div class="price-and-type">
-                                <p class="price">Php 300 /day</p>
-                                <p class="item-type">Rent Only</p>
-                            </div>
-                            <div class="item-category">Digital Devices</div>
-                            <div class="item-rating">
-                                <div class="star-rating">
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-halfstar"></span>
-                                    <span class="iconOrange" id="icon-outlinestar"></span>
-                                </div>
-                                <p class="num-of-reviews">&lpar;13&rpar;</p>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-
-                <a href="/item-details" class="item-detail-link">
-                    <div class="item-tile">
-                        <div class="username-and-badge">
-                            <p class="username">Maria Reyes</p>
-                            <span class="iconOrange" id="icon-verified"></span>
-                        </div>
-
-                        <div class="item-tile-img">
-                            <img class="item-img" src="../../../assets/images/items/karaoke.jpg" alt="Karaoke Mic and Speaker">
-                        </div>
-                        
-                        <div class="item-tile-info">
-                            <p class="item-name">Karaoke with Mic and Speaker</p>
-                            <div class="item-location">
-                                <span class="iconOrange" id="icon-location"></span>
-                                <p>Santa Rosa, Laguna</p>
-                            </div>
-                            <div class="price-and-type">
-                                <p class="price">Php 350/day</p>
-                                <p class="item-type">Try-Before-Buy</p>
-                            </div>
-                            <div class="item-rating">
-                                <div class="star-rating">
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-outlinestar"></span>
-                                </div>
-                                <p class="num-of-reviews">&lpar;25&rpar;</p>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                <a href="/item-details" class="item-detail-link">
-                    <div class="item-tile">
-                        <div class="username-and-badge">
-                            <p class="username">JC Santos</p>
-                            <span class="iconOrange" id="icon-verified"></span>
-                        </div>
-
-                        <div class="item-tile-img">
-                            <img class="item-img" src="../../../assets/images/items/dji.jpg" alt="DJI">
-                        </div>
-                        
-                        <div class="item-tile-info">
-                            <p class="item-name">DJI Osmo Pocket 3</p>
-                            <div class="item-location">
-                                <span class="iconOrange" id="icon-location"></span>
-                                <p>Alabang</p>
-                            </div>
-                            <div class="price-and-type">
-                                <p class="price">Php 450 /day</p>
-                                <p class="item-type">Try-Before-Buy</p>
-                            </div>
-                            <div class="item-rating">
-                                <div class="star-rating">
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-halfstar"></span>
-                                </div>
-                                <p class="num-of-reviews">&lpar;10&rpar;</p>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-
-                <a href="/item-details" class="item-detail-link">
-                    <div class="item-tile">
-                        <div class="username-and-badge">
-                            <p class="username">Harry Ong</p>
-                            <span class="iconOrange" id="icon-verified"></span>
-                        </div>
-
-                        <div class="item-tile-img">
-                            <img class="item-img" src="../../../assets/images/items/tent.png" alt="Tent">
-                        </div>
-
-                        <div class="item-tile-info">
-                            <p class="item-name">Camping Tent for 5pax</p>
-                            <div class="item-location">
-                                <span class="iconOrange" id="icon-location"></span>
-                                <p>Carmona, Cavite</p>
-                            </div>
-                            <div class="price-and-type">
-                                <p class="price">Php 250 /day</p>
-                                <p class="item-type">Rent Only</p>
-                            </div>
-                            <div class="item-rating">
-                                <div class="star-rating">
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-halfstar"></span>
-                                    <span class="iconOrange" id="icon-outlinestar"></span>
-                                </div>
-                                <p class="num-of-reviews">&lpar;10&rpar;</p>
-                            </div>
-                        </div>
-                    </div>
-                </a>
-
-                
-                
             </div>
         </div>
 

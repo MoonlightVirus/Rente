@@ -79,9 +79,9 @@
 
         <div class="profile-edit">
             <div class="profile-nav">
-                <a class="nav-button" id="button-active" href="/profile/edit">Profile</a>
-                <a class="nav-button" href="/profile/history">History</a>
-                <a class="nav-button" href="/profile/listings">Listings</a>
+                <a class="nav-button" id="button-active" href="{{#if user}}/profile/edit/{{user._id}}{{else}}/profile/edit{{/if}}">Profile</a>
+                <a class="nav-button" href="{{#if user}}/profile/history/{{user._id}}{{else}}/profile/history{{/if}}">History</a>
+                <a class="nav-button" href="{{#if user}}/profile/listings/{{user._id}}{{else}}/profile/listings{{/if}}">Listings</a>
             </div>
 
             <form class="edit-profile-form" action="/profile/edit" method="POST">

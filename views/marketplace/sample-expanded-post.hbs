@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RENTE | Request Details</title>
-    <link rel="icon" type="image/png" href="../../../assets/images/icons/RENTE-ICON.png">
-    <link rel="stylesheet" href="../../css/global-style.css">
-    <link rel="stylesheet" href="../../css/marketplace-styles.css">
-    <link rel="stylesheet" href="../../css/item-requests.css">
+    <link rel="icon" type="image/png" href="/assets/images/icons/RENTE-ICON.png">
+    <link rel="stylesheet" href="/css/global-style.css">
+    <link rel="stylesheet" href="/css/marketplace-styles.css">
+    <link rel="stylesheet" href="/css/item-requests.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="../../javascript/global-javascript.js" type="text/javascript"></script>
-    <script src="../../javascript/item-requests.js" type="text/javascript" defer></script>
+    <script src="/javascript/global-javascript.js" type="text/javascript"></script>
+    <script src="/javascript/item-requests.js" type="text/javascript" defer></script>
 </head>
 <body>
 
@@ -22,26 +22,29 @@
         </div>
 
         <div class="expanded-post-container">
-            
+
+            {{#if request}}
             <div class="expanded-request-card">
                 <div class="post-header">
-                    <img class="poster-avatar" src="../../../assets/images/profile-picture-placeholder.jpg" alt="Profile Picture">
+                    <img class="poster-avatar" src="{{request.posterAvatar}}" alt="{{request.posterName}}">
                     <div class="poster-meta">
-                        <h3 class="poster-name">Mario Perovilo</h3>
-                        <p class="request-date">Posted 16h ago</p>
+                        <h3 class="poster-name">{{request.posterName}}</h3>
+                        <p class="request-date">Posted {{request.postedAt}}</p>
                     </div>
-                    <div class="post-category">Digital Devices</div>
+                    <div class="post-category">{{request.category}}</div>
                 </div>
 
                 <div class="post-body">
-                    <h2 class="request-title-text">Does anyone have a PS5 with 2 Controllers Available for Rent?</h2>
-                    <p class="request-details">Looking to rent a PlayStation 5 console for 3 days (Fri–Sun) in Taft / DLSU area. Ideally comes with 2 DualSense controllers and power/HDMI cables so my roomie and I can play FC 24. Budget is ₱350–450/day. Will present 2 valid IDs and sign a rental agreement upon meetup!</p>
-                    
-                    <img class="request-attached-image" src="../../../assets/images/items/ps5.png" alt="PS5 Console Request">
+                    <h2 class="request-title-text">{{request.title}}</h2>
+                    <p class="request-details">{{request.description}}</p>
+
+                    {{#if request.image}}
+                    <img class="request-attached-image" src="{{request.image}}" alt="{{request.title}}">
+                    {{/if}}
                 </div>
 
                 <div class="post-footer-stats">
-                    <p class="offers-count">Total Offers / Comments: <span id="comments-count-num">2</span></p>
+                    <p class="offers-count">Total Offers / Comments: <span id="comments-count-num">{{request.offersCount}}</span></p>
                 </div>
             </div>
 
@@ -49,42 +52,45 @@
                 <h3 class="section-title">Offers & Discussions</h3>
 
                 <div class="comments-feed-list" id="comments-feed-list">
-                    
-                    <div class="comment-card">
-                        <img class="comment-avatar" src="../../../assets/images/profile-picture-placeholder.jpg" alt="Lister Avatar">
-                        <div class="comment-body">
-                            <div class="comment-header">
-                                <h4 class="comment-author">JuanDC <span class="badge-lister">Verified Lister</span></h4>
-                                <span class="comment-time">12h ago</span>
-                            </div>
-                            <p class="comment-text">Hi Mario! I have a 2020 PS5 available with 2 controllers and FC 24 pre-installed. Pickups near DLSU Taft are fine with me.</p>
-                            <a class="lister-item-link" href="/marketplace">&rarr; View My PS5 Listing</a>
-                        </div>
-                    </div>
 
+                    {{#each request.comments}}
                     <div class="comment-card">
-                        <img class="comment-avatar" src="../../../assets/images/profile-picture-placeholder.jpg" alt="Lister Avatar">
+                        <img class="comment-avatar" src="{{authorAvatar}}" alt="{{authorName}}">
                         <div class="comment-body">
                             <div class="comment-header">
-                                <h4 class="comment-author">TechRentalsPH <span class="badge-lister">Lister</span></h4>
-                                <span class="comment-time">8h ago</span>
+                                <h4 class="comment-author">{{authorName}} <span class="badge-lister">{{authorBadge}}</span></h4>
+                                <span class="comment-time">{{timeAgo}}</span>
                             </div>
-                            <p class="comment-text">We have units available for ₱400/day with free delivery to DLSU area. Message us at 09284288328 if interested!</p>
+                            <p class="comment-text">{{body}}</p>
+                            {{#if listingUrl}}
+                            <a class="lister-item-link" href="{{listingUrl}}">&rarr; View Listing</a>
+                            {{/if}}
                         </div>
                     </div>
+                    {{else}}
+                    <p class="empty-comments">No offers yet. Be the first to comment.</p>
+                    {{/each}}
 
                 </div>
 
-                <form class="add-offer-form" id="offer-form">
+                <form class="add-offer-form" id="offer-form" action="/item-requests/{{request.id}}/comments" method="post">
                     <h4 class="form-sub-title">Have an item for this renter? Drop your offer or link:</h4>
-                    <textarea class="offer-textarea" id="offer-text-input" rows="3" placeholder="Leave a message or paste your listing link here..." required></textarea>
-                    
+                    <textarea class="offer-textarea" id="offer-text-input" name="body" rows="3" placeholder="Leave a message or paste your listing link here..." required></textarea>
+
                     <div class="form-actions">
                         <button type="submit" class="submit-offer-btn">Comment</button>
                     </div>
                 </form>
 
             </div>
+            {{else}}
+            <div class="expanded-request-card">
+                <div class="post-body">
+                    <h2 class="request-title-text">Request not found</h2>
+                    <p class="request-details">This request may have been removed. <a href="/item-requests">Back to all requests</a>.</p>
+                </div>
+            </div>
+            {{/if}}
 
         </div>
     </main>

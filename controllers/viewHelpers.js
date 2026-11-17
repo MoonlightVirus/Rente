@@ -1,0 +1,46 @@
+// Small formatting helpers shared by controllers so templates stay dumb.
+
+const PLACEHOLDER_AVATAR = `/assets/images/profile-picture-placeholder.jpg`;
+
+function displayName(user) {
+    if (!user) return `Unknown`;
+    return `${user.firstName || ``} ${user.lastName || ``}`.trim() || user.username || `Unknown`;
+}
+
+function avatar(user) {
+    return (user && user.profilePic) || PLACEHOLDER_AVATAR;
+}
+
+function formatDate(value) {
+    if (!value) return `—`;
+    return new Date(value).toLocaleDateString(`en-US`, {
+        month: `long`,
+        day: `numeric`,
+        year: `numeric`
+    });
+}
+
+// "3h ago" / "2d ago" - the relative stamps used by the request feed.
+function timeAgo(value) {
+    if (!value) return ``;
+    const minutes = Math.round((Date.now() - new Date(value).getTime()) / 60000);
+
+    if (minutes < 1) return `Just now`;
+    if (minutes < 60) return `${minutes}m ago`;
+
+    const hours = Math.round(minutes / 60);
+    if (hours < 24) return `${hours}h ago`;
+
+    const days = Math.round(hours / 24);
+    if (days < 7) return `${days}d ago`;
+
+    return formatDate(value);
+}
+
+module.exports = {
+    PLACEHOLDER_AVATAR,
+    displayName,
+    avatar,
+    formatDate,
+    timeAgo
+};

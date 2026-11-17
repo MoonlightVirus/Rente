@@ -20,8 +20,8 @@
     <main>
         <div class="welcome-dash">
             <div id="welcome-dash-left">
-                <h1 id="welcome-title">Welcome back, {{#if user}}{{user.firstName}}{{/if}}!</h1>
-                <p>You currently have 10 active items listed. Remember to maintain the items to keep your {{#if user}}{{user.renterScore}}{{/if}} trust rating</p>
+                <h1 id="welcome-title">Welcome back, {{#if user}}{{user.firstName}}{{else}}Renter{{/if}}!</h1>
+                <p>You currently have {{summary.activeItems}} active items listed. Remember to maintain the items to keep your {{#if user}}{{user.renterScore}}{{/if}} trust rating</p>
             </div>
             <div class="list-items">
                 <button class="list-btn" type="button">List Items</button>
@@ -43,15 +43,15 @@
             <div class="summary-grid">
                 <div class="nums">
                     <div class="num-card">
-                        <p class="big-num">4</p>
+                        <p class="big-num">{{summary.itemsOut}}</p>
                         <p class="num-label">ITEMS OUT FOR RENT</p>
                     </div>
                     <div class="num-card">
-                        <p class="big-num">PHP 2004.05</p>
+                        <p class="big-num">{{summary.totalProfit}}</p>
                         <p class="num-label">TOTAL PROFIT</p>
                     </div>
                     <div class="num-card">
-                        <p class="big-num">4</p>
+                        <p class="big-num">{{summary.pendingRequests}}</p>
                         <p class="num-label">PENDING REQUESTS</p>
                     </div>
                 </div>
@@ -101,86 +101,20 @@
                     </thead>
 
                     <tbody>
+                        {{#each rentals}}
                         <tr>
-                            <td>DJI OSMO Pocket 3</td>
-                            <td>131232313</td>
-                            <td>230.00</td>
-                            <td>Coco Martin</td>
-                            <td>25/10/2026 - 05/11/2026</td>
-                            <td><span class="status rented">RENTED</span></td>
+                            <td>{{itemTitle}}</td>
+                            <td>{{shortId}}</td>
+                            <td>{{fee}}</td>
+                            <td>{{borrower}}</td>
+                            <td>{{period}}</td>
+                            <td><span class="status {{statusClass}}">{{statusLabel}}</span></td>
                         </tr>
+                        {{else}}
                         <tr>
-                            <td>Infinity Potty Trainer</td>
-                            <td>131232314</td>
-                            <td>100.00</td>
-                            <td>Patrick Star</td>
-                            <td>10/10/2026 - 24/10/2026</td>
-                            <td><span class="status overdue">OVERDUE</span></td>
+                            <td colspan="6">No items are rented out right now. List an item or accept a rental request to see it here.</td>
                         </tr>
-                        <tr>
-                            <td>E-Bike</td>
-                            <td>131232315</td>
-                            <td>550.00</td>
-                            <td>John Doe</td>
-                            <td>28/10/2026 - 04/11/2026</td>
-                            <td><span class="status in-transit">IN TRANSIT</span></td>
-                        </tr>
-                        <tr>
-                            <td>Baby Stroller</td>
-                            <td>131232316</td>
-                            <td>180.00</td>
-                            <td>Maria Santos</td>
-                            <td>20/10/2026 - 03/11/2026</td>
-                            <td><span class="status rented">RENTED</span></td>
-                        </tr>
-                        <tr>
-                            <td>Ring Light</td>
-                            <td>131232317</td>
-                            <td>90.00</td>
-                            <td>Jose Rizal</td>
-                            <td>15/10/2026 - 28/10/2026</td>
-                            <td><span class="status overdue">OVERDUE</span></td>
-                        </tr>
-                        <tr>
-                            <td>Bluetooth Speaker</td>
-                            <td>131232318</td>
-                            <td>120.00</td>
-                            <td>Ana Reyes</td>
-                            <td>29/10/2026 - 08/11/2026</td>
-                            <td><span class="status rented">RENTED</span></td>
-                        </tr>
-                        <tr>
-                            <td>Hair Dryer</td>
-                            <td>131232319</td>
-                            <td>60.00</td>
-                            <td>Liza Soberano</td>
-                            <td>01/11/2026 - 05/11/2026</td>
-                            <td><span class="status in-transit">IN TRANSIT</span></td>
-                        </tr>
-                        <tr>
-                            <td>Camping Tent (4-person)</td>
-                            <td>131232320</td>
-                            <td>320.00</td>
-                            <td>Miguel Cruz</td>
-                            <td>22/10/2026 - 02/11/2026</td>
-                            <td><span class="status rented">RENTED</span></td>
-                        </tr>
-                        <tr>
-                            <td>Portable Projector</td>
-                            <td>131232321</td>
-                            <td>410.00</td>
-                            <td>Carla Dizon</td>
-                            <td>05/10/2026 - 19/10/2026</td>
-                            <td><span class="status overdue">OVERDUE</span></td>
-                        </tr>
-                        <tr>
-                            <td>Electric Drill Set</td>
-                            <td>131232322</td>
-                            <td>150.00</td>
-                            <td>Ramon Bautista</td>
-                            <td>30/10/2026 - 06/11/2026</td>
-                            <td><span class="status rented">RENTED</span></td>
-                        </tr>
+                        {{/each}}
                     </tbody>
                 </table>
             </div>
@@ -190,6 +124,7 @@
     
     {{> footer}}
 
-    <script src="../../javascript/dashboard.js"></script>
+    <script id="dashboard-data" type="application/json">{{{chartData}}}</script>
+    <script src="/javascript/dashboard.js"></script>
     </body>
 </html>
