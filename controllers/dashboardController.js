@@ -123,13 +123,17 @@ function buildEarnings(rentals) {
 
 function buildMostRented(items, rentals, onlyThisMonth) {
     const now = new Date();
-    const pool = onlyThisMonth
-        ? rentals.filter((rental) => {
+
+    let pool;
+    if (onlyThisMonth) {
+        pool = rentals.filter((rental) => {
             const when = new Date(rental.startDate || rental.createdAt);
             return when.getFullYear() === now.getFullYear()
                 && when.getMonth() === now.getMonth();
-        })
-        : rentals;
+        });
+    } else {
+        pool = rentals;
+    }
 
     const rows = items.map((item) => ({
         label: item.title,
@@ -177,19 +181,33 @@ const dashboardController = {
                 .reduce((sum, rental) => sum + rental.rentalFee, 0);
 
             const tableRows = outRentals.map((rental) => {
-                const meta = statusMeta(rental.status);
-                return {
-                    itemTitle: rental.item ? rental.item.title : `Deleted item`,
-                    shortId: shortId(rental.item ? rental.item._id : rental._id),
-                    fee: Number(rental.rentalFee || 0).toLocaleString(`en-PH`, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-                    borrower: rental.renter
-                        ? `${rental.renter.firstName} ${rental.renter.lastName}`
-                        : `Unknown`,
-                    period: `${formatDate(rental.startDate)} - ${formatDate(rental.endDate)}`,
-                    statusLabel: meta.label,
-                    statusClass: meta.className
-                };
-            });
+            const meta = statusMeta(rental.status);
+
+            let itemTitle;
+            let idSource;
+            if (rental.item) {
+                itemTitle = rental.item.title;
+                idSource = rental.item._id;
+            } else {
+                itemTitle = `Deleted item`;
+                idSource = rental._id;
+            }
+            let borrower;
+            if (rental.renter) {
+                borrower = `${rental.renter.firstName} ${rental.renter.lastName}`;
+            } else {
+                borrower = `Unknown`;
+            }
+            return {
+                itemTitle: itemTitle,
+                shortId: shortId(idSource),
+                fee: Number(rental.rentalFee || 0).toLocaleString(`en-PH`, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+                borrower: borrower,
+                period: `${formatDate(rental.startDate)} - ${formatDate(rental.endDate)}`,
+                statusLabel: meta.label,
+                statusClass: meta.className
+            };
+        });
 
             const chartData = {
                 earnings: buildEarnings(rentals),
@@ -243,19 +261,35 @@ const dashboardController = {
             const currentRented = rentals
                 .filter((rental) => OUT_STATUSES.includes(rental.status))
                 .map((rental) => {
-                    const meta = statusMeta(rental.status);
-                    return {
-                        image: rental.item ? rental.item.image : `/assets/images/items/dji.jpg`,
-                        title: rental.item ? rental.item.title : `Deleted item`,
-                        listerName: rental.lister
-                            ? `${rental.lister.firstName} ${rental.lister.lastName}`
-                            : `Unknown`,
-                        dueDate: formatDate(rental.dueDate),
-                        daysLeft: daysLeftText(rental.dueDate),
-                        rentTotal: peso(rental.rentalFee),
-                        badge: meta.badge
-                    };
-                });
+            const meta = statusMeta(rental.status);
+
+            let image;
+            let title;
+            if (rental.item) {
+                image = rental.item.image;
+                title = rental.item.title;
+            } else {
+                image = `/assets/images/items/notfound.png`;
+                title = `Deleted item`;
+            }
+
+            let listerName;
+            if (rental.lister) {
+                listerName = `${rental.lister.firstName} ${rental.lister.lastName}`;
+            } else {
+                listerName = `Unknown`;
+            }
+
+            return {
+                image: image,
+                title: title,
+                listerName: listerName,
+                dueDate: formatDate(rental.dueDate),
+                daysLeft: daysLeftText(rental.dueDate),
+                rentTotal: peso(rental.rentalFee),
+                badge: meta.badge
+            };
+        });
 
             const now = new Date();
             const spendThisMonth = rentals
@@ -315,8 +349,6 @@ function buildMetrics(user, rentals) {
     const refunded = completed.filter((rental) => rental.depositRefunded === true).length;
 
     const onTimeRate = completed.length ? Math.round((onTime / completed.length) * 100) : 0;
-    // A deposit is only refunded when the item comes back undamaged, so it is a
-    // decent stand-in for "item care" until reviews carry that score.
     const itemCareRate = completed.length ? Math.round((refunded / completed.length) * 100) : 0;
 
     const tier = user.renterRank || 1;
