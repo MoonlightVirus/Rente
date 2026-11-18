@@ -75,7 +75,23 @@ function toRequestDetail(request) {
 const marketplaceController = {
     getMarketplace: async function (req, res) {
         try {
-            const items = await Item.find({ status: `active` })
+
+            const filter = { status: `active` };
+
+            if (req.query.category) {
+                filter.category = req.query.category;
+            }
+
+            if (req.query.q) {
+                const regex = new RegExp(req.query.q, `i`);
+                filter.$or = [
+                    { title: regex },
+                    { description: regex }
+                ];
+            }
+
+
+            const items = await Item.find(filter)
                 .populate(`owner`)
                 .sort({ createdAt: -1 })
                 .lean();
