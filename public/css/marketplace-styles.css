@@ -114,15 +114,25 @@
     padding: 0.4em 0.8em;
     border-radius: 8px;
     text-decoration: none;
-    color: var(--text);
+    
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
     font-size: var(--capt);
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-#categories-div ul li a:hover {
+#categories-div ul li a:not(#active-category){
+    color: var(--text);
+}
+
+#categories-div ul li a:hover:not(#active-category) {
     background-color: rgba(255, 121, 24, 0.08);
     color: var(--primary);
+}
+
+#active-category{
+    color: var(--primary);
+    background-color: rgba(255, 121, 24, 0.08);
+    cursor: default;
 }
 
 .request-items {
@@ -156,11 +166,7 @@
 }
 
 
-#active-category{
-    color: var(--primary);
-    padding: 0 5px 0 0;
-    cursor: default;
-}
+
 
 
 #item-filter{
