@@ -109,8 +109,9 @@ const marketplaceController = {
                     verified: Boolean(item.owner
                         && item.owner.verificationDetails
                         && item.owner.verificationDetails.status === `verified`),
-                    reviewCount: (item.owner && item.owner.reviewCount) || 0
-                }))
+                    reviewCount: (item.owner && item.owner.reviewCount) || 0,
+                })),
+                searchQuery: req.query.search || ``
             });
         } catch (err) {
             console.error(`getMarketplace:`, err);
