@@ -99,19 +99,30 @@
     color: var(--text);
 }
 
-#categories-div ul{
-    padding: 0 1rem 0 0;
-    list-style-type: none;
+#categories-div ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
-#categories-div li{
-    margin-bottom: 0.5rem;
-    width: 100%;
+#categories-div ul li {
+    margin: 0.3em 0;
 }
 
-#categories-div li:hover:not(#active-category), h2:hover:not(#active-category){
+#categories-div ul li a {
+    display: block;
+    padding: 0.4em 0.8em;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capt);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#categories-div ul li a:hover {
+    background-color: rgba(255, 121, 24, 0.08);
     color: var(--primary);
-    cursor: pointer;
 }
 
 .request-items {

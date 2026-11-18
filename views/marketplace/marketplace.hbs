@@ -17,20 +17,21 @@
     <main id="marketplace-main">
 
         <div class="sidebar-main">
-            <h1 class="marketplace-title">Marketplace</h1>
+            <h2 class="marketplace-title" id="item-requests">Marketplace</h2>
             <div id="categories-div">
-                <h2 id="active-category">All Categories</h2>
+                <h1>All Categories</h1>
                 <ul>
-                    <li>Digital Devices</li>
-                    <li>Power Tools</li>
-                    <li>Lighting Equipment</li>
-                    <li>Hair Care Tools</li>
-                    <li>Childcare Items</li>
+                    <li><a href="/marketplace">All</a></li>
+                    <li><a href="/marketplace?category=Digital Devices">Digital Devices</a></li>
+                    <li><a href="/marketplace?category=Power Tools">Power Tools</a></li>
+                    <li><a href="/marketplace?category=Lighting Equipment">Lighting Equipment</a></li>
+                    <li><a href="/marketplace?category=Hair Care Tools">Hair Care Tools</a></li>
+                    <li><a href="/marketplace?category=Childcare Items">Childcare Items</a></li>
                 </ul>
             </div>
 
             <div class="request-items">
-                <button class="request-nav-btn" type="button">Find/Make a Request for an Item Here!</button>
+                <a class="request-nav-btn" href="/item-requests" style="text-decoration: none;">Find/Make a Request for an Item Here!</a>
             </div>
         </div>
   
