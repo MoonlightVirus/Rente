@@ -24,10 +24,10 @@
                     <div class="empty_spacer"></div>
                     <div class="nameMain">
                         <div class="empty"></div>
-                        <h2 class="profile-name">{{#if user}}{{user.displayName}}{{else}}Juan De La Cruz{{/if}}</h2>
+                        <h2 class="profile-name">{{#if user}}{{user.displayName}}{{/if}}</h2>
                         <div class="iconOrange" id="icon-verified"></div>
                     </div>
-                    <p class="profile-username">@{{#if user}}{{user.username}}{{else}}juanitos{{/if}}</p>
+                    <p class="profile-username">@{{#if user}}{{user.username}}{{/if}}</p>
                     <h3 class="profile-rating">Rating</h3>
                     <div class="star-rating">
                         <div class="iconOrange" id="icon-star"></div>
@@ -36,24 +36,22 @@
                         <div class="iconOrange" id="icon-halfstar"></div>
                         <div class="iconOrange" id="icon-outlinestar"></div>
                     </div>
-                    <h3 class="profile-ratingNumber">{{#if user}}{{user.renterScore}}{{else}}4.3{{/if}}</h3>
-                    <p class="profile-numReviews">{{#if user}}{{user.reviewCount}}{{else}}192{{/if}} Reviews</p>
+                    <h3 class="profile-ratingNumber">{{#if user}}{{user.renterScore}}{{/if}}</h3>
+                    <p class="profile-numReviews">{{#if user}}{{user.reviewCount}}{{/if}} Reviews</p>
                     <div class="follow-container">
                         <div class="followers">
-                            <div class="follow-count">{{#if user}}{{user.followersCount}}{{else}}1.2k{{/if}}</div>
+                            <div class="follow-count">{{#if user}}{{user.followersCount}}{{/if}}</div>
                             <div class="follow-label">Followers</div>
                         </div>
                         <div class="following">
-                            <div class="follow-count">{{#if user}}{{user.followingCount}}{{else}}500{{/if}}</div>
+                            <div class="follow-count">{{#if user}}{{user.followingCount}}{{/if}}</div>
                             <div class="follow-label">Following</div>
                         </div>
                     </div>
                     <div class="about-me">About Me</div>
                         <div class="about-me-info">
                             <p id="about-me-text">
-                                {{#if user}}{{user.bio}}{{else}}Hi! I'm Juan, based in Sta. Rosa, Laguna. Whether I'm borrowing equipment for a weekend project or renting out my own gear,
-                                I prioritize clear communication, punctual returns, and keeping items in top condition. Feel free to message me anytime!
-                                via WhatsApp +639876543210{{/if}}
+                                {{#if user}}{{user.bio}}{{/if}}
                             </p>
                         </div>
                     <div class="verified-container">
@@ -67,11 +65,11 @@
                         Account Details
                         <div class="details-container">
                             <div class="iconOrange" id="icon-calendar"></div>
-                            <p class="date-text">Joined {{#if user}}{{user.createdAt}}{{else}}October 19, 2026{{/if}}</p>
+                            <p class="date-text">Joined {{#if user}}{{user.createdAt}}{{/if}}</p>
                         </div>
                         <div class="details-container">
                             <div class="iconOrange" id="icon-location"></div>
-                            <p class="location-text">{{#if user}}{{user.location.city}}, {{user.location.country}}{{else}}Sta. Rosa, Philippines{{/if}}</p>
+                            <p class="location-text">{{#if user}}{{user.location.city}}, {{user.location.country}}{{/if}}</p>
                         </div>
                     </div>
                 </div>
@@ -80,16 +78,16 @@
 
             <div class="profile-edit">
                 <div class="profile-nav">
-                    <a class="nav-button" href="/profile/edit">Profile</a>
-                    <a class="nav-button" href="/profile/history">History</a>
-                    <a class="nav-button" id="button-active" href="/profile/listings">Listings</a>
+                    <a class="nav-button" href="{{#if user}}/profile/edit/{{user._id}}{{else}}/profile/edit{{/if}}">Profile</a>
+                    <a class="nav-button" href="{{#if user}}/profile/history/{{user._id}}{{else}}/profile/history{{/if}}">History</a>
+                    <a class="nav-button" id="button-active" href="{{#if user}}/profile/listings/{{user._id}}{{else}}/profile/listings{{/if}}">Listings</a>
                 </div>               
 
                 <div class="history-container">
                     <div class="history-search-card">
                         <h2 class="history-title">Listing History 
                             <span class="title-separator">l</span> 
-                            <span class="history-count">5 Items Listed</span>
+                            <span class="history-count">{{listings.length}} Items Listed</span>
                         </h2>
                         <div class="history-search-bar">
                             <div class="history-search-input-wrapper">
@@ -105,281 +103,45 @@
                     </div>
 
                     <!-- Rental History Item Cards -->
+                    {{#each listings}}
                     <div class="history-card">
                         <div class="history-card-header">
-                            <h3 class="lister-name">Juan De La Cruz</h3>
-                            <span class="status-badge">Returned</span>
+                            <h3 class="lister-name">{{#if ../user}}{{../user.displayName}}{{else}}You{{/if}}</h3>
+                            <span class="status-badge">{{this.status}}</span>
                         </div>
 
                         <div class="history-card-body">
                             <div class="history-item-left">
                                 <div class="history-item-img-container">
-                                    <img src="../../../assets/images/items/Camera.jpg" alt="Item Image">
-                                </div>
-                                <div class="history-item-rating">
-                                    <div class="star-rating">
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-halfstar"></div>
-                                    </div>
-                                    <span class="rating-num">4.6</span>
+                                    <img src="{{this.image}}" alt="Item Image">
                                 </div>
                             </div>
 
                             <div class="history-item-right">
-                                <h3 class="history-item-title">Sony Alpha a7 III Mirrorless Camera Kit</h3>
+                                <h3 class="history-item-title">{{this.title}}</h3>
                                 <p class="history-item-description">
-                                   High-performance 24.2MP full-frame camera kit. Includes 28-70mm lens, 2x extra batteries, 64GB SD card, and a padded travel bag. Perfect for weekend events, vlogging, and portrait photography.
+                                    {{this.description}}
                                 </p>
-                                <h4 class="duration-label">Duration</h4>
+                                <h4 class="duration-label">Daily Rate</h4>
 
                                 <div class="history-item-details">
                                     <div class="details-container">
-                                        <div class="iconOrange" id="icon-calendar"></div>
-                                        <p class="date-text">October 6, 2026 - October 12, 2026</p>
+                                        <span class="iconOrange" id="icon-calendar"></span>
+                                        <p class="date-text">{{this.dailyRate}} / day</p>
                                     </div>
                                     <div class="details-container">
-                                        <div class="iconOrange" id="icon-location"></div>
-                                        <p class="location-text">Sta. Rosa, Philippines</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <span class="peso-icon">₱</span>
-                                        <p class="price-text">120.00</p>
+                                        <span class="iconOrange" id="icon-location"></span>
+                                        <p class="location-text">{{this.location}}</p>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-
-                        <div class="history-card-footer">
-                            <a class="more-details-btn" href="#">More Details</a>
-                            <div class="history-actions">
-                                <button class="edit-review-btn" type="button">Edit Listing</button>
-                            </div>
-                        </div>
-                    </div>     
-
-                    <div class="history-card">
-                        <div class="history-card-header">
-                            <h3 class="lister-name">Juan De La Cruz</h3>
-                            <span class="status-badge">Rented Out</span>
-                        </div>
-
-                        <div class="history-card-body">
-                            <div class="history-item-left">
-                                <div class="history-item-img-container">
-                                    <img src="../../../assets/images/items/tent.png" alt="Item Image">
-                                </div>
-                                <div class="history-item-rating">
-                                    <div class="star-rating">
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-halfstar"></div>
-                                    </div>
-                                    <span class="rating-num">4.7</span>
-                                </div>
-                            </div>
-
-                            <div class="history-item-right">
-                                <h3 class="history-item-title">Coleman 4-Person Waterproof Camping Tent</h3>
-                                <p class="history-item-description">
-                                   Durable dome tent featuring WeatherTec system to keep you dry. Quick 10-minute setup. Includes rainfly, ground tarp, stakes, and compact carrying bag. Ideal for outdoor weekend trips.
-                                <h4 class="duration-label">Duration</h4>
-
-                                <div class="history-item-details">
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-calendar"></div>
-                                        <p class="date-text">October 12, 2026 - October 18, 2026</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-location"></div>
-                                        <p class="location-text">Sta. Rosa, Philippines</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <span class="peso-icon">₱</span>
-                                        <p class="price-text">280.00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="history-card-footer">
-                            <a class="more-details-btn" href="#">More Details</a>
-                            <div class="history-actions">
-                                <button class="edit-review-btn" type="button">Edit Listing</button>
-                            </div>
-                        </div>
-                    </div>     
-                    
-                    <div class="history-card">
-                        <div class="history-card-header">
-                            <h3 class="lister-name">Juan De La Cruz</h3>
-                            <span class="status-badge">Rented Out</span>
-                        </div>
-
-                        <div class="history-card-body">
-                            <div class="history-item-left">
-                                <div class="history-item-img-container">
-                                    <img src="../../../assets/images/items/drill.png" alt="Item Image">
-                                </div>
-                                <div class="history-item-rating">
-                                    <div class="star-rating">
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-outlinestar"></div>
-                                    </div>
-                                    <span class="rating-num">4.2</span>
-                                </div>
-                            </div>
-
-                            <div class="history-item-right">
-                                <h3 class="history-item-title">Bosch 18V Cordless Drill & Driver Kit</h3>
-                                <p class="history-item-description">
-                                   Heavy-duty cordless power drill set with 2 lithium-ion batteries, fast charger, and a 30-piece driver bit set. Lightweight design perfect for home repair and assembly projects.
-                                <h4 class="duration-label">Duration</h4>
-
-                                <div class="history-item-details">
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-calendar"></div>
-                                        <p class="date-text">October 14, 2026 - October 19, 2026</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-location"></div>
-                                        <p class="location-text">Sta. Rosa, Philippines</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <span class="peso-icon">₱</span>
-                                        <p class="price-text">140.00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="history-card-footer">
-                            <a class="more-details-btn" href="#">More Details</a>
-                            <div class="history-actions">
-                                <button class="edit-review-btn" type="button">Edit Listing</button>
-                            </div>
-                        </div>
-                    </div>    
-
-
-                    <div class="history-card">
-                        <div class="history-card-header">
-                            <h3 class="lister-name">Juan De La Cruz</h3>
-                            <span class="status-badge">Returned</span>
-                        </div>
-
-                        <div class="history-card-body">
-                            <div class="history-item-left">
-                                <div class="history-item-img-container">
-                                    <img src="../../../assets/images/items/bag.jpg" alt="Item Image">
-                                </div>
-                                <div class="history-item-rating">
-                                    <div class="star-rating">
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-halfstar"></div>
-                                    </div>
-                                    <span class="rating-num">4.5</span>
-                                </div>
-                            </div>
-
-                            <div class="history-item-right">
-                                <h3 class="history-item-title">Large Sports Duffel & Travel Gym Bag (Navy Blue / Red Accent)</h3>
-                                <p class="history-item-description">
-                                   Spacious and durable navy blue duffel bag with bold red trimming. Features a large zippered main compartment, convenient outer storage pockets, padded top handles, and an adjustable shoulder strap for easy carrying. Ideal for weekend trips, sports gear, gym workouts, or short staycations.
-                                <h4 class="duration-label">Duration</h4>
-
-                                <div class="history-item-details">
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-calendar"></div>
-                                        <p class="date-text">October 26, 2026 - October 29, 2026</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-location"></div>
-                                        <p class="location-text">Sta. Rosa, Philippines</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <span class="peso-icon">₱</span>
-                                        <p class="price-text">175.00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="history-card-footer">
-                            <a class="more-details-btn" href="#">More Details</a>
-                            <div class="history-actions">
-                                <button class="edit-review-btn" type="button">Edit Listing</button>
                             </div>
                         </div>
                     </div>
-
-                    <div class="history-card">
-                        <div class="history-card-header">
-                            <h3 class="lister-name">Juan De La Cruz</h3>
-                            <span class="status-badge">Rented Out</span>
-                        </div>
-
-                        <div class="history-card-body">
-                            <div class="history-item-left">
-                                <div class="history-item-img-container">
-                                    <img src="../../../assets/images/items/shoes.png" alt="Item Image">
-                                </div>
-                                <div class="history-item-rating">
-                                    <div class="star-rating">
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-halfstar"></div>
-                                    </div>
-                                    <span class="rating-num">4.6</span>
-                                </div>
-                            </div>
-
-                            <div class="history-item-right">
-                                <h3 class="history-item-title">Lightweight Breathable Mesh Running Shoes</h3>
-                                <p class="history-item-description">
-                                   High-performance athletic running sneakers featuring an electric blue breathable mesh upper, comfortable orange lining, and flexible white cushioned soles. Provides great airflow, support, and traction. Perfect for workouts, jogging, sports activities, or casual everyday wear.
-
-                                <div class="history-item-details">
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-calendar"></div>
-                                        <p class="date-text">October 27, 2026 - October 31, 2026</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-location"></div>
-                                        <p class="location-text">Sta. Rosa, Philippines</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <span class="peso-icon">₱</span>
-                                        <p class="price-text">90.00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="history-card-footer">
-                            <a class="more-details-btn" href="#">More Details</a>
-                            <div class="history-actions">
-                                <button class="edit-review-btn" type="button">Edit Listing</button>
-                            </div>
-                        </div>
-                    </div>
-
+                    {{else}}
+                    <p>No listings yet.</p>
+                    {{/each}}
                 </div>
-
                 <!-- End of History Container -->
-                 
             </div>
 
         </div>

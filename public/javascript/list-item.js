@@ -64,11 +64,11 @@ $(document).ready(function(){
     });
 
 
-    // Doesn't really publish the items, just performative rn
-    $('#list-item-form').on('submit',  function (event) {
-        event.preventDefault();
-
+    // The form now posts to /list-items (see marketplaceController.postListItem).
+    // Keep the client-side checks, then let the browser submit normally.
+    $('#list-item-form').on('submit', function (event) {
         if (fileSelected.length == 0) {
+            event.preventDefault();
             alert('Please upload at least one picture of your item.');
             return;
         }
@@ -77,22 +77,13 @@ $(document).ready(function(){
         var maxDays = parseInt($('#max-duration').val(), 10);
 
         if (minDays > maxDays) {
+            event.preventDefault();
             alert('Minimum rental period cannot be greater than maximum rental period.');
             return;
         }
 
         var $submitBtn = $('#publish-item-btn');
-        var originalText = $submitBtn.text();
-
         $submitBtn.text('Publishing Listing...').prop('disabled', true);
-
-        setTimeout(function () {
-            $submitBtn.text('Listing Published!').css('background-color', 'var(--statgreen)');
-
-            setTimeout(function () {
-                window.location.href = '/marketplace';
-            }, 1200);
-        }, 1000);
     });
 
 

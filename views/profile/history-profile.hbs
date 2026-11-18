@@ -24,10 +24,10 @@
                     <div class="empty_spacer"></div>
                     <div class="nameMain">
                         <div class="empty"></div>
-                        <h2 class="profile-name">{{#if user}}{{user.displayName}}{{else}}Juan De La Cruz{{/if}}</h2>
+                        <h2 class="profile-name">{{#if user}}{{user.displayName}}{{/if}}</h2>
                         <div class="iconOrange" id="icon-verified"></div>
                     </div>
-                    <p class="profile-username">@{{#if user}}{{user.username}}{{else}}juanitos{{/if}}</p>
+                    <p class="profile-username">@{{#if user}}{{user.username}}{{/if}}</p>
                     <h3 class="profile-rating">Rating</h3>
                     <div class="star-rating">
                         <div class="iconOrange" id="icon-star"></div>
@@ -36,24 +36,22 @@
                         <div class="iconOrange" id="icon-halfstar"></div>
                         <div class="iconOrange" id="icon-outlinestar"></div>
                     </div>
-                    <h3 class="profile-ratingNumber">{{#if user}}{{user.renterScore}}{{else}}4.3{{/if}}</h3>
-                    <p class="profile-numReviews">{{#if user}}{{user.reviewCount}}{{else}}192{{/if}} Reviews</p>
+                    <h3 class="profile-ratingNumber">{{#if user}}{{user.renterScore}}{{/if}}</h3>
+                    <p class="profile-numReviews">{{#if user}}{{user.reviewCount}}{{/if}} Reviews</p>
                     <div class="follow-container">
                         <div class="followers">
-                            <div class="follow-count">{{#if user}}{{user.followersCount}}{{else}}1.2k{{/if}}</div>
+                            <div class="follow-count">{{#if user}}{{user.followersCount}}{{/if}}</div>
                             <div class="follow-label">Followers</div>
                         </div>
                         <div class="following">
-                            <div class="follow-count">{{#if user}}{{user.followingCount}}{{else}}500{{/if}}</div>
+                            <div class="follow-count">{{#if user}}{{user.followingCount}}{{/if}}</div>
                             <div class="follow-label">Following</div>
                         </div>
                     </div>
                     <div class="about-me">About Me</div>
                         <div class="about-me-info">
                             <p id="about-me-text">
-                                {{#if user}}{{user.bio}}{{else}}Hi! I'm Juan, based in Sta. Rosa, Laguna. Whether I'm borrowing equipment for a weekend project or renting out my own gear,
-                                I prioritize clear communication, punctual returns, and keeping items in top condition. Feel free to message me anytime!
-                                via WhatsApp +639876543210{{/if}}
+                                {{#if user}}{{user.bio}}{{/if}}
                             </p>
                         </div>
                     <div class="verified-container">
@@ -67,11 +65,11 @@
                         Account Details
                         <div class="details-container">
                             <div class="iconOrange" id="icon-calendar"></div>
-                            <p class="date-text">Joined {{#if user}}{{user.createdAt}}{{else}}October 19, 2026{{/if}}</p>
+                            <p class="date-text">Joined {{#if user}}{{user.createdAt}}{{/if}}</p>
                         </div>
                         <div class="details-container">
                             <div class="iconOrange" id="icon-location"></div>
-                            <p class="location-text">{{#if user}}{{user.location.city}}, {{user.location.country}}{{else}}Sta. Rosa, Philippines{{/if}}</p>
+                            <p class="location-text">{{#if user}}{{user.location.city}}, {{user.location.country}}{{/if}}</p>
                         </div>
                     </div>
                 </div>
@@ -80,16 +78,16 @@
 
             <div class="profile-edit">
                 <div class="profile-nav">
-                    <a class="nav-button" href="/profile/edit">Profile</a>
-                    <a class="nav-button" id="button-active" href="/profile/history">History</a>
-                    <a class="nav-button" href="/profile/listings">Listings</a>
+                    <a class="nav-button" href="{{#if user}}/profile/edit/{{user._id}}{{else}}/profile/edit{{/if}}">Profile</a>
+                    <a class="nav-button" id="button-active" href="{{#if user}}/profile/history/{{user._id}}{{else}}/profile/history{{/if}}">History</a>
+                    <a class="nav-button" href="{{#if user}}/profile/listings/{{user._id}}{{else}}/profile/listings{{/if}}">Listings</a>
                 </div>               
 
                 <div class="history-container">
                     <div class="history-search-card">
                         <h2 class="history-title">Rental History 
                             <span class="title-separator">l</span> 
-                            <span class="history-count">5 Items Rented</span>
+                            <span class="history-count">{{rentals.length}} Items Rented</span>
                         </h2>
                         <div class="history-search-bar">
                             <div class="history-search-input-wrapper">
@@ -105,299 +103,44 @@
                     </div>
 
                     <!-- Rental History Item Cards -->
+                    {{#each rentals}}
                     <div class="history-card">
                         <div class="history-card-header">
-                            <h3 class="lister-name">TechGear PH</h3>
-                            <span class="status-badge">Reviewed</span>
+                            <h3 class="lister-name">{{#if this.lister}}{{this.lister.firstName}} {{this.lister.lastName}}{{else}}Unknown{{/if}}</h3>
+                            <span class="status-badge">{{this.status}}</span>
                         </div>
 
                         <div class="history-card-body">
                             <div class="history-item-left">
                                 <div class="history-item-img-container">
-                                    <img src="../../../assets/images/items/Camera.jpg" alt="Item Image">
-                                </div>
-                                <div class="history-item-rating">
-                                    <div class="star-rating">
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-halfstar"></div>
-                                    </div>
-                                    <span class="rating-num">4.6</span>
+                                    <img src="{{#if this.item}}{{this.item.image}}{{else}}../../../assets/images/items/Camera.jpg{{/if}}" alt="Item Image">
                                 </div>
                             </div>
 
                             <div class="history-item-right">
-                                <h3 class="history-item-title">Sony Alpha a7 III Mirrorless Camera Kit</h3>
+                                <h3 class="history-item-title">{{#if this.item}}{{this.item.title}}{{else}}Item{{/if}}</h3>
                                 <p class="history-item-description">
-                                   High-performance 24.2MP full-frame camera kit. Includes 28-70mm lens, 2x extra batteries, 64GB SD card, and a padded travel bag. Perfect for weekend events, vlogging, and portrait photography.
+                                    {{#if this.item}}{{this.item.description}}{{/if}}
                                 </p>
                                 <h4 class="duration-label">Duration</h4>
 
                                 <div class="history-item-details">
                                     <div class="details-container">
-                                        <div class="iconOrange" id="icon-calendar"></div>
-                                        <p class="date-text">October 6, 2026 - October 12, 2026</p>
+                                        <span class="iconOrange" id="icon-calendar"></span>
+                                        <p class="date-text">{{this.startDate}} - {{this.endDate}}</p>
                                     </div>
                                     <div class="details-container">
-                                        <div class="iconOrange" id="icon-location"></div>
-                                        <p class="location-text">Sta. Rosa, Philippines</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <span class="peso-icon">₱</span>
-                                        <p class="price-text">120.00</p>
+                                        <span class="iconOrange" id="icon-location"></span>
+                                        <p class="location-text">{{#if this.item}}{{this.item.location}}{{/if}}</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-                        <div class="history-card-footer">
-                            <a class="more-details-btn" href="#">More Details</a>
-                            <div class="history-actions">
-                                <button class="rent-again-btn" type="button">
-                                    <span class="iconOrange" id="icon-refresh"></span>
-                                    Rent Again?
-                                </button>
-                                <button class="edit-review-btn" type="button">Edit Review</button>
-                            </div>
-                        </div>
-                    </div>     
-
-                    <div class="history-card">
-                        <div class="history-card-header">
-                            <h3 class="lister-name">Maria Salvador</h3>
-                            <span class="status-badge">Reviewed</span>
-                        </div>
-
-                        <div class="history-card-body">
-                            <div class="history-item-left">
-                                <div class="history-item-img-container">
-                                    <img src="../../../assets/images/items/tent.png" alt="Item Image">
-                                </div>
-                                <div class="history-item-rating">
-                                    <div class="star-rating">
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-halfstar"></div>
-                                    </div>
-                                    <span class="rating-num">4.7</span>
-                                </div>
-                            </div>
-
-                            <div class="history-item-right">
-                                <h3 class="history-item-title">Coleman 4-Person Waterproof Camping Tent</h3>
-                                <p class="history-item-description">
-                                   Durable dome tent featuring WeatherTec system to keep you dry. Quick 10-minute setup. Includes rainfly, ground tarp, stakes, and compact carrying bag. Ideal for outdoor weekend trips.
-                                <h4 class="duration-label">Duration</h4>
-
-                                <div class="history-item-details">
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-calendar"></div>
-                                        <p class="date-text">October 12, 2026 - October 18, 2026</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-location"></div>
-                                        <p class="location-text">Sta. Rosa, Philippines</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <span class="peso-icon">₱</span>
-                                        <p class="price-text">280.00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="history-card-footer">
-                            <a class="more-details-btn" href="#">More Details</a>
-                            <div class="history-actions">
-                                <button class="rent-again-btn" type="button">
-                                    <span class="iconOrange" id="icon-refresh"></span>
-                                    Rent Again?
-                                </button>
-                                <button class="edit-review-btn" type="button">Edit Review</button>
-                            </div>
-                        </div>
-                    </div>     
-                    
-                    <div class="history-card">
-                        <div class="history-card-header">
-                            <h3 class="lister-name">John Del Mundo</h3>
-                            <span class="status-badge">Reviewed</span>
-                        </div>
-
-                        <div class="history-card-body">
-                            <div class="history-item-left">
-                                <div class="history-item-img-container">
-                                    <img src="../../../assets/images/items/drill.png" alt="Item Image">
-                                </div>
-                                <div class="history-item-rating">
-                                    <div class="star-rating">
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-outlinestar"></div>
-                                    </div>
-                                    <span class="rating-num">4.2</span>
-                                </div>
-                            </div>
-
-                            <div class="history-item-right">
-                                <h3 class="history-item-title">Bosch 18V Cordless Drill & Driver Kit</h3>
-                                <p class="history-item-description">
-                                   Heavy-duty cordless power drill set with 2 lithium-ion batteries, fast charger, and a 30-piece driver bit set. Lightweight design perfect for home repair and assembly projects.
-                                <h4 class="duration-label">Duration</h4>
-
-                                <div class="history-item-details">
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-calendar"></div>
-                                        <p class="date-text">October 14, 2026 - October 19, 2026</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-location"></div>
-                                        <p class="location-text">Sta. Rosa, Philippines</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <span class="peso-icon">₱</span>
-                                        <p class="price-text">140.00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="history-card-footer">
-                            <a class="more-details-btn" href="#">More Details</a>
-                            <div class="history-actions">
-                                <button class="rent-again-btn" type="button">
-                                    <span class="iconOrange" id="icon-refresh"></span>
-                                    Rent Again?
-                                </button>
-                                <button class="edit-review-btn" type="button">Edit Review</button>
-                            </div>
-                        </div>
-                    </div>   
-
-
-                    <div class="history-card">
-                        <div class="history-card-header">
-                            <h3 class="lister-name">PlayCentral Sta. Rosa</h3>
-                            <span class="status-badge">Reviewed</span>
-                        </div>
-
-                        <div class="history-card-body">
-                            <div class="history-item-left">
-                                <div class="history-item-img-container">
-                                    <img src="../../../assets/images/items/ps5.png" alt="Item Image">
-                                </div>
-                                <div class="history-item-rating">
-                                    <div class="star-rating">
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-halfstar"></div>
-                                    </div>
-                                    <span class="rating-num">4.8</span>
-                                </div>
-                            </div>
-
-                            <div class="history-item-right">
-                                <h3 class="history-item-title">PlayStation 5 Digital Edition + 2 DualSense Controllers</h3>
-                                <p class="history-item-description">
-                                   PS5 console bundled with 2 wireless controllers and pre-loaded popular titles (FC 24, Spider-Man 2, NBA 2K24). Includes HDMI 2.1 cable and dual charging dock. Perfect for weekend gaming marathons and house parties.
-                                <div class="history-item-details">
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-calendar"></div>
-                                        <p class="date-text">October 20, 2026 - October 24, 2026</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-location"></div>
-                                        <p class="location-text">Sta. Rosa, Philippines</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <span class="peso-icon">₱</span>
-                                        <p class="price-text">350.00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="history-card-footer">
-                            <a class="more-details-btn" href="#">More Details</a>
-                            <div class="history-actions">
-                                <button class="rent-again-btn" type="button">
-                                    <span class="iconOrange" id="icon-refresh"></span>
-                                    Rent Again?
-                                </button>
-                                <button class="edit-review-btn" type="button">Edit Review</button>
-                            </div>
-                        </div>
-                    </div>   
-
-
-                    <div class="history-card">
-                        <div class="history-card-header">
-                            <h3 class="lister-name">SoundCraft Events l Laguna Audio & Lights</h3>
-                            <span class="status-badge">Reviewed</span>
-                        </div>
-
-                        <div class="history-card-body">
-                            <div class="history-item-left">
-                                <div class="history-item-img-container">
-                                    <img src="../../../assets/images/items/jbl.png" alt="Item Image">
-                                </div>
-                                <div class="history-item-rating">
-                                    <div class="star-rating">
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-star"></div>
-                                        <div class="iconOrange" id="icon-outlinestar"></div>
-                                    </div>
-                                    <span class="rating-num">4.3</span>
-                                </div>
-                            </div>
-
-                            <div class="history-item-right">
-                                <h3 class="history-item-title">JBL PartyBox 310 Portable Bluetooth Speaker</h3>
-                                <p class="history-item-description">
-                                   High-power 240W sound system with built-in dynamic light show, dual microphone/guitar inputs, and rolling wheels. Features up to 18 hours of battery life. Ideal for birthdays, outdoor gatherings, and small events.
-                                <h4 class="duration-label">Duration</h4>
-
-                                <div class="history-item-details">
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-calendar"></div>
-                                        <p class="date-text">October 25, 2026 - October 31, 2026</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <div class="iconOrange" id="icon-location"></div>
-                                        <p class="location-text">Sta. Rosa, Philippines</p>
-                                    </div>
-                                    <div class="details-container">
-                                        <span class="peso-icon">₱</span>
-                                        <p class="price-text">140.00</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="history-card-footer">
-                            <a class="more-details-btn" href="#">More Details</a>
-                            <div class="history-actions">
-                                <button class="rent-again-btn" type="button">
-                                    <span class="iconOrange" id="icon-refresh"></span>
-                                    Rent Again?
-                                </button>
-                                <button class="edit-review-btn" type="button">Edit Review</button>
-                            </div>
-                        </div>
-                    </div>   
-
+                    </div>
+                    {{else}}
+                    <p>No rental history yet.</p>
+                    {{/each}}
                 </div>
-
                 <!-- End of History Container -->
                  
             </div>

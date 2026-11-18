@@ -33,11 +33,18 @@ const signupController = {
                 return res.render(`landing/index`, { error: `Invalid email or password. Please try again.` });
             }
 
-            res.redirect(`/dashboard/renter`);
+            req.session.userId = user._id;
+            res.redirect(`/dashboard`);
         } catch (err) {
             console.error(err);
             res.status(500).send(`Error logging in`);
         }
+    },
+
+    logoutUser: function (req, res) {
+        req.session.destroy(function () {
+            res.redirect(`/login`);
+        });
     }
 };
 

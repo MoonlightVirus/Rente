@@ -5,7 +5,9 @@
 
 // import module `express`
 const express = require('express');
+const multer = require('multer');
 const app = express();
+const upload = multer({ dest: 'public/uploads/' });
 // import controllers
 const controller = require('../controllers/controller.js');
 const signupController = require('../controllers/signupController.js');
@@ -23,6 +25,7 @@ app.get('/signup', signupController.getSignUp);
 // User auth
 app.post('/signup', signupController.registerUser);
 app.post('/login', signupController.loginUser);
+app.get('/logout', signupController.logoutUser);
 
 // Dashboard
 app.get('/dashboard', dashboardController.getDashboardLister);
@@ -31,17 +34,26 @@ app.get('/dashboard/renter', dashboardController.getDashboardRenter);
 // Marketplace
 app.get('/marketplace', marketplaceController.getMarketplace);
 app.get('/item-requests', marketplaceController.getItemRequests);
+app.post('/item-requests', upload.single('imageFile'), marketplaceController.postItemRequest);
+app.get('/item-requests/:id', marketplaceController.getRequestPost);
+app.post('/item-requests/:id/comments', marketplaceController.postRequestComment);
+app.post('/item-requests/:id/close', marketplaceController.closeRequest);
 app.get('/list-items', marketplaceController.getListItems);
+app.post('/list-items', marketplaceController.postListItem);
 app.get('/item-details', marketplaceController.getItemDetails);
 app.get('/sample-expanded-post', marketplaceController.getSampleExpandedPost);
 app.get('/item-details-reviews', marketplaceController.getItemDetailsReviews);
 app.get('/item-details-rentalterms', marketplaceController.getItemDetailsRentalTerms);
 
 // Profile
+app.get('/profile/edit/:id', profileController.getProfileEdit);
+app.post('/profile/edit/:id', profileController.updateProfile);
 app.get('/profile/edit', profileController.getProfileEdit);
 app.post('/profile/edit', profileController.updateProfile);
 app.get('/profile', profileController.getProfileEdit);
+app.get('/profile/listings/:id', profileController.getProfileListings);
 app.get('/profile/listings', profileController.getProfileListings);
+app.get('/profile/history/:id', profileController.getProfileHistory);
 app.get('/profile/history', profileController.getProfileHistory);
 
 // Settings

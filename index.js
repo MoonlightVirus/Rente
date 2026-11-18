@@ -3,6 +3,7 @@ const express = require(`express`);
 const bodyParser = require(`body-parser`);
 const fs = require(`fs`);
 const hbs = require(`hbs`);
+const session = require(`express-session`);
 const database = require('./models/db.js');
 const routes = require('./routes/routes.js');
 
@@ -14,6 +15,11 @@ const app = express();
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(session({
+    secret: process.env.SESSION_SECRET || `rente-secret`,
+    resave: false,
+    saveUninitialized: false
+}));
 app.use(express.static(`public`));
 
 app.set(`view engine`, `hbs`);

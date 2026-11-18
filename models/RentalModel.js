@@ -1,0 +1,62 @@
+const mongoose = require(`mongoose`);
+
+const rentalSchema = new mongoose.Schema({
+    item: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: `Item`,
+        required: true,
+        index: true
+    },
+    lister: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: `User`,
+        required: true,
+        index: true
+    },
+    renter: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: `User`,
+        required: true,
+        index: true
+    },
+    startDate: {
+        type: Date,
+        required: true
+    },
+    endDate: {
+        type: Date,
+        required: true
+    },
+    dueDate: {
+        type: Date,
+        required: true
+    },
+    rentalFee: {
+        type: Number,
+        required: true,
+        min: 0
+    },
+    deposit: {
+        type: Number,
+        default: 0,
+        min: 0
+    },
+    status: {
+        type: String,
+        enum: [`pending`,`approved`, `active`,`overdue`, `returned`,`completed`,`cancelled`],
+        default: `pending`,
+        index: true
+    },
+    returnedOnTime: {
+        type: Boolean,
+        default: null
+    },
+    depositRefunded: {
+        type: Boolean,
+        default: null
+    }
+}, {
+    timestamps: true
+});
+
+module.exports = mongoose.model(`Rental`, rentalSchema);
