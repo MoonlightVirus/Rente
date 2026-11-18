@@ -82,8 +82,8 @@ const marketplaceController = {
                 filter.category = req.query.category;
             }
 
-            if (req.query.q) {
-                const regex = new RegExp(req.query.q, `i`);
+            if (req.query.search) {
+                const regex = new RegExp(req.query.search, `i`);
                 filter.$or = [
                     { title: regex },
                     { description: regex }
