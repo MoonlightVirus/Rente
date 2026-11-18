@@ -24,6 +24,7 @@
     "hbs": "^4.4.0",
     "mongodb": "^7.9.0",
     "mongoose": "^9.12.2",
+    "multer": "^2.5.0",
     "supervisor": "^0.12.0"
   }
 }

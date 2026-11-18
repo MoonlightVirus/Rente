@@ -84,16 +84,32 @@ const marketplaceController = {
         }
     },
 
-    // GET /item-requests - the post feed
+    // GET /item-requests - the post feed (supports ?category= and ?q=)
     getItemRequests: async function (req, res) {
         try {
-            const requests = await ItemRequest.find({ status: `open` })
+            const filter = { status: `open` };
+
+            if (req.query.category) {
+                filter.category = req.query.category;
+            }
+
+            if (req.query.q) {
+                const regex = new RegExp(req.query.q, `i`);
+                filter.$or = [
+                    { title: regex },
+                    { description: regex }
+                ];
+            }
+
+            const requests = await ItemRequest.find(filter)
                 .populate(`requester`)
                 .sort({ createdAt: -1 })
                 .lean();
 
             res.render(`marketplace/item-requests`, {
-                requests: requests.map(toRequestCard)
+                requests: requests.map(toRequestCard),
+                selectedCategory: req.query.category || ``,
+                searchQuery: req.query.item_query || ``
             });
         } catch (err) {
             console.error(`getItemRequests:`, err);
@@ -110,12 +126,18 @@ const marketplaceController = {
                 return res.redirect(`/signup`);
             }
 
+            // Use uploaded file if present, otherwise fall back to image URL
+            let image = req.body.image || ``;
+            if (req.file) {
+                image = `/uploads/` + req.file.filename;
+            }
+
             await ItemRequest.create({
                 requester: user._id,
                 title: req.body.title,
                 description: req.body.description,
                 category: req.body.category,
-                image: req.body.image || ``
+                image: image
             });
 
             res.redirect(`/item-requests`);
@@ -137,12 +159,36 @@ const marketplaceController = {
                 return res.status(404).send(`Request not found`);
             }
 
+            const user = await getCurrentUser(req);
+
             res.render(`marketplace/sample-expanded-post`, {
-                request: toRequestDetail(request)
+                request: toRequestDetail(request),
+                canClose: Boolean(user && String(request.requester._id) === String(user._id)),
+                isClosed: request.status === `closed`
             });
         } catch (err) {
             console.error(`getRequestPost:`, err);
             res.status(500).send(`Error loading request`);
+        }
+    },
+
+    // POST /item-requests/:id/close - close a request (requester only)
+    closeRequest: async function (req, res) {
+        try {
+            const user = await getCurrentUser(req);
+            if (!user) {
+                return res.redirect(`/signup`);
+            }
+
+            await ItemRequest.updateOne(
+                { _id: req.params.id, requester: user._id },
+                { status: `closed` }
+            );
+
+            res.redirect(`/item-requests/` + req.params.id);
+        } catch (err) {
+            console.error(`closeRequest:`, err);
+            res.status(500).send(`Error closing request`);
         }
     },
 
