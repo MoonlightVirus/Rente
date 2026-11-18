@@ -374,12 +374,120 @@ const marketplaceController = {
         }
     },
 
-    getItemDetailsReviews: function (req, res) {
-        res.render('marketplace/item-details-reviews');
+    getItemDetailsReviews: async function (req, res) {
+        try {
+            const byId = Boolean(req.params.id);
+            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `active` })
+                .populate(`owner`)
+                .lean();
+
+            if (!byId) {
+                query = query.sort({ createdAt: -1 });
+            }
+
+            const item = await query;
+
+            if (!item) {
+                return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
+            }
+
+            const owner = item.owner;
+
+            res.render('marketplace/item-details-reviews', {
+                item: {
+                    id: String(item._id),
+                    title: item.title,
+                    description: item.description || `No description provided.`,
+                    image: item.image,
+                    category: item.category,
+                    condition: item.condition,
+                    listingType: item.listingType,
+                    isTryBeforeBuy: item.listingType === `Try-Before-Buy`,
+                    location: item.location || `—`,
+                    rules: item.rules || ``,
+                    dailyRate: Number(item.dailyRate || 0).toLocaleString(`en-PH`),
+                    deposit: Number(item.deposit || 0).toLocaleString(`en-PH`),
+                    minDays: item.minDays || 1,
+                    maxDays: item.maxDays || 30,
+                    listedOn: formatDate(item.createdAt),
+                    startDate: dateInputValue(0),
+                    returnDate: dateInputValue(1)
+                },
+                lister: {
+                    name: displayName(owner),
+                    username: owner && owner.username ? owner.username : ``,
+                    avatar: avatar(owner),
+                    verified: Boolean(owner
+                        && owner.verificationDetails
+                        && owner.verificationDetails.status === `verified`),
+                    reviewCount: owner ? owner.reviewCount || 0 : 0
+                }
+            });
+        } catch (err) {
+            if (err && err.name === `CastError`) {
+                return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
+            }
+            console.error(`getItemDetails:`, err);
+            res.status(500).send(`Error loading item details`);
+        }
     },
 
-    getItemDetailsRentalTerms: function (req, res) {
-        res.render('marketplace/item-details-rentalterms');
+    getItemDetailsRentalTerms: async function (req, res) {
+        try {
+            const byId = Boolean(req.params.id);
+            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `active` })
+                .populate(`owner`)
+                .lean();
+
+            if (!byId) {
+                query = query.sort({ createdAt: -1 });
+            }
+
+            const item = await query;
+
+            if (!item) {
+                return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
+            }
+
+            const owner = item.owner;
+
+            res.render(`marketplace/item-details-rentalterms`, {
+                item: {
+                    id: String(item._id),
+                    title: item.title,
+                    description: item.description || `No description provided.`,
+                    image: item.image,
+                    category: item.category,
+                    condition: item.condition,
+                    listingType: item.listingType,
+                    isTryBeforeBuy: item.listingType === `Try-Before-Buy`,
+                    location: item.location || `—`,
+                    rules: item.rules || ``,
+                    dailyRate: Number(item.dailyRate || 0).toLocaleString(`en-PH`),
+                    deposit: Number(item.deposit || 0).toLocaleString(`en-PH`),
+                    minDays: item.minDays || 1,
+                    maxDays: item.maxDays || 30,
+                    listedOn: formatDate(item.createdAt),
+                    startDate: dateInputValue(0),
+                    returnDate: dateInputValue(1)
+                },
+                lister: {
+                    name: displayName(owner),
+                    username: owner && owner.username ? owner.username : ``,
+                    avatar: avatar(owner),
+                    verified: Boolean(owner
+                        && owner.verificationDetails
+                        && owner.verificationDetails.status === `verified`),
+                    reviewCount: owner ? owner.reviewCount || 0 : 0
+                }
+            });
+        } catch (err) {
+            if (err && err.name === `CastError`) {
+                return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
+            }
+            console.error(`getItemDetails:`, err);
+            res.status(500).send(`Error loading item details`);
+        }
     }
 };
 

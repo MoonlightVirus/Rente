@@ -55,8 +55,8 @@ app.post('/list-items', upload.array('imageFile', 5), marketplaceController.post
 app.get('/item-details', marketplaceController.getItemDetails);
 app.get('/item-details/:id', marketplaceController.getItemDetails);
 app.get('/sample-expanded-post', marketplaceController.getSampleExpandedPost);
-app.get('/item-details-reviews', marketplaceController.getItemDetailsReviews);
-app.get('/item-details-rentalterms', marketplaceController.getItemDetailsRentalTerms);
+app.get('/item-details-reviews/:id', marketplaceController.getItemDetailsReviews);
+app.get('/item-details-rentalterms/:id', marketplaceController.getItemDetailsRentalTerms);
 
 // Profile
 app.get('/profile/edit/:id', profileController.getProfileEdit);

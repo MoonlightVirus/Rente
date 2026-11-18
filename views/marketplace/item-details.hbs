@@ -77,17 +77,13 @@
         <div id="item-more-info">
             <div id="info-tabs">
                 <a class="nav-button" id="button-active" href="/item-details/{{item.id}}">Description</a>
-                <a class="nav-button" href="/item-details-reviews">Reviews</a>
-                <a class="nav-button" href="/item-details-rentalterms">Rental Terms</a>
+                <a class="nav-button" href="/item-details-reviews/{{item.id}}">Reviews</a>
+                <a class="nav-button" href="/item-details-rentalterms/{{item.id}}">Rental Terms</a>
             </div>
             <div id="item-more-info-content">
                 <p>{{item.description}}</p>
                 <h2>Item details</h2>
                 <p>{{item.condition}} &middot; {{item.category}} &middot; Listed {{item.listedOn}}</p>
-                {{#if item.rules}}
-                <h2>Rental rules</h2>
-                <p>{{item.rules}}</p>
-                {{/if}}
             </div>
         </div>
 

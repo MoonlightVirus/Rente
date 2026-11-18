@@ -16,59 +16,58 @@
 
     <main id="item-details-main">
         <div id="item-pics">
-            <img src="../../../assets/images/items/Camera.jpg" id="main-img">
+            <img src="{{item.image}}" id="main-img" alt="{{item.title}}">
             <div id="mini-img-div">
-                <span class="iconOrange" id="left-chevron"></span>
-                <img src="../../../assets/images/items/Camera.jpg" class="mini-img">
-                <img src="../../../assets/images/items/Camera.jpg" class="mini-img">
-                <img src="../../../assets/images/items/Camera.jpg" class="mini-img">
-                <img src="../../../assets/images/items/Camera.jpg" class="mini-img">
-                <span class="iconOrange" id="right-chevron"></span>
+                <img src="{{item.image}}" class="mini-img" alt="{{item.title}} thumbnail">
             </div>
         </div>
 
         <div id="item-rent">
             <div id="item-name-loc-rating-div">
-                <h1 id="item-name">Sony Alpha a7 III Mirrorless Camera</h1>
+                <h1 id="item-name">{{item.title}}</h1>
                 <div id="loc-and-rating">
                     <div id="item-location">
                         <span class="iconOrange" id="icon-location"></span>
-                        <p>Binan, Laguna</p>
+                        <p>{{item.location}}</p>
                     </div>
                     <div id="item-rating">
-                        <div class="star-rating">
-                            <span class="iconOrange" id="icon-star"></span>
-                            <span class="iconOrange" id="icon-star"></span>
-                            <span class="iconOrange" id="icon-star"></span>
-                            <span class="iconOrange" id="icon-halfstar"></span>
-                            <span class="iconOrange" id="icon-outlinestar"></span>
-                        </div>
-                        <p id="num-of-reviews">&lpar;16&rpar;</p>
+                        <p id="num-of-reviews">&lpar;{{lister.reviewCount}} reviews&rpar;</p>
                     </div>
                 </div>
             </div>
-            
 
             <div class="price-div">
                 <p>Rent Price:</p>
-                <p id="rent-price">Php 1,500 &sol;day</p>
+                <p id="rent-price">Php {{item.dailyRate}} &sol;day</p>
+            </div>
+
+            {{#if item.isTryBeforeBuy}}
+            <div class="price-div">
+                <p>Try-Before-Buy Price:</p>
+                <p id="tbb-price">Price on request</p>
+            </div>
+            {{/if}}
+
+            <div class="price-div">
+                <p>Security deposit:</p>
+                <p>Php {{item.deposit}}</p>
             </div>
 
             <div class="price-div">
-                <p>Try-Before-Buy Price:</p>
-                <p id="tbb-price">Php 80,000</p>
+                <p>Rental duration:</p>
+                <p>{{item.minDays}} to {{item.maxDays}} days</p>
             </div>
 
             <div id="item-rent-duration-div">
                 <h2>Select a Date:</h2>
                 <div class="label-input-div">
-                    <label for="start">Start date</label>
-                    <input type="date" id="rent-start-date" name="rent-start-date" value="2026-11-07" min="2026-11-07">
+                    <label for="rent-start-date">Start date</label>
+                    <input type="date" id="rent-start-date" name="rent-start-date" value="{{item.startDate}}" min="{{item.startDate}}">
                 </div>
-                
+
                 <div class="label-input-div">
-                    <label for="start">Return date</label>
-                    <input type="date" id="rent-start-date" name="rent-return-date" value="2026-11-08" min="2026-11-08">
+                    <label for="rent-return-date">Return date</label>
+                    <input type="date" id="rent-return-date" name="rent-return-date" value="{{item.returnDate}}" min="{{item.returnDate}}">
                 </div>
             </div>
 
@@ -77,48 +76,30 @@
 
         <div id="item-more-info">
             <div id="info-tabs">
-                <a class="nav-button" href="/item-details">Description</a>
-                <a class="nav-button" href="/item-details-reviews">Reviews</a>
-                <a class="nav-button" id="button-active" href="/item-details-rentalterms">Rental Terms</a>
+                <a class="nav-button" href="/item-details/{{item.id}}">Description</a>
+                <a class="nav-button" href="/item-details-reviews/{{item.id}}">Reviews</a>
+                <a class="nav-button" id="button-active" href="/item-details-rentalterms/{{item.id}}">Rental Terms</a>
             </div>
             <div id="item-more-info-content">
-                <h2>Rental Period:</h2>
-                <p id="minRentalPeriod">Minimum: 1 day</p>
-                <p id="maxRentalPeriod">Maximum: 14 days</p>
-                <h2>Security Deposit:</h2>
-                <p id="securityDeposit">Php 250 must be initially be paid before renting out the item.</p>
-                <h2>Inclusions:</h2>
-                <p>Camera, charger, and hand strap. Memory card not included, please bring your own.</p>
-                <h2>Item Condition:</h2>
-                <p>Good. No problems with photo quality.</p>
-                <h2>Compensation for Damages or Loss</h2>
-                <p>For damages, price compensation is to be determined depending on severity of damages. For loss, 1.5x the try-before-buy price </p>
-                <h2>Late Returns:</h2>
-                <p>For each day the item is not returned after the return date, the standard renting price per day will be added onto the final renting price.</p>
-                <h2>General Rules:</h2>
-                <ul>
-                    <li>You are not allowed to rent or sell this to anyone.</li>
-                    <li>You are not allowed to take it apart or modify any of its technical parts.</li>
-                    <li>Bring and use your own memory card to keep your photos.</li>
-                </ul>
-                <h2>Try-Before-Buy Info:</h2>
-                <ul>
-                    <li>You must rent this item for at least one day before buying.</li>
-                    <li>Memory card will be added on as a freebie if bought.</li>
-                </ul>
+                {{#if item.rules}}
+                <h2>Rental rules</h2>
+                <p>{{item.rules}}</p>
+                {{/if}}
             </div>
         </div>
 
         <div id="item-user">
-    
-            <img src="../../../assets/images/profile-picture-placeholder.jpg" alt="Profile Picture">
-          
+            <img src="{{lister.avatar}}" alt="Profile Picture">
             <div class="lister-name">
                 <div class="disp-name-and-badge">
-                    <h2 id="user-display-name">Sophia Cruz</h2>
+                    <h2 id="user-display-name">{{lister.name}}</h2>
+                    {{#if lister.verified}}
                     <span class="iconOrange" id="icon-verified"></span>
+                    {{/if}}
                 </div>
-                <p id="username">@sophc2</p>
+                {{#if lister.username}}
+                <p id="username">@{{lister.username}}</p>
+                {{/if}}
             </div>
         </div>
     </main>
