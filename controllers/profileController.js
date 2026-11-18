@@ -56,10 +56,49 @@ const profileController = {
 
     getProfileListings: async function (req, res) {
         const user = await getUser(req);
+
         const listings = user
             ? await Item.find({ owner: user._id }).sort({ createdAt: -1 }).lean()
             : [];
-        res.render(`profile/listings-profile`, { user: user, listings: listings });
+
+        // All rentals for this user's items, to show the latest rental state
+        // instead of only the item's availability status.
+        const allRentals = user
+            ? await Rental.find({ lister: user._id })
+                .populate(`renter`)
+                .sort({ createdAt: -1 })
+                .lean()
+            : [];
+
+        const latestRentalByItem = {};
+        const returnedRentalByItem = {};
+        allRentals.forEach(function (rental) {
+            if (!rental.item) return;
+            const key = String(rental.item);
+            if (!latestRentalByItem[key]) {
+                latestRentalByItem[key] = rental;
+            }
+            if ((rental.status === `returned` || rental.status === `completed`) && !rental.renterRating && !returnedRentalByItem[key]) {
+                returnedRentalByItem[key] = rental;
+            }
+        });
+
+        const listingsWithRental = listings.map(function (item) {
+            const latest = latestRentalByItem[String(item._id)];
+            const returned = returnedRentalByItem[String(item._id)];
+            return Object.assign({}, item, {
+                rentalStatus: latest ? latest.status : null,
+                returnedRentalId: returned ? returned._id : null,
+                renterName: returned && returned.renter
+                    ? returned.renter.firstName + ` ` + returned.renter.lastName
+                    : null
+            });
+        });
+
+        res.render(`profile/listings-profile`, {
+            user: user,
+            listings: listingsWithRental
+        });
     },
 
     getProfileHistory: async function (req, res) {
@@ -72,6 +111,70 @@ const profileController = {
                 .lean()
             : [];
         res.render(`profile/history-profile`, { user: user, rentals: rentals });
+    },
+
+    getRateRenter: async function (req, res) {
+        const user = await getUser(req);
+        const rental = await Rental.findById(req.params.id)
+            .populate('renter')
+            .populate('lister')
+            .populate('item')
+            .lean();
+
+        if (!user) {
+            return res.redirect(`/login`);
+        }
+
+        if (!rental || String(rental.lister._id || rental.lister) !== String(user._id)) {
+            return res.redirect(`/profile/listings`);
+        }
+
+        if (rental.renterRating) {
+            return res.redirect(`/profile/listings`);
+        }
+
+        res.render(`profile/rate-renter`, { user: user, rental: rental });
+    },
+
+    submitRenterRating: async function (req, res) {
+        try {
+            const user = await getUser(req);
+            const rental = await Rental.findById(req.params.id);
+
+            if (!user) {
+                return res.redirect(`/login`);
+            }
+
+            if (!rental || String(rental.lister) !== String(user._id)) {
+                return res.redirect(`/profile/listings`);
+            }
+
+            if (rental.renterRating) {
+                return res.redirect(`/profile/listings`);
+            }
+
+            const score = Number(req.body.score);
+            if (score < 1 || score > 5) {
+                return res.redirect(`/rentals/${req.params.id}/rate-renter`);
+            }
+
+            rental.renterRating = score;
+            rental.renterReview = req.body.review || ``;
+            await rental.save();
+
+            // Update renter's average score 
+            const renter = await User.findById(rental.renter);
+            if (renter) {
+                renter.renterScore = score;
+                renter.reviewCount = (renter.reviewCount || 0) + 1;
+                await renter.save();
+            }
+
+            res.redirect(`/profile/listings`);
+        } catch (err) {
+            console.error(err);
+            res.status(500).send(`Error saving rating`);
+        }
     }
 };
 

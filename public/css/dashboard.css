@@ -745,10 +745,20 @@ td:first-child {
     font-size: var(--capts);
     cursor: pointer;
     transition: opacity 0.2s ease;
+    text-decoration: none;
 }
 
 .open-post-btn {
     margin-top:10px;
+}
+
+#delete-post-btn {
+    background-color: var(--statred);
+    margin-top:10px;
+}
+
+#delete-post-btn:hover {
+    opacity: 0.8;
 }
 
 .reusable-btn:hover {
@@ -856,3 +866,33 @@ td:first-child {
     }
 }
  
+
+
+/* --- Rental action buttons in dashboard table --- */
+.rental-action-btn {
+    display: block;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    height: 2em;
+    padding: 0 1em;
+    margin: 0.5em auto 0;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: var(--fweight-sub);
+    background-color: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.rental-action-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.rental-action-btn:active {
+    transform: translateY(0);
+}

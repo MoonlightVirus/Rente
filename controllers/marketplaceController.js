@@ -1,7 +1,6 @@
 // Marketplace controller notes
 // Listings live in `items` (models/ItemModel.js).
 // Request posts live in `itemrequests` (models/ItemRequestModel.js)
-// user - the same shortcut dashboardController and profileController use
 
 const User = require(`../models/UserModel.js`);
 const Item = require(`../models/ItemModel.js`);
@@ -75,7 +74,7 @@ function toRequestDetail(request) {
 const marketplaceController = {
     getMarketplace: async function (req, res) {
         try {
-            const items = await Item.find({ status: `active` })
+            const items = await Item.find({ status: `Available` })
                 .populate(`owner`)
                 .sort({ createdAt: -1 })
                 .lean();
@@ -282,7 +281,7 @@ const marketplaceController = {
     getItemDetails: async function (req, res) {
         try {
             const byId = Boolean(req.params.id);
-            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `active` })
+            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `Available` })
                 .populate(`owner`)
                 .lean();
 

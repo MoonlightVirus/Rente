@@ -4,7 +4,7 @@ const Rental = require(`../models/RentalModel.js`);
 const ItemRequest = require(`../models/ItemRequestModel.js`);
 
 // Rentals that still count as "the item is out right now".
-const OUT_STATUSES = [`approved`, `active`, `overdue`];
+const OUT_STATUSES = [`pending`, `approved`, `active`, `overdue`, `returned`, `completed`];
 
 // Rentals that have earned (or will earn) the lister money.
 const EARNING_STATUSES = [`active`, `overdue`, `returned`, `completed`];
@@ -79,10 +79,13 @@ function statusMeta(status) {
         case `overdue`:
             return { label: `OVERDUE`, className: `overdue`, badge: `OVERDUE` };
         case `returned`:
+            return { label: `RETURNED`, className: `rented`, badge: `RETURNED` };
         case `completed`:
             return { label: `COMPLETED`, className: `rented`, badge: `COMPLETED` };
         case `pending`:
             return { label: `PENDING`, className: `pending`, badge: `PENDING` };
+        case `approved`:
+            return { label: `APPROVED`, className: `rented`, badge: `APPROVED` };
         case `cancelled`:
             return { label: `CANCELLED`, className: `overdue`, badge: `CANCELLED` };
         default:
@@ -199,13 +202,17 @@ const dashboardController = {
                 borrower = `Unknown`;
             }
             return {
+                rentalId: String(rental._id),
                 itemTitle: itemTitle,
                 shortId: shortId(idSource),
                 fee: Number(rental.rentalFee || 0).toLocaleString(`en-PH`, { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
                 borrower: borrower,
                 period: `${formatDate(rental.startDate)} - ${formatDate(rental.endDate)}`,
                 statusLabel: meta.label,
-                statusClass: meta.className
+                statusClass: meta.className,
+                isPending: rental.status === `pending`,
+                isActive: rental.status === `active` || rental.status === `approved`,
+                isReturned: rental.status === `returned`
             };
         });
 
@@ -220,7 +227,7 @@ const dashboardController = {
             res.render(`dashboard/dashboard-lister`, {
                 user: user,
                 summary: {
-                    activeItems: items.filter((item) => item.status === `active`).length,
+                    activeItems: items.filter((item) => item.status === `Available`).length,
                     itemsOut: outRentals.length,
                     totalProfit: money(totalProfit),
                     pendingRequests: rentals.filter((rental) => rental.status === `pending`).length

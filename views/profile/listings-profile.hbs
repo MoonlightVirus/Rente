@@ -28,24 +28,30 @@
                         <div class="iconOrange" id="icon-verified"></div>
                     </div>
                     <p class="profile-username">@{{#if user}}{{user.username}}{{/if}}</p>
-                    <h3 class="profile-rating">Rating</h3>
-                    <div class="star-rating">
-                        <div class="iconOrange" id="icon-star"></div>
-                        <div class="iconOrange" id="icon-star"></div>
-                        <div class="iconOrange" id="icon-star"></div>
-                        <div class="iconOrange" id="icon-halfstar"></div>
-                        <div class="iconOrange" id="icon-outlinestar"></div>
-                    </div>
-                    <h3 class="profile-ratingNumber">{{#if user}}{{user.renterScore}}{{/if}}</h3>
-                    <p class="profile-numReviews">{{#if user}}{{user.reviewCount}}{{/if}} Reviews</p>
-                    <div class="follow-container">
-                        <div class="followers">
-                            <div class="follow-count">{{#if user}}{{user.followersCount}}{{/if}}</div>
-                            <div class="follow-label">Followers</div>
+                    <div class="rating-container">
+                        <div class="renter-rating">
+                            <h3 class="profile-rating">Renter Rating</h3>
+                            <div class="star-rating">
+                                <div class="iconOrange" id="icon-star"></div>
+                                <div class="iconOrange" id="icon-star"></div>
+                                <div class="iconOrange" id="icon-star"></div>
+                                <div class="iconOrange" id="icon-halfstar"></div>
+                                <div class="iconOrange" id="icon-outlinestar"></div>
+                            </div>
+                            <h3 class="profile-ratingNumber">{{#if user}}{{toFixed user.renterScore 1}}{{/if}}</h3>
+                            <p class="profile-numReviews">{{#if user}}{{user.reviewCount}}{{/if}} Reviews</p>
                         </div>
-                        <div class="following">
-                            <div class="follow-count">{{#if user}}{{user.followingCount}}{{/if}}</div>
-                            <div class="follow-label">Following</div>
+                        <div class="lister-rating">
+                            <h3 class="profile-rating">Lister Rating</h3>
+                            <div class="star-rating">
+                                <div class="iconOrange" id="icon-star"></div>
+                                <div class="iconOrange" id="icon-star"></div>
+                                <div class="iconOrange" id="icon-star"></div>
+                                <div class="iconOrange" id="icon-halfstar"></div>
+                                <div class="iconOrange" id="icon-outlinestar"></div>
+                            </div>
+                            <h3 class="profile-ratingNumber">{{#if user}}{{toFixed user.listerScore 1}}{{/if}}</h3>
+                            <p class="profile-numReviews">{{#if user}}{{user.listerReviewCount}}{{/if}} Reviews</p>
                         </div>
                     </div>
                     <div class="about-me">About Me</div>
@@ -107,7 +113,7 @@
                     <div class="history-card">
                         <div class="history-card-header">
                             <h3 class="lister-name">{{#if ../user}}{{../user.displayName}}{{else}}You{{/if}}</h3>
-                            <span class="status-badge">{{this.status}}</span>
+                            <span class="status-badge">{{#if rentalStatus}}{{rentalStatus}}{{else}}{{this.status}}{{/if}}</span>
                         </div>
 
                         <div class="history-card-body">
@@ -136,7 +142,44 @@
                                 </div>
                             </div>
                         </div>
+                    {{#if returnedRentalId}}
+                    <div class="history-card-footer">
+                        <span class="renter-name">{{renterName}}</span>
+                        <button type="button" class="rate-renter-btn" onclick="openRateModal('{{returnedRentalId}}')">Rate Renter</button>
                     </div>
+                    {{/if}}
+                    </div>
+
+                    {{#if returnedRentalId}}
+                    <div class="rate-modal" id="rate-modal-{{returnedRentalId}}" style="display: none;">
+                        <div class="rate-modal-card">
+                            <h3 class="rate-modal-title">Rate Renter</h3>
+                            <form action="/rentals/{{returnedRentalId}}/rate-renter" method="POST">
+                                <div class="input-group">
+                                    <label class="input-label" for="score-{{returnedRentalId}}">Score (1-5)</label>
+                                    <select class="username-input" id="score-{{returnedRentalId}}" name="score" required>
+                                        <option value="5">5 - Excellent</option>
+                                        <option value="4">4 - Good</option>
+                                        <option value="3">3 - Okay</option>
+                                        <option value="2">2 - Poor</option>
+                                        <option value="1">1 - Bad</option>
+                                    </select>
+                                </div>
+
+                                <div class="input-group">
+                                    <label class="input-label" for="review-{{returnedRentalId}}">Review (optional)</label>
+                                    <textarea class="about-input" id="review-{{returnedRentalId}}" name="review" rows="4"></textarea>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="cancel-btn" onclick="closeRateModal('{{returnedRentalId}}')">Cancel</button>
+                                    <button type="submit" class="save-btn">Submit Rating</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    {{/if}}
+
                     {{else}}
                     <p>No listings yet.</p>
                     {{/each}}
@@ -148,7 +191,18 @@
 
 
 
-        {{> footer}}
+        <script>
+        function openRateModal(id) {
+            var modal = document.getElementById('rate-modal-' + id);
+            if (modal) modal.style.display = 'flex';
+        }
+        function closeRateModal(id) {
+            var modal = document.getElementById('rate-modal-' + id);
+            if (modal) modal.style.display = 'none';
+        }
+    </script>
+
+    {{> footer}}
 
     </body>
 </html>

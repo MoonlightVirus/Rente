@@ -27,6 +27,7 @@ const dashboardController = require('../controllers/dashboardController.js');
 const marketplaceController = require('../controllers/marketplaceController.js');
 const paymentController = require('../controllers/paymentController.js');
 const profileController = require('../controllers/profileController.js');
+const rentalController = require('../controllers/rentalController.js');
 const settingsController = require('../controllers/settingsController.js');
 const pageController = require('../controllers/pageController.js');
 
@@ -65,6 +66,8 @@ app.get('/profile/edit', profileController.getProfileEdit);
 app.post('/profile/edit', profileController.updateProfile);
 app.get('/profile', profileController.getProfileEdit);
 app.get('/profile/listings/:id', profileController.getProfileListings);
+app.get('/rentals/:id/rate-renter', profileController.getRateRenter);
+app.post('/rentals/:id/rate-renter', profileController.submitRenterRating);
 app.get('/profile/listings', profileController.getProfileListings);
 app.get('/profile/history/:id', profileController.getProfileHistory);
 app.get('/profile/history', profileController.getProfileHistory);
@@ -86,5 +89,10 @@ app.get('/rental-terms', pageController.getRentalTerms);
 app.get('/payment/options', paymentController.getPaymentOptions);
 app.get('/payment/payment', paymentController.getPaymentPayment);
 app.get('/payment/terms', paymentController.getPaymentTerms);
+
+// Rental actions
+app.post('/rentals/:id/approve', rentalController.approveRental);
+app.post('/rentals/:id/mark-returned', rentalController.markReturned);
+app.post('/rentals/:id/complete', rentalController.completeRental);
 
 module.exports = app;

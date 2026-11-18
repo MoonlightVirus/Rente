@@ -74,8 +74,8 @@ const itemSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: [`active`, `paused`, `archived`],
-        default: `active`,
+        enum: [`Available`, `Returned`, `Rented`],
+        default: `Available`,
         index: true
     },
     rentalCount: {
