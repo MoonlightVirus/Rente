@@ -73,7 +73,7 @@ function timeAgo(value) {
     return formatDate(value);
 }
 
-// The table CSS only knows .rented / .overdue / .in-transit.
+// Table badge colors come from .status.rented / .status.overdue / .status.pending.
 function statusMeta(status) {
     switch (status) {
         case `overdue`:
@@ -82,7 +82,7 @@ function statusMeta(status) {
         case `completed`:
             return { label: `COMPLETED`, className: `rented`, badge: `COMPLETED` };
         case `pending`:
-            return { label: `PENDING`, className: `rented`, badge: `PENDING` };
+            return { label: `PENDING`, className: `pending`, badge: `PENDING` };
         case `cancelled`:
             return { label: `CANCELLED`, className: `overdue`, badge: `CANCELLED` };
         default:

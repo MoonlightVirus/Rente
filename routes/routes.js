@@ -7,7 +7,19 @@
 const express = require('express');
 const multer = require('multer');
 const app = express();
-const upload = multer({ dest: 'public/uploads/' });
+
+/**
+ * This will keep the upload in memory instead of the server disk.
+ * The controllers store the uploads as URI in mongodb
+ * 2mb limit is a guardrail for mongodb's 16mb docu limit
+ */
+const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: { fileSize: 2 * 1024 * 1024 },
+    fileFilter: function (req, file, cb) {
+        cb(null, file.mimetype.startsWith('image/'));
+    }
+});
 // import controllers
 const controller = require('../controllers/controller.js');
 const signupController = require('../controllers/signupController.js');
@@ -39,8 +51,9 @@ app.get('/item-requests/:id', marketplaceController.getRequestPost);
 app.post('/item-requests/:id/comments', marketplaceController.postRequestComment);
 app.post('/item-requests/:id/close', marketplaceController.closeRequest);
 app.get('/list-items', marketplaceController.getListItems);
-app.post('/list-items', marketplaceController.postListItem);
+app.post('/list-items', upload.array('imageFile', 5), marketplaceController.postListItem);
 app.get('/item-details', marketplaceController.getItemDetails);
+app.get('/item-details/:id', marketplaceController.getItemDetails);
 app.get('/sample-expanded-post', marketplaceController.getSampleExpandedPost);
 app.get('/item-details-reviews', marketplaceController.getItemDetailsReviews);
 app.get('/item-details-rentalterms', marketplaceController.getItemDetailsRentalTerms);

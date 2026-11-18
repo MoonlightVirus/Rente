@@ -2,6 +2,22 @@
 
 $(document).ready(function(){
     const fileSelected = [];
+    const transfer = new DataTransfer();
+
+    /**
+     * this will sync the file input with fileSelected so form shows the photos shown in the previews
+     * call this each time you add or remove photos in a listing
+     */
+    function syncInputFiles() {
+        transfer.items.clear();
+        fileSelected.forEach(function (file) {
+            transfer.items.add(file);
+        });
+        var input = document.getElementById('item-pic-input');
+        if (input) {
+            input.files = transfer.files;
+        }
+    }
 
     $('#item-pic-input').on('change', function(event){
         var newFiles = Array.from(event.target.files);
@@ -11,8 +27,8 @@ $(document).ready(function(){
                 fileSelected.push(file);
             }
         });
+        syncInputFiles();
         renderImagePreviews();
-        $(this).val('');
     });
 
     function renderImagePreviews() {
@@ -60,6 +76,7 @@ $(document).ready(function(){
     $(document).on('click', '.remove-pic-btn', function () {
         var indexToRemove = $(this).data('index');
         fileSelected.splice(indexToRemove, 1);
+        syncInputFiles();
         renderImagePreviews();
     });
 

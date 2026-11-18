@@ -1,10 +1,8 @@
-// Request posts are now real forms:
-//   #post-request-form -> POST /item-requests          (marketplaceController.postItemRequest)
-//   #offer-form        -> POST /item-requests/:id/comments (marketplaceController.postRequestComment)
-//
-// The only thing left for the browser to do is preview the attached photo and
-// stop double submits. Attachments are not persisted yet (there is no upload
-// endpoint), so the file input is preview-only and has no `name` attribute.
+/**
+ * This file is for posting item requests and comments in each
+ * refer to marketplaceController.postItemRequest and marketplaceController.postRequestComment
+ * FOR IMAGES: multer library (inside routes.js) is gonna read image to memoery, then controller stores image as URI on the post
+ */
 
 $(document).ready(function(){
 
