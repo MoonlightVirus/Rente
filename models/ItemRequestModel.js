@@ -40,7 +40,7 @@ const itemRequestSchema = new mongoose.Schema({
         trim: true,
         default: ``
     },
-    // The badge shown on the post. Same list as the category sidebar.
+
     category: {
         type: String,
         enum: [
@@ -53,7 +53,6 @@ const itemRequestSchema = new mongoose.Schema({
         ],
         default: `Others`
     },
-    // Optional attachment. Empty until file uploads are wired (no multer yet).
     image: {
         type: String,
         default: ``

@@ -18,7 +18,7 @@
     {{> header}}
 
     <div class="list-item-container">
-        <form class="list-item-card" id="list-item-form" action="/list-items" method="post">
+        <form class="list-item-card" id="list-item-form" action="/list-items" method="post" enctype="multipart/form-data">
             <div class="form-header">
                 <h2 class="settings-title">List an Item for Rent</h2>
                 <p class="section-description">Fill in details about your item to publish it on the RENTE marketplace.</p>
@@ -75,7 +75,7 @@
                     <p class="upload-hint">Upload up to 5 clear photos of your actual item. First photo will be the cover image.</p>
                     <label class="upload-id-btn" for="item-pic-input">
                         <span id="photo-upload-label">Choose Photos</span>
-                        <input type="file" id="item-pic-input" accept="image/*" multiple>
+                        <input type="file" id="item-pic-input" name="imageFile" accept="image/*" multiple>
                     </label>
                     <div class="image-preview-grid" id="image-preview-grid"></div>
                 </div>
@@ -96,7 +96,7 @@
                         </label>
 
                         <label class="radio-card">
-                            <input type="radio" name="listing_type" value="Try-Before-Buy">
+                            <input type="radio" name="listingType" value="Try-Before-Buy">
                             <div class="radio-info">
                                 <span class="radio-title">Try-Before-Buy</span>
                                 <span class="radio-sub">Renters can buy the item if they like it after renting.</span>

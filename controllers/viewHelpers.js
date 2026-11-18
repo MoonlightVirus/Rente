@@ -1,4 +1,3 @@
-// Small formatting helpers shared by controllers so templates stay dumb.
 
 const PLACEHOLDER_AVATAR = `/assets/images/profile-picture-placeholder.jpg`;
 

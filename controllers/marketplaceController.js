@@ -1,17 +1,12 @@
-// Marketplace controller
-//
+// Marketplace controller notes
 // Listings live in `items` (models/ItemModel.js).
-// Request posts live in `itemrequests` (models/ItemRequestModel.js) and are
-// text posts with comments/offers, not budget records.
-//
-// There is no session yet, so "the current user" is the most recently created
-// user - the same shortcut dashboardController and profileController use.
-// Swap it for `req.user` when login sessions exist.
+// Request posts live in `itemrequests` (models/ItemRequestModel.js)
+// user - the same shortcut dashboardController and profileController use
 
 const User = require(`../models/UserModel.js`);
 const Item = require(`../models/ItemModel.js`);
 const ItemRequest = require(`../models/ItemRequestModel.js`);
-const { displayName, avatar, timeAgo } = require(`./viewHelpers.js`);
+const { displayName, avatar, timeAgo, formatDate } = require(`./viewHelpers.js`);
 
 async function getCurrentUser(req) {
     if (req.session && req.session.userId) {
@@ -20,7 +15,34 @@ async function getCurrentUser(req) {
     return await User.findOne().sort({ createdAt: -1 });
 }
 
-// Shape one request document for the feed card.
+// helper function to return converted image bytes to data URI for mongodb
+function imageDataUri(file) {
+    if (!file || !file.buffer) {
+        return ``;
+    }
+    return `data:` + file.mimetype + `;base64,` + file.buffer.toString(`base64`);
+}
+
+// Date inputs in YYYY-MM-DD, using the server's local date.
+function dateInputValue(daysFromNow) {
+    const date = new Date();
+    date.setDate(date.getDate() + daysFromNow);
+    const month = String(date.getMonth() + 1).padStart(2, `0`);
+    const day = String(date.getDate()).padStart(2, `0`);
+    return `${date.getFullYear()}-${month}-${day}`;
+}
+
+// Returns the badge label shown next to a commenter's name.
+function getCommentBadge(author) {
+    let badge = `Lister`;
+    if (author
+        && author.verificationDetails
+        && author.verificationDetails.status === `verified`) {
+        badge = `Verified Lister`;
+    }
+    return badge;
+}
+
 function toRequestCard(request) {
     return {
         id: String(request._id),
@@ -31,11 +53,10 @@ function toRequestCard(request) {
         description: request.description,
         image: request.image,
         category: request.category,
-        offersCount: request.comments ? request.comments.length : 0
+        offersCount: (request.comments || []).length
     };
 }
 
-// Same shape plus the comment thread for the expanded post.
 function toRequestDetail(request) {
     return {
         ...toRequestCard(request),
@@ -43,11 +64,7 @@ function toRequestDetail(request) {
         comments: (request.comments || []).map((comment) => ({
             authorName: displayName(comment.author),
             authorAvatar: avatar(comment.author),
-            authorBadge: comment.author
-                && comment.author.verificationDetails
-                && comment.author.verificationDetails.status === `verified`
-                ? `Verified Lister`
-                : `Lister`,
+            authorBadge: getCommentBadge(comment.author),
             timeAgo: timeAgo(comment.createdAt),
             body: comment.body,
             listingUrl: comment.listingUrl
@@ -65,6 +82,7 @@ const marketplaceController = {
 
             res.render(`marketplace/marketplace`, {
                 listings: items.map((item) => ({
+                    id: String(item._id),
                     title: item.title,
                     image: item.image,
                     location: item.location || `—`,
@@ -75,7 +93,7 @@ const marketplaceController = {
                     verified: Boolean(item.owner
                         && item.owner.verificationDetails
                         && item.owner.verificationDetails.status === `verified`),
-                    reviewCount: item.owner ? item.owner.reviewCount : 0
+                    reviewCount: (item.owner && item.owner.reviewCount) || 0
                 }))
             });
         } catch (err) {
@@ -125,13 +143,10 @@ const marketplaceController = {
             if (!user) {
                 return res.redirect(`/signup`);
             }
-
-            // Use uploaded file if present, otherwise fall back to image URL
             let image = req.body.image || ``;
             if (req.file) {
-                image = `/uploads/` + req.file.filename;
+                image = imageDataUri(req.file);
             }
-
             await ItemRequest.create({
                 requester: user._id,
                 title: req.body.title,
@@ -233,6 +248,9 @@ const marketplaceController = {
                 return res.redirect(`/signup`);
             }
 
+            const files = req.files && req.files.length ? req.files : (req.file ? [req.file] : []);
+            const cover = files[0];
+
             const item = new Item({
                 owner: user._id,
                 title: req.body.title,
@@ -245,12 +263,11 @@ const marketplaceController = {
                 minDays: Number(req.body.minDays) || 1,
                 maxDays: Number(req.body.maxDays) || 30,
                 location: req.body.location,
-                rules: req.body.rules || ``
+                rules: req.body.rules || ``,
+                image: cover ? imageDataUri(cover) : undefined
             });
 
             await item.save();
-
-            // Keep the reverse reference on the user in sync.
             user.listedItems.push(item._id);
             await user.save();
 
@@ -261,12 +278,65 @@ const marketplaceController = {
         }
     },
 
-    getItemDetails: function (req, res) {
-        res.render('marketplace/item-details');
+    // GET /item-details/:id
+    getItemDetails: async function (req, res) {
+        try {
+            const byId = Boolean(req.params.id);
+            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `active` })
+                .populate(`owner`)
+                .lean();
 
+            if (!byId) {
+                query = query.sort({ createdAt: -1 });
+            }
+
+            const item = await query;
+
+            if (!item) {
+                return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
+            }
+
+            const owner = item.owner;
+
+            res.render(`marketplace/item-details`, {
+                item: {
+                    id: String(item._id),
+                    title: item.title,
+                    description: item.description || `No description provided.`,
+                    image: item.image,
+                    category: item.category,
+                    condition: item.condition,
+                    listingType: item.listingType,
+                    isTryBeforeBuy: item.listingType === `Try-Before-Buy`,
+                    location: item.location || `—`,
+                    rules: item.rules || ``,
+                    dailyRate: Number(item.dailyRate || 0).toLocaleString(`en-PH`),
+                    deposit: Number(item.deposit || 0).toLocaleString(`en-PH`),
+                    minDays: item.minDays || 1,
+                    maxDays: item.maxDays || 30,
+                    listedOn: formatDate(item.createdAt),
+                    startDate: dateInputValue(0),
+                    returnDate: dateInputValue(1)
+                },
+                lister: {
+                    name: displayName(owner),
+                    username: owner && owner.username ? owner.username : ``,
+                    avatar: avatar(owner),
+                    verified: Boolean(owner
+                        && owner.verificationDetails
+                        && owner.verificationDetails.status === `verified`),
+                    reviewCount: owner ? owner.reviewCount || 0 : 0
+                }
+            });
+        } catch (err) {
+            if (err && err.name === `CastError`) {
+                return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
+            }
+            console.error(`getItemDetails:`, err);
+            res.status(500).send(`Error loading item details`);
+        }
     },
 
-    // Kept so old links still work: shows the newest open request.
     getSampleExpandedPost: async function (req, res) {
         try {
             const request = await ItemRequest.findOne({ status: `open` })
@@ -274,9 +344,12 @@ const marketplaceController = {
                 .populate(`comments.author`)
                 .sort({ createdAt: -1 })
                 .lean();
-
+            let detail = null;
+            if (request) {
+                detail = toRequestDetail(request);
+            }
             res.render(`marketplace/sample-expanded-post`, {
-                request: request ? toRequestDetail(request) : null
+                request: detail
             });
         } catch (err) {
             console.error(`getSampleExpandedPost:`, err);
@@ -287,6 +360,7 @@ const marketplaceController = {
     getItemDetailsReviews: function (req, res) {
         res.render('marketplace/item-details-reviews');
     },
+
     getItemDetailsRentalTerms: function (req, res) {
         res.render('marketplace/item-details-rentalterms');
     }
