@@ -46,6 +46,17 @@
                 <div class="post-footer-stats">
                     <p class="offers-count">Total Offers / Comments: <span id="comments-count-num">{{request.offersCount}}</span></p>
                 </div>
+                    {{#if isClosed}}
+                    <p class="request-closed">This request is closed.</p>
+                    {{/if}}
+
+                    {{#if canClose}}
+                    {{#unless isClosed}}
+                    <form class="close-request-form" action="/item-requests/{{request.id}}/close" method="post">
+                        <button type="submit" class="close-request-btn">Close Request</button>
+                    </form>
+                    {{/unless}}
+                    {{/if}}
             </div>
 
             <div class="offers-comments-section">
@@ -76,11 +87,13 @@
                 <form class="add-offer-form" id="offer-form" action="/item-requests/{{request.id}}/comments" method="post">
                     <h4 class="form-sub-title">Have an item for this renter? Drop your offer or link:</h4>
                     <textarea class="offer-textarea" id="offer-text-input" name="body" rows="3" placeholder="Leave a message or paste your listing link here..." required></textarea>
+                    <input class="offer-listing-url" name="listingUrl" type="text" placeholder="Listing URL (optional)">
 
                     <div class="form-actions">
                         <button type="submit" class="submit-offer-btn">Comment</button>
                     </div>
                 </form>
+
 
             </div>
             {{else}}

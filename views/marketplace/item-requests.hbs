@@ -23,11 +23,12 @@
             <div id="categories-div">
                 <h1>All Categories</h1>
                 <ul>
-                    <li id="active-category">Digital Devices</li>
-                    <li>Power Tools</li>
-                    <li>Lighting Equipment</li>
-                    <li>Hair Care Tools</li>
-                    <li>Childcare Items</li>
+                    <li><a href="/item-requests">All</a></li>
+                    <li><a href="/item-requests?category=Digital Devices">Digital Devices</a></li>
+                    <li><a href="/item-requests?category=Power Tools">Power Tools</a></li>
+                    <li><a href="/item-requests?category=Lighting Equipment">Lighting Equipment</a></li>
+                    <li><a href="/item-requests?category=Hair Care Tools">Hair Care Tools</a></li>
+                    <li><a href="/item-requests?category=Childcare Items">Childcare Items</a></li>
                 </ul>
             </div>
 
@@ -38,7 +39,7 @@
   
 
         <div class="request-items-container">
-            <form class="post-request-card" id="post-request-form" action="/item-requests" method="post">
+            <form class="post-request-card" id="post-request-form" action="/item-requests" method="post" enctype="multipart/form-data">
                 <h3 class="request-form-header">Can't Find What You Need? Post a Request!</h3>
 
                 <div class="post-inputs">
@@ -64,7 +65,7 @@
                             <label class="attach-pic" for="post-attach-pic">
                                 <span class="iconOrange" id="icon-photo"></span>
                                 <span class="attach-btn-text">Attach Photo</span>
-                                <input id="post-attach-pic" type="file" accept="image/*">
+                                <input id="post-attach-pic" name="imageFile" type="file" accept="image/*">
                             </label>
                             <span class="file-name-preview" id="file-namepreview">No file chosen</span>
                         </div>
@@ -79,6 +80,10 @@
             <!-- Post Sections -->
             
             <div class="posts-container">
+                <form class="request-search-form" method="get" action="/item-requests">
+                    <input type="search" name="item_query" value="{{searchQuery}}" placeholder="Search requests">
+                    <button type="submit">Search</button>
+                </form>
                 <h3 class="request-form-header">Request Posts</h3>
 
                 <div class="posts-feed-list" id="posts-list">

@@ -5,7 +5,9 @@
 
 // import module `express`
 const express = require('express');
+const multer = require('multer');
 const app = express();
+const upload = multer({ dest: 'public/uploads/' });
 // import controllers
 const controller = require('../controllers/controller.js');
 const signupController = require('../controllers/signupController.js');
@@ -32,9 +34,10 @@ app.get('/dashboard/renter', dashboardController.getDashboardRenter);
 // Marketplace
 app.get('/marketplace', marketplaceController.getMarketplace);
 app.get('/item-requests', marketplaceController.getItemRequests);
-app.post('/item-requests', marketplaceController.postItemRequest);
+app.post('/item-requests', upload.single('imageFile'), marketplaceController.postItemRequest);
 app.get('/item-requests/:id', marketplaceController.getRequestPost);
 app.post('/item-requests/:id/comments', marketplaceController.postRequestComment);
+app.post('/item-requests/:id/close', marketplaceController.closeRequest);
 app.get('/list-items', marketplaceController.getListItems);
 app.post('/list-items', marketplaceController.postListItem);
 app.get('/item-details', marketplaceController.getItemDetails);
