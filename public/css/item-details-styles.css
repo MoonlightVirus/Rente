@@ -412,3 +412,90 @@
 .mini-img.active {
     border-color: var(--primary);
 }
+
+/* review styles */
+#review-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 1em;
+    border-bottom: 1px solid var(--stroke);
+}
+
+#item-review-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5em;
+    width: 100%;
+}
+
+#review-form .reviewer-name,
+.renter-review .reviewer-name {
+    font-weight: bold;
+}
+
+#review-form .star-rating {
+    cursor: pointer; /* hint for when the rating is made clickable */
+}
+
+#review-form .review-text {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: transparent;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: inherit;
+    font-size: var(--para);
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+#review-form .review-text:focus {
+    border-color: var(--primary);
+}
+
+#review-form .review-text::placeholder {
+    color: var(--muted);
+}
+
+#review-form .post-form-btn {
+    align-self: flex-end;
+    padding: 0.6rem 1.4rem;
+    background-color: var(--primary);
+    border: solid 1px var(--stroke);
+    box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.25);
+    border-radius: 0.7em;
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 1rem;
+    color: var(--bg);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+#review-form .post-form-btn:hover,
+#review-form .post-form-btn:active {
+    background-color: #d64b0f;
+}
+
+#review-form .post-form-btn:active {
+    box-shadow: none;
+    transform: translateY(2px);
+}
+
+#review-form select{
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding: 10px 2.2rem 10px 1.2rem; 
+    margin-left: 2px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%231E1E1E' d='M1 0l4 4 4-4 1 1-5 5-5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center; 
+    border: solid 1px var(--stroke);
+    border-radius: 0.5em;
+    color: var(--text);
+    cursor: pointer;
+}
