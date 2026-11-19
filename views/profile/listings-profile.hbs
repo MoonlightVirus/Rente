@@ -110,7 +110,7 @@
 
                     <!-- Rental History Item Cards -->
                     {{#each listings}}
-                    <div class="history-card" data-item-id="{{this._id}}" style="cursor: pointer;">
+                    <div class="history-card" id="lister-card" data-item-id="{{this._id}}" style="cursor: pointer;">
                         <div class="history-card-header">
                             <h3 class="lister-name">{{#if ../user}}{{../user.displayName}}{{else}}You{{/if}}</h3>
                             <span class="status-badge">{{#if rentalStatus}}{{rentalStatus}}{{else}}{{this.status}}{{/if}}</span>
@@ -142,12 +142,12 @@
                                 </div>
                             </div>
                         </div>
-                    {{#if returnedRentalId}}
-                    <div class="history-card-footer">
-                        <span class="renter-name">{{renterName}}</span>
-                        <button type="button" class="rate-renter-btn" data-rental-id="{{returnedRentalId}}">Rate Renter</button>
-                    </div>
-                    {{/if}}
+                        {{#if returnedRentalId}}
+                        <div class="history-card-footer">
+                            <span class="renter-name">{{renterName}}</span>
+                            <button type="button" class="rate-renter-btn" data-rental-id="{{returnedRentalId}}">Rate Renter</button>
+                        </div>
+                        {{/if}}
                     </div>
 
                     {{#if returnedRentalId}}
