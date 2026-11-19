@@ -89,6 +89,11 @@ const marketplaceController = {
                 ];
             }
 
+            if(req.query.location){
+                filter.location = req.query.location;
+            }
+
+
 
             const items = await Item.find(filter)
                 .populate(`owner`)
