@@ -53,6 +53,7 @@ app.post('/item-requests/:id/comments', marketplaceController.postRequestComment
 app.post('/item-requests/:id/close', marketplaceController.closeRequest);
 app.get('/list-items', marketplaceController.getListItems);
 app.post('/list-items', upload.array('imageFile', 5), marketplaceController.postListItem);
+app.get('/item-details/:id', marketplaceController.getItemDetails);
 app.get('/item-details', marketplaceController.getItemDetails);
 app.get('/item-details/:id', marketplaceController.getItemDetails);
 app.get('/sample-expanded-post', marketplaceController.getSampleExpandedPost);
