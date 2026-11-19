@@ -328,6 +328,11 @@ const marketplaceController = {
 
             const owner = item.owner;
 
+            const reviewDocs = await Review.find({ item: item._id })
+                .populate(`reviewer`)
+                .sort({ createdAt: -1 })
+                .lean();
+
             res.render(`marketplace/item-details`, {
                 item: {
                     id: String(item._id),
@@ -346,7 +351,8 @@ const marketplaceController = {
                     maxDays: item.maxDays || 30,
                     listedOn: formatDate(item.createdAt),
                     startDate: dateInputValue(0),
-                    returnDate: dateInputValue(1)
+                    returnDate: dateInputValue(1),
+                    reviewCount: reviewDocs.length
                 },
                 lister: {
                     id: owner ? String(owner._id): null,
@@ -521,6 +527,12 @@ const marketplaceController = {
 
             const owner = item.owner;
 
+            const reviewDocs = await Review.find({ item: item._id })
+                .populate(`reviewer`)
+                .sort({ createdAt: -1 })
+                .lean();
+
+
             res.render(`marketplace/item-details-rentalterms`, {
                 item: {
                     id: String(item._id),
@@ -539,7 +551,8 @@ const marketplaceController = {
                     maxDays: item.maxDays || 30,
                     listedOn: formatDate(item.createdAt),
                     startDate: dateInputValue(0),
-                    returnDate: dateInputValue(1)
+                    returnDate: dateInputValue(1),
+                    reviewCount: reviewDocs.length
                 },
                 lister: {
                     name: displayName(owner),
