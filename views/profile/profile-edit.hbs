@@ -18,7 +18,7 @@
         <div class="profile-info">
             <div class="profile-background">
                 <div class="profile-picture">
-                    <img src="{{user.profilePic}}" alt="Profile Picture">
+                    <img src="{{#if user.profilePic}}{{user.profilePic}}{{else}}../../../assets/images/profile-picture-placeholder.jpg{{/if}}" alt="Profile Picture">
                 </div>
             </div>
             <div class="nameContainer">
@@ -91,7 +91,7 @@
                 <a class="nav-button" href="{{#if user}}/profile/listings/{{user._id}}{{else}}/profile/listings{{/if}}">Listings</a>
             </div>
 
-            <form class="edit-profile-form" action="/profile/edit" method="POST">
+            <form class="edit-profile-form" action="/profile/edit" method="POST" enctype="multipart/form-data">
                 <div class="edit-profile">
                     <h2 class="edit-profile-title">Edit Profile</h2>
                     
@@ -99,10 +99,10 @@
                         <div class="pfp-section">
                             <label class="input-label" for="upload-pfp-input">Profile Picture</label>
                             <div class="pfp-wrapper">
-                                <img class="pfp-img" src="{{user.profilePic}}" alt="Profile Picture">
+                                <img class="pfp-img" src="{{#if user.profilePic}}{{user.profilePic}}{{else}}../../../assets/images/profile-picture-placeholder.jpg{{/if}}" alt="Profile Picture">
                                 <label class="pfp-overlay" for="upload-pfp-input">
                                     <span class="iconWhite" id="icon-photo"></span>
-                                    <input class="upload-pfp" id="upload-pfp-input" type="file" accept="image/*">
+                                    <input class="upload-pfp" id="upload-pfp-input" name="profilePic" type="file" accept="image/*">
                                 </label>
                             </div>
                         </div>

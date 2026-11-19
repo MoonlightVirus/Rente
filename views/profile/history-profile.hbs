@@ -17,7 +17,7 @@
             <div class="profile-info">
                 <div class="profile-background">
                     <div class="profile-picture">
-                        <img src="../../../assets/images/profile-picture-placeholder.jpg" alt="Profile Picture">
+                        <img src="{{#if user.profilePic}}{{user.profilePic}}{{else}}../../../assets/images/profile-picture-placeholder.jpg{{/if}}" alt="Profile Picture">
                     </div>
                 </div>
                 <div class="nameContainer">

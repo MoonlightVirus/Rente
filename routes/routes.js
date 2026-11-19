@@ -64,9 +64,9 @@ app.get('/item-details-rentalterms/:id', marketplaceController.getItemDetailsRen
 
 // Profile
 app.get('/profile/edit/:id', profileController.getProfileEdit);
-app.post('/profile/edit/:id', profileController.updateProfile);
+app.post('/profile/edit/:id', upload.single('profilePic'), profileController.updateProfile);
 app.get('/profile/edit', profileController.getProfileEdit);
-app.post('/profile/edit', profileController.updateProfile);
+app.post('/profile/edit', upload.single('profilePic'), profileController.updateProfile);
 app.get('/profile', profileController.getProfileEdit);
 app.get('/profile/listings/:id', profileController.getProfileListings);
 app.get('/rentals/:id/rate-renter', profileController.getRateRenter);

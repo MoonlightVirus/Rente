@@ -98,7 +98,8 @@
 
 #main-img{
     max-width: 80%;
-    height: 50%;
+    max-height: 400px;
+    width: auto;
     height: auto;
     object-fit: contain;
     border-radius: var(--radius);
@@ -278,6 +279,7 @@
 #item-user img {
     width: 6em;
     height: 6em;
+    object-fit: cover;
     border-radius: 100%;
     border: 4px solid var(--bg);
     margin-right: 1em;

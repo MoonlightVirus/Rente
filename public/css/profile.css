@@ -68,10 +68,12 @@ body {
 }
 
 .profile-picture img {
+    object-fit: cover;
     width: 8em;
     height: 8em;
     border-radius: 100%;
     border: 4px solid var(--bg);
+    background-color: var(--bg);
 }
 
 .nameContainer {
@@ -476,6 +478,7 @@ body {
     height: 100%;
     object-fit: cover;
     border-radius: 50%;
+    background-color: var(--bg);
 }
 
 #icon-photo {

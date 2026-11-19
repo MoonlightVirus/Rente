@@ -166,7 +166,11 @@
 }
 
 
-
+#item-user-img {
+    object-fit: contain;
+    width: 8em;
+    height: 8em;
+}
 
 
 #item-filter{

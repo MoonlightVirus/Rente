@@ -2,6 +2,14 @@ const User = require(`../models/UserModel.js`);
 const Item = require(`../models/ItemModel.js`);
 const Rental = require(`../models/RentalModel.js`);
 
+// helper function to return converted image bytes to data URI for mongodb
+function imageDataUri(file) {
+    if (!file || !file.buffer) {
+        return ``;
+    }
+    return `data:` + file.mimetype + `;base64,` + file.buffer.toString(`base64`);
+}
+
 // helps to get user by session, id, or latest
 async function getUser(req) {
     if (req && req.session && req.session.userId) {
@@ -34,6 +42,10 @@ const profileController = {
                 return res.redirect(`/profile/edit`);
             }
 
+            if (req.file) {
+                user.profilePic = imageDataUri(req.file);
+            }
+
             if (req.body.username) user.username = req.body.username;
             if (req.body.display) {
                 const parts = req.body.display.trim().split(` `);
@@ -41,8 +53,8 @@ const profileController = {
                 user.lastName = parts.slice(1).join(` `) || user.lastName;
             }
             if (req.body.about !== undefined) user.bio = req.body.about;
-            if (req.body.email) user.email = req.body.email;
-            if (req.body.phone) user.phoneNumber = req.body.phone;
+            if (req.body.email && req.body.email !== user.email) user.email = req.body.email;
+            if (req.body.phone && req.body.phone !== user.phoneNumber) user.phoneNumber = req.body.phone;
 
             user.location = user.location || {};
             if (req.body.country) user.location.country = req.body.country;
