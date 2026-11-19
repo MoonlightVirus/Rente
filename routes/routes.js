@@ -20,6 +20,7 @@ const upload = multer({
         cb(null, file.mimetype.startsWith('image/'));
     }
 });
+
 // import controllers
 const controller = require('../controllers/controller.js');
 const signupController = require('../controllers/signupController.js');

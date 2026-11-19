@@ -16,6 +16,7 @@ $(document).ready(function () {
 
   // Clicking a lister name navigates to their profile without breaking the item link
   $(document).on('click', '.lister-link', function (event) {
+    event.preventDefault();
     event.stopPropagation();
     var href = $(this).data('href');
     if (href) {

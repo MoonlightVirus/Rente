@@ -98,7 +98,7 @@
             <img src="{{lister.avatar}}" alt="Profile Picture">
             <div class="lister-name">
                 <div class="disp-name-and-badge">
-                    <h2 id="user-display-name">{{lister.name}}</h2>
+                    <a href="/lister/{{lister.id}}" id="user-display-name">{{lister.name}}</a>
                     {{#if lister.verified}}
                     <span class="iconOrange" id="icon-verified"></span>
                     {{/if}}

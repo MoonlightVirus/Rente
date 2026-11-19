@@ -18,7 +18,7 @@
         <div class="profile-info">
             <div class="profile-background">
                 <div class="profile-picture">
-                    <img src="../../../assets/images/profile-picture-placeholder.jpg" alt="Profile Picture">
+                    <img src="{{user.profilePic}}" alt="Profile Picture">
                 </div>
             </div>
             <div class="nameContainer">
@@ -99,7 +99,7 @@
                         <div class="pfp-section">
                             <label class="input-label" for="upload-pfp-input">Profile Picture</label>
                             <div class="pfp-wrapper">
-                                <img class="pfp-img" src="../../../assets/images/profile-picture-placeholder.jpg" alt="Profile Picture">
+                                <img class="pfp-img" src="{{user.profilePic}}" alt="Profile Picture">
                                 <label class="pfp-overlay" for="upload-pfp-input">
                                     <span class="iconWhite" id="icon-photo"></span>
                                     <input class="upload-pfp" id="upload-pfp-input" type="file" accept="image/*">
