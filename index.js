@@ -34,6 +34,14 @@ hbs.registerHelper('toFixed', function (value, decimals) {
     return num.toFixed(decimals || 1);
 });
 
+// Helper for equality checks in templates
+// (Handlebars can't call helpers with hyphens directly, so we also register a camelCase alias)
+function equalityHelper(a, b) {
+    return a === b;
+}
+hbs.registerHelper('equality-stuff', equalityHelper);
+hbs.registerHelper('equalityStuff', equalityHelper);
+
 // Register additional header/footer partials used by some pages
 hbs.registerPartial('header-payment', fs.readFileSync(__dirname + '/views/payment/header-payment.hbs', 'utf8'));
 hbs.registerPartial('reusable-footer', fs.readFileSync(__dirname + '/views/footerPages/reusable-footer.hbs', 'utf8'));

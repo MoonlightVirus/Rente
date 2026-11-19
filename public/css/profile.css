@@ -39,7 +39,7 @@ body {
     border-radius: 1em;
     width: 30%;
     min-width: 300px;
-    min-height: 55em;
+    min-height: 50em;
     height: auto;
     border: 1px solid var(--stroke);
     box-shadow: var(--shadow);
@@ -207,7 +207,7 @@ body {
     flex-direction: column;
     gap: 0.2em;
     padding: 12px;
-    width: 40%;
+    width: auto;
     border: solid 1px var(--stroke);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
@@ -220,10 +220,16 @@ body {
     flex-direction: column;
     gap: 0.2em;
     padding: 12px;
-    width: 40%;
+    width: auto;
     border: solid 1px var(--stroke);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
+}
+
+.star-rating {
+    display: flex;
+    flex-direction: row;
+    
 }
 
 .follow-count {

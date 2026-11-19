@@ -11,6 +11,7 @@
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script src="../../javascript/global-javascript.js"></script>
         <script src="../../javascript/settings.js"></script>
+
     </head>
     <body>
 
@@ -57,31 +58,37 @@
 
             <div class="settings-section">
                 <h3 class="section-subtitle">Password & Security</h3>
-                
-                <div class="input-group">
-                    <label class="input-label" for="current-password">Current Password</label>
-                    <div class="input-wrapper">
-                        <input class="username-input" id="current-password" type="password" placeholder="Enter current password">
-                        <button class="toggle-password-btn" type="button">Show</button>
-                    </div>
-                </div>
 
-                <div class="location-container">
-                    <div class="input-group">
-                        <label class="input-label" for="new-password">New Password</label>
+                <form action="/settings/account/password" method="POST">
+                    <div class="input-group" id="group-input">
+                        <label class="input-label" for="current-password">Current Password</label>
                         <div class="input-wrapper">
-                            <input class="username-input" id="new-password" type="password" placeholder="Enter new password">
+                            <input class="username-input" id="current-password" name="currentPassword" type="password" placeholder="Enter current password" required>
                             <button class="toggle-password-btn" type="button">Show</button>
                         </div>
                     </div>
-                    <div class="input-group">
-                        <label class="input-label" for="confirm-password">Confirm New Password</label>
-                        <div class="input-wrapper">
-                            <input class="username-input" id="confirm-password" type="password" placeholder="Re-enter new password">
-                            <button class="toggle-password-btn" type="button">Show</button>
+
+                    <div class="location-container">
+                        <div class="input-group">
+                            <label class="input-label" for="new-password">New Password</label>
+                            <div class="input-wrapper">
+                                <input class="username-input" id="new-password" name="newPassword" type="password" placeholder="Enter new password" required>
+                                <button class="toggle-password-btn" type="button">Show</button>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" for="confirm-password">Confirm New Password</label>
+                            <div class="input-wrapper">
+                                <input class="username-input" id="confirm-password" name="confirmPassword" type="password" placeholder="Re-enter new password" required>
+                                <button class="toggle-password-btn" type="button">Show</button>
+                            </div>
                         </div>
                     </div>
-                </div>
+
+                    <div class="form-actions">
+                        <button class="save-btn" type="submit">Change Password</button>
+                    </div>
+                </form>
 
                 <div class="toggle-card">
                     <div class="toggle-info">
@@ -99,6 +106,7 @@
             <div class="settings-section">
                 <h3 class="section-subtitle">Identity Verification</h3>
                 
+                {{#if (equalityStuff user.verificationDetails.status "verified")}}
                 <div class="verification-card">
                     <div class="verified-container">
                         <div class="iconOrange" id="icon-verified"></div>
@@ -107,15 +115,41 @@
                             <p class="verified-text">Your identity has been verified with government-issued documentation.</p>
                         </div>
                     </div>
+                    {{#if user.verificationDetails.validIdUrl}}
+                    <div class="verified-id-preview">
+                        <img src="{{user.verificationDetails.validIdUrl}}" alt="Uploaded ID" class="verified-id-img">
+                    </div>
+                    {{/if}}
                 </div>
+                {{/if}}
 
                 <div class="upload-id-container">
                     <label class="input-label">Update Government ID</label>
                     <p class="upload-hint">Upload a valid Driver's License, Passport, or UMID to update your verified status.</p>
-                    <label class="upload-id-btn" for="id-file-input">
-                        <span>Choose File</span>
-                        <input type="file" id="id-file-input" accept="image/*,.pdf">
-                    </label>
+
+                    {{#if user}}
+                    <p class="verification-status">Status: {{user.verificationDetails.status}}</p>
+                    {{/if}}
+
+                    <form action="/settings/account/verify" method="POST" enctype="multipart/form-data">
+                        <div class="input-group">
+                            <label class="input-label" for="id-type">ID Type</label>
+                            <select class="username-input" id="id-type" name="idType" required>
+                                <option value="Driver's License">Driver's License</option>
+                                <option value="Passport">Passport</option>
+                                <option value="NID">National ID</option>
+                            </select>
+                        </div>
+
+                        <label class="upload-id-btn" for="id-file-input">
+                            <span>Choose File</span>
+                            <input type="file" id="id-file-input" name="idFile" accept="image/*,.pdf" required>
+                        </label>
+
+                        <div class="form-actions">
+                            <button class="save-btn" type="submit">Upload ID</button>
+                        </div>
+                    </form>
                 </div>
             </div>
 

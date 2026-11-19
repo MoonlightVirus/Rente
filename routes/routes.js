@@ -78,6 +78,8 @@ app.get('/lister/:id', profileController.getListerProfile);
 
 // Settings
 app.get('/settings/account', settingsController.getAccountSettings);
+app.post('/settings/account/password', settingsController.changePassword);
+app.post('/settings/account/verify', upload.single('idFile'), settingsController.uploadId);
 app.get('/settings/privacy', settingsController.getPrivacySettings);
 app.get('/settings/notifications', settingsController.getNotificationSettings);
 app.get('/settings/help', settingsController.getHelpCenter);
