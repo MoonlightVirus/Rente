@@ -38,11 +38,10 @@
   
         <div id="items-div">
             <div id="item-filter">
-                
-                <select>
-                    <option>Location</option>
-                    <option>Sta. Rosa, Laguna</option>
-                    <option>Biñan, Laguna</option>
+                <select onChange="window.location.href=this.value">
+                    <option value="/marketplace">Location</option>
+                    <option value="/marketplace?location=Laguna">Laguna</option>
+                    <option value="/marketplace?location=Taft">Taft</option>
                 </select>
                 <select>
                     <option>Item Rating</option>
@@ -58,8 +57,12 @@
                     <option>Php 500-1000</option>
                     <option>&gt; Php 1000 </option>
                 </select>
-                <button>Try Before Buy</button>
-                <button>Rent Only</button>
+                <select>
+                    <option>Rent Type</option>
+                    <option>Rent Only</option>
+                    <option>Try-Before-Buy</option>
+                </select>
+                <button type="submit" id="apply-filter">Apply Filters</button>
             </div>
 
             <div id="all-item-tiles">

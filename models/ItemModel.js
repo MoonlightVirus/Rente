@@ -2,7 +2,7 @@
 //
 // One document per item a user publishes from /list-items.
 // The dashboard groups these by `owner`, and the marketplace shows every
-// listing whose `status` is `active`.
+// listing whose `status` is `available `.
 
 const mongoose = require(`mongoose`);
 
