@@ -70,12 +70,12 @@ const itemSchema = new mongoose.Schema({
     },
     image: {
         type: String,
-        default: `/assets/images/items/dji.jpg`
+        default: `/assets/images/items/notfound.png`
     },
     status: {
         type: String,
-        enum: [`active`, `paused`, `archived`],
-        default: `active`,
+        enum: [`Available`, `Returned`, `Rented`],
+        default: `Available`,
         index: true
     },
     rentalCount: {

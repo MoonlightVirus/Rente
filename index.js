@@ -27,6 +27,13 @@ app.set(`view engine`, `hbs`);
 // Register all partials 
 hbs.registerPartials(__dirname + '/views/partials');
 
+// Helper to format numbers to a fixed number of decimals
+hbs.registerHelper('toFixed', function (value, decimals) {
+    const num = Number(value);
+    if (isNaN(num)) return value;
+    return num.toFixed(decimals || 1);
+});
+
 // Register additional header/footer partials used by some pages
 hbs.registerPartial('header-payment', fs.readFileSync(__dirname + '/views/payment/header-payment.hbs', 'utf8'));
 hbs.registerPartial('reusable-footer', fs.readFileSync(__dirname + '/views/footerPages/reusable-footer.hbs', 'utf8'));

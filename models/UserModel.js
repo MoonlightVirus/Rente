@@ -85,6 +85,12 @@ const userSchema = new mongoose.Schema({
         max: 5,
         default: 1
     },
+    listerScore: {
+        type: Number,
+        min: 0,
+        max: 5,
+        default: 0
+    },
     verificationDetails: {
         type: verificationSchema,
         default: {}
@@ -113,11 +119,7 @@ const userSchema = new mongoose.Schema({
         type: Number,
         default: 0
     },
-    followersCount: {
-        type: Number,
-        default: 0
-    },
-    followingCount: {
+    listerReviewCount: {
         type: Number,
         default: 0
     }

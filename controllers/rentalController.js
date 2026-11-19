@@ -1,0 +1,80 @@
+const Rental = require(`../models/RentalModel.js`);
+const Item = require(`../models/ItemModel.js`);
+const User = require(`../models/UserModel.js`);
+
+const rentalController = {
+    approveRental: async function (req, res) {
+        try {
+            const user = req.session && req.session.userId
+                ? await User.findById(req.session.userId)
+                : null;
+
+            if (!user) return res.redirect(`/login`);
+
+            const rental = await Rental.findById(req.params.id);
+            if (!rental || String(rental.lister) !== String(user._id)) {
+                return res.status(403).send(`Not allowed`);
+            }
+
+            rental.status = `approved`;
+            await rental.save();
+
+            await Item.updateOne({ _id: rental.item }, { status: `rented` });
+
+            res.redirect(`/dashboard`);
+        } catch (err) {
+            console.error(err);
+            res.status(500).send(`Error approving rental`);
+        }
+    },
+
+    markReturned: async function (req, res) {
+        try {
+            const user = req.session && req.session.userId
+                ? await User.findById(req.session.userId)
+                : null;
+
+            if (!user) return res.redirect(`/login`);
+
+            const rental = await Rental.findById(req.params.id);
+            if (!rental || String(rental.lister) !== String(user._id)) {
+                return res.status(403).send(`Not allowed`);
+            }
+
+            rental.status = `returned`;
+            await rental.save();
+
+            res.redirect(`/dashboard`);
+        } catch (err) {
+            console.error(err);
+            res.status(500).send(`Error marking returned`);
+        }
+    },
+
+    completeRental: async function (req, res) {
+        try {
+            const user = req.session && req.session.userId
+                ? await User.findById(req.session.userId)
+                : null;
+
+            if (!user) return res.redirect(`/login`);
+
+            const rental = await Rental.findById(req.params.id);
+            if (!rental || String(rental.lister) !== String(user._id)) {
+                return res.status(403).send(`Not allowed`);
+            }
+
+            rental.status = `completed`;
+            await rental.save();
+
+            await Item.updateOne({ _id: rental.item }, { status: `active` });
+
+            res.redirect(`/dashboard`);
+        } catch (err) {
+            console.error(err);
+            res.status(500).send(`Error completing rental`);
+        }
+    }
+};
+
+module.exports = rentalController;

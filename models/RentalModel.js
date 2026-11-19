@@ -54,6 +54,15 @@ const rentalSchema = new mongoose.Schema({
     depositRefunded: {
         type: Boolean,
         default: null
+    },
+    renterRating: {
+        type: Number,
+        min: 1,
+        max: 5
+    },
+    renterReview: {
+        type: String,
+        trim: true
     }
 }, {
     timestamps: true

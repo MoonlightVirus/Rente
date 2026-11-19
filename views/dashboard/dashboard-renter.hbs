@@ -19,7 +19,7 @@
         <div class="welcome-dash">
             <div id="welcome-dash-left">
                 <h1 id="welcome-title">Welcome back, {{#if user}}{{user.firstName}}{{else}}Renter{{/if}}!</h1>
-                <p>You currently have {{currentRented.length}} active rentals. Remember to return the items on time to maintain your {{#if user}}{{user.renterScore}}{{/if}} trust rating</p>
+                <p>You currently have {{currentRented.length}} active rentals. Remember to return the items on time to maintain your {{#if user}}{{toFixed user.renterScore 1}}{{/if}} trust rating</p>
             </div>
             <div class="rent-items">
                 <button class="rent-btn" type="button">Rent Items</button>
@@ -82,7 +82,7 @@
                         <div class="request-wrapper">
                             <div class="request-header">
                                 <h4>{{title}}</h4>
-                                <button class="reusable-btn open-post-btn" type="button">Delete Request</button>
+                                <button class="reusable-btn" id="delete-post-btn" type="button">Delete Request</button>
                             </div>
                             <p class="request-date">{{timeAgo}}</p>
                             <p class="request-details">{{description}}</p>

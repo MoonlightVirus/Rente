@@ -29,24 +29,31 @@
                     <div class="iconOrange" id="icon-verified"></div>
                 </div>
                 <p class="profile-username">@{{#if user}}{{user.username}}{{/if}}</p>
-                <h3 class="profile-rating">Rating</h3>
-                <div class="star-rating">
-                    <div class="iconOrange" id="icon-star"></div>
-                    <div class="iconOrange" id="icon-star"></div>
-                    <div class="iconOrange" id="icon-star"></div>
-                    <div class="iconOrange" id="icon-halfstar"></div>
-                    <div class="iconOrange" id="icon-outlinestar"></div>
-                </div>
-                <h3 class="profile-ratingNumber">{{#if user}}{{user.renterScore}}{{/if}}</h3>
-                <p class="profile-numReviews">{{#if user}}{{user.reviewCount}}{{/if}} Reviews</p>
-                <div class="follow-container">
-                    <div class="followers">
-                        <div class="follow-count">{{#if user}}{{user.followersCount}}{{/if}}</div>
-                        <div class="follow-label">Followers</div>
+                
+                <div class="rating-container">
+                    <div class="renter-rating">
+                        <h3 class="profile-rating">Renter Rating</h3>
+                        <div class="star-rating">
+                            <div class="iconOrange" id="icon-star"></div>
+                            <div class="iconOrange" id="icon-star"></div>
+                            <div class="iconOrange" id="icon-star"></div>
+                            <div class="iconOrange" id="icon-halfstar"></div>
+                            <div class="iconOrange" id="icon-outlinestar"></div>
+                        </div>
+                        <h3 class="profile-ratingNumber">{{#if user}}{{toFixed user.renterScore 1}}{{/if}}</h3>
+                        <p class="profile-numReviews">{{#if user}}{{user.reviewCount}}{{/if}} Reviews</p>
                     </div>
-                    <div class="following">
-                        <div class="follow-count">{{#if user}}{{user.followingCount}}{{/if}}</div>
-                        <div class="follow-label">Following</div>
+                    <div class="lister-rating">
+                        <h3 class="profile-rating">Lister Rating</h3>
+                        <div class="star-rating">
+                            <div class="iconOrange" id="icon-star"></div>
+                            <div class="iconOrange" id="icon-star"></div>
+                            <div class="iconOrange" id="icon-star"></div>
+                            <div class="iconOrange" id="icon-halfstar"></div>
+                            <div class="iconOrange" id="icon-outlinestar"></div>
+                        </div>
+                        <h3 class="profile-ratingNumber">{{#if user}}{{toFixed user.listerScore 1}}{{/if}}</h3>
+                        <p class="profile-numReviews">{{#if user}}{{user.listerReviewCount}}{{/if}} Reviews</p>
                     </div>
                 </div>
                 <div class="about-me">About Me</div>
