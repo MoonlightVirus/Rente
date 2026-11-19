@@ -27,7 +27,7 @@ app.set(`view engine`, `hbs`);
 // Register all partials 
 hbs.registerPartials(__dirname + '/views/partials');
 
-// Helper to format numbers to a fixed number of decimals
+// Helper to format numbers to a fixed number of dec
 hbs.registerHelper('toFixed', function (value, decimals) {
     const num = Number(value);
     if (isNaN(num)) return value;
@@ -35,7 +35,6 @@ hbs.registerHelper('toFixed', function (value, decimals) {
 });
 
 // Helper for equality checks in templates
-// (Handlebars can't call helpers with hyphens directly, so we also register a camelCase alias)
 function equalityHelper(a, b) {
     return a === b;
 }

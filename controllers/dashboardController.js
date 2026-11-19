@@ -24,7 +24,7 @@ async function getCurrentUser(req) {
     if (req.session && req.session.userId) {
         return await User.findById(req.session.userId);
     }
-    return await User.findOne().sort({ createdAt: -1 });
+    return null;
 }
 
 function money(value) {
@@ -158,15 +158,7 @@ const dashboardController = {
             const user = await getCurrentUser(req);
 
             if (!user) {
-                return res.render(`dashboard/dashboard-lister`, {
-                    user: null,
-                    summary: { activeItems: 0, itemsOut: 0, totalProfit: money(0), pendingRequests: 0 },
-                    rentals: [],
-                    chartData: JSON.stringify({
-                        earnings: { yearly: { labels: [], values: [] }, monthly: { labels: [], values: [] } },
-                        mostRented: { yearly: { labels: [], values: [] }, monthly: { labels: [], values: [] } }
-                    })
-                });
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
 
             const [items, rentals] = await Promise.all([
@@ -247,13 +239,7 @@ const dashboardController = {
             const user = await getCurrentUser(req);
 
             if (!user) {
-                return res.render(`dashboard/dashboard-renter`, {
-                    user: null,
-                    currentRented: [],
-                    requests: [],
-                    spend: { total: peso(0), deposit: peso(0) },
-                    metrics: emptyMetrics()
-                });
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
 
             const [rentals, requests] = await Promise.all([
@@ -332,23 +318,6 @@ const dashboardController = {
         }
     }
 };
-
-function emptyMetrics() {
-    return {
-        trustScore: `0.0`,
-        reviewCount: 0,
-        verificationLabel: `Not verified`,
-        onTimeRate: 0,
-        itemCareRate: 0,
-        completedBorrows: 0,
-        depositRefundRate: 0,
-        tierLabel: `Tier 1`,
-        borrowLimit: peso(BORROW_LIMITS[1]),
-        tierProgress: `0 / 5 Rentals`,
-        tierProgressPercent: 0,
-        nextRank: `Tier 2 Renter`
-    };
-}
 
 function buildMetrics(user, rentals) {
     const completed = rentals.filter((rental) => rental.status === `completed`);

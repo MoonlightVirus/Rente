@@ -12,10 +12,10 @@ async function getCurrentUser(req) {
     if (req.session && req.session.userId) {
         return await User.findById(req.session.userId);
     }
-    return await User.findOne().sort({ createdAt: -1 });
+    return null;
 }
 
-// helper function to return converted image bytes to data URI for mongodb
+// helper function to return converted image bytes to data URI for storing it in mongodb
 function imageDataUri(file) {
     if (!file || !file.buffer) {
         return ``;
@@ -75,6 +75,17 @@ function toRequestDetail(request) {
 const marketplaceController = {
     getMarketplace: async function (req, res) {
         try {
+            let user = null;
+            
+            if (req.session && req.session.userId) {
+                user = await User.findById(req.session.userId);
+            } else {
+                user = null; 
+            }
+            
+            if (!user) {
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+            }
 
             const filter = { status: `Available` };
 
@@ -164,8 +175,9 @@ const marketplaceController = {
             const user = await getCurrentUser(req);
 
             if (!user) {
-                return res.redirect(`/signup`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
+
             let image = req.body.image || ``;
             if (req.file) {
                 image = imageDataUri(req.file);
@@ -199,6 +211,10 @@ const marketplaceController = {
 
             const user = await getCurrentUser(req);
 
+            if (!user) {
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+            }
+
             res.render(`marketplace/sample-expanded-post`, {
                 request: toRequestDetail(request),
                 canClose: Boolean(user && String(request.requester._id) === String(user._id)),
@@ -215,7 +231,7 @@ const marketplaceController = {
         try {
             const user = await getCurrentUser(req);
             if (!user) {
-                return res.redirect(`/signup`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
 
             await ItemRequest.updateOne(
@@ -243,7 +259,7 @@ const marketplaceController = {
 
             const user = await getCurrentUser(req);
             if (!user) {
-                return res.redirect(`/signup`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
 
             await ItemRequest.updateOne(
@@ -268,7 +284,7 @@ const marketplaceController = {
             const user = await getCurrentUser(req);
 
             if (!user) {
-                return res.redirect(`/signup`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
 
             const files = req.files && req.files.length ? req.files : (req.file ? [req.file] : []);
@@ -481,7 +497,7 @@ const marketplaceController = {
         try {
             const user = await getCurrentUser(req);
             if (!user) {
-                return res.redirect(`/signup`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
 
             const item = await Item.findById(req.params.id);

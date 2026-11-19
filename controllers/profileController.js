@@ -21,25 +21,34 @@ async function getUser(req) {
     if (req && req.params && req.params.userId) {
         return await User.findById(req.params.userId);
     }
-    return await User.findOne().sort({ createdAt: -1 });
+    return null;
 }
 
 const profileController = {
     getProfileEdit: async function (req, res) {
         const user = await getUser(req);
+        if (!user) {
+            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+        }
+        
         res.render(`profile/profile-edit`, { user: user });
+
     },
 
     updateProfile: async function (req, res) {
         try {
-            const user = (req.session && req.session.userId)
-                ? await User.findById(req.session.userId)
-                : (req.params.id
-                    ? await User.findById(req.params.id)
-                    : await User.findOne().sort({ createdAt: -1 }));
+            let user = null;
+
+            if (req.session && req.session.userId) {
+                user = await User.findById(req.session.userId);
+            } else if (req.params && req.params.id) {
+                user = await User.findById(req.params.id);
+            } else {
+                user = null;
+            }
 
             if (!user) {
-                return res.redirect(`/profile/edit`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
 
             if (req.file) {
@@ -71,6 +80,10 @@ const profileController = {
 
     getProfileListings: async function (req, res) {
         const user = await getUser(req);
+
+        if (!user) {
+            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+        }
 
         const listings = user
             ? await Item.find({ owner: user._id }).sort({ createdAt: -1 }).lean()
@@ -117,6 +130,11 @@ const profileController = {
 
     getProfileHistory: async function (req, res) {
         const user = await getUser(req);
+
+        if (!user) {
+            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+        }
+        
         const rentals = user
             ? await Rental.find({ renter: user._id })
                 .populate('item')
@@ -129,15 +147,16 @@ const profileController = {
 
     getRateRenter: async function (req, res) {
         const user = await getUser(req);
+
+        if (!user) {
+            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+        }
+
         const rental = await Rental.findById(req.params.id)
             .populate('renter')
             .populate('lister')
             .populate('item')
             .lean();
-
-        if (!user) {
-            return res.redirect(`/login`);
-        }
 
         if (!rental || String(rental.lister._id || rental.lister) !== String(user._id)) {
             return res.redirect(`/profile/listings`);
@@ -153,11 +172,12 @@ const profileController = {
     submitRenterRating: async function (req, res) {
         try {
             const user = await getUser(req);
-            const rental = await Rental.findById(req.params.id);
 
             if (!user) {
-                return res.redirect(`/login`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
+
+            const rental = await Rental.findById(req.params.id);
 
             if (!rental || String(rental.lister) !== String(user._id)) {
                 return res.redirect(`/profile/listings`);
@@ -193,6 +213,17 @@ const profileController = {
 
     getListerProfile: async function (req, res) {
         const user = await getUser(req);
+
+        if (!user) {
+            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+        }
+
+        const rental = await Rental.findById(req.params.id)
+            .populate('renter')
+            .populate('lister')
+            .populate('item')
+            .lean();
+
 
         const listings = user
             ? await Item.find({ owner: user._id, status: { $in: ['active', 'Available'] } })

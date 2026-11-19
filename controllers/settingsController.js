@@ -10,42 +10,79 @@ function imageDataUri(file) {
 
 const settingsController = {
     getAccountSettings: async function (req, res) {
-        const user = req.session && req.session.userId
-            ? await User.findById(req.session.userId)
-            : await User.findOne().sort({ createdAt: -1 });
+        let user = null;
+
+        if (req.session && req.session.userId) {
+            user = await User.findById(req.session.userId);
+        } else {
+            user = null; 
+        }
+
+        if (!user) {
+            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+        }
+
         res.render('settings/account-settings', { user: user });
     },
 
     getPrivacySettings: async function (req, res) {
-        const user = req.session && req.session.userId
-            ? await User.findById(req.session.userId)
-            : await User.findOne().sort({ createdAt: -1 });
+        let user = null;
+
+        if (req.session && req.session.userId) {
+            user = await User.findById(req.session.userId);
+        } else {
+            user = null; 
+        }
+
+        if (!user) {
+            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+        }
         res.render('settings/privacy-settings', { user: user });
     },
 
     getNotificationSettings: async function (req, res) {
-        const user = req.session && req.session.userId
-            ? await User.findById(req.session.userId)
-            : await User.findOne().sort({ createdAt: -1 });
+        let user = null;
+
+        if (req.session && req.session.userId) {
+            user = await User.findById(req.session.userId);
+        } else {
+            user = null; 
+        }
+
+        if (!user) {
+            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+        }
         res.render('settings/notification-settings', { user: user });
     },
 
     getHelpCenter: async function (req, res) {
-        const user = req.session && req.session.userId
-            ? await User.findById(req.session.userId)
-            : await User.findOne().sort({ createdAt: -1 });
+        let user = null;
+
+        if (req.session && req.session.userId) {
+            user = await User.findById(req.session.userId);
+        } else {
+            user = null; 
+        }
+
+        if (!user) {
+            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+        }
         res.render('settings/help-center', { user: user });
     },
 
     // change password (plain text for now)
     changePassword: async function (req, res) {
         try {
-            const user = req.session && req.session.userId
-                ? await User.findById(req.session.userId)
-                : await User.findOne().sort({ createdAt: -1 });
+            let user = null;
+
+            if (req.session && req.session.userId) {
+                user = await User.findById(req.session.userId);
+            } else {
+                user = null; 
+            }
 
             if (!user) {
-                return res.redirect(`/settings/account`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
 
             if (user.password !== req.body.currentPassword) {
@@ -69,12 +106,16 @@ const settingsController = {
     // upload government ID and mark user as verified
     uploadId: async function (req, res) {
         try {
-            const user = req.session && req.session.userId
-                ? await User.findById(req.session.userId)
-                : await User.findOne().sort({ createdAt: -1 });
+            let user = null;
+
+            if (req.session && req.session.userId) {
+                user = await User.findById(req.session.userId);
+            } else {
+                user = null; 
+            }
 
             if (!user) {
-                return res.redirect(`/settings/account`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
 
             if (req.file) {
