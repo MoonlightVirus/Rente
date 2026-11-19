@@ -111,6 +111,18 @@ const marketplaceController = {
                 .populate(`owner`)
                 .sort({ createdAt: -1 })
                 .lean();
+            
+            const itemIds = items.map((item) => item._id);
+
+            const counts = await Review.aggregate([
+                { $match: { item: { $in: itemIds } } },
+                { $group: { _id: `$item`, count: { $sum: 1 } } }
+            ]);
+
+            const reviewCountByItem = new Map(
+                counts.map((c) => [String(c._id), c.count])
+            );
+
 
             res.render(`marketplace/marketplace`, {
                 listings: items.map((item) => ({
@@ -126,7 +138,7 @@ const marketplaceController = {
                     verified: Boolean(item.owner
                         && item.owner.verificationDetails
                         && item.owner.verificationDetails.status === `verified`),
-                    reviewCount: (item.owner && item.owner.reviewCount) || 0,
+                    reviewCount: reviewCountByItem.get(String(item._id)) || 0
                 })),
                 searchQuery: req.query.search || ``
             });
