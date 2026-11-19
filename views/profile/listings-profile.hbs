@@ -119,7 +119,7 @@
                         <div class="history-card-body">
                             <div class="history-item-left">
                                 <div class="history-item-img-container">
-                                    <img src="{{this.image}}" alt="Item Image">
+                                    <img src="{{#if this.image}}{{this.image.[0]}}{{else}}/assets/images/items/dji.jpg{{/if}}" alt="Item Image">
                                 </div>
                             </div>
 
