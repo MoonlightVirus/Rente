@@ -817,6 +817,14 @@ body {
     padding: 1.5em 2em;
 }
 
+#lister-card {
+    cursor: pointer;
+}
+
+#lister-card:hover {
+    border: 1px solid var(--primary);
+}
+
 .history-card-header {
     display: flex;
     justify-content: space-between;
@@ -1078,3 +1086,15 @@ body {
 /* --- renter profile view (without profile edit) --- */
 
 
+
+
+/* --- listing title link --- */
+.listing-title-link {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.listing-title-link:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
