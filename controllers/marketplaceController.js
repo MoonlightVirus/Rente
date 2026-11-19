@@ -376,7 +376,7 @@ const marketplaceController = {
     getItemDetailsReviews: async function (req, res) {
         try {
             const byId = Boolean(req.params.id);
-            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `active` })
+            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `Available` })
                 .populate(`owner`)
                 .lean();
 
@@ -434,7 +434,7 @@ const marketplaceController = {
     getItemDetailsRentalTerms: async function (req, res) {
         try {
             const byId = Boolean(req.params.id);
-            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `active` })
+            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `Available` })
                 .populate(`owner`)
                 .lean();
 
