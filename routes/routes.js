@@ -58,6 +58,7 @@ app.get('/item-details', marketplaceController.getItemDetails);
 app.get('/item-details/:id', marketplaceController.getItemDetails);
 app.get('/sample-expanded-post', marketplaceController.getSampleExpandedPost);
 app.get('/item-details-reviews/:id', marketplaceController.getItemDetailsReviews);
+app.post('/item-details-reviews/:id', marketplaceController.postItemReview);
 app.get('/item-details-rentalterms/:id', marketplaceController.getItemDetailsRentalTerms);
 
 // Profile

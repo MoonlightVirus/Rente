@@ -5,6 +5,7 @@
 const User = require(`../models/UserModel.js`);
 const Item = require(`../models/ItemModel.js`);
 const ItemRequest = require(`../models/ItemRequestModel.js`);
+const Review = require(`../models/ReviewModel.js`);
 const { displayName, avatar, timeAgo, formatDate } = require(`./viewHelpers.js`);
 
 async function getCurrentUser(req) {
@@ -390,7 +391,7 @@ const marketplaceController = {
     getItemDetailsReviews: async function (req, res) {
         try {
             const byId = Boolean(req.params.id);
-            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `active` })
+            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `Available` })
                 .populate(`owner`)
                 .lean();
 
@@ -405,8 +406,24 @@ const marketplaceController = {
             }
 
             const owner = item.owner;
+            const user = await getCurrentUser(req);
 
-            res.render('marketplace/item-details-reviews', {
+            const reviewDocs = await Review.find({ item: item._id })
+                .populate(`reviewer`)
+                .sort({ createdAt: -1 })
+                .lean();
+
+            const reviews = reviewDocs.map((r) => ({
+                reviewerName: displayName(r.reviewer),
+                verified: Boolean(r.reviewer
+                    && r.reviewer.verificationDetails
+                    && r.reviewer.verificationDetails.status === `verified`),
+                timeAgo: timeAgo(r.createdAt),
+                reviewText: r.reviewText,
+                stars: [1, 2, 3, 4, 5].map((n) => ({ filled: n <= r.rating }))
+            }));
+
+            res.render(`marketplace/item-details-reviews`, {
                 item: {
                     id: String(item._id),
                     title: item.title,
@@ -424,9 +441,11 @@ const marketplaceController = {
                     maxDays: item.maxDays || 30,
                     listedOn: formatDate(item.createdAt),
                     startDate: dateInputValue(0),
-                    returnDate: dateInputValue(1)
+                    returnDate: dateInputValue(1),
+                    reviewCount: reviews.length
                 },
                 lister: {
+                    id: owner ? String(owner._id) : null,
                     name: displayName(owner),
                     username: owner && owner.username ? owner.username : ``,
                     avatar: avatar(owner),
@@ -434,14 +453,52 @@ const marketplaceController = {
                         && owner.verificationDetails
                         && owner.verificationDetails.status === `verified`),
                     reviewCount: owner ? owner.reviewCount || 0 : 0
-                }
+                },
+                currentUser: {
+                    name: displayName(user),
+                    verified: Boolean(user
+                        && user.verificationDetails
+                        && user.verificationDetails.status === `verified`)
+                },
+                reviews: reviews
             });
         } catch (err) {
             if (err && err.name === `CastError`) {
                 return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
             }
-            console.error(`getItemDetails:`, err);
-            res.status(500).send(`Error loading item details`);
+            console.error(`getItemDetailsReviews:`, err);
+            res.status(500).send(`Error loading item reviews`);
+        }
+    },
+
+    postItemReview: async function (req, res) {
+        try {
+            const user = await getCurrentUser(req);
+            if (!user) {
+                return res.redirect(`/signup`);
+            }
+
+            const item = await Item.findById(req.params.id);
+            if (!item) {
+                return res.status(404).send(`Item not found`);
+            }
+
+            const rating = Number(req.body.rating);
+            if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+                return res.status(400).send(`Invalid rating`);
+            }
+
+            await Review.create({
+                item: item._id,
+                reviewer: user._id,
+                reviewText: req.body.reviewText,
+                rating: rating
+            });
+
+            res.redirect(`/item-details-reviews/${item._id}`);
+        } catch (err) {
+            console.error(`postItemReview:`, err);
+            res.status(500).send(`Error publishing review`);
         }
     },
 

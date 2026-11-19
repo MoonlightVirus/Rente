@@ -37,7 +37,7 @@
                         <p>{{item.location}}</p>
                     </div>
                     <div id="item-rating">
-                        <p id="num-of-reviews">&lpar;{{lister.reviewCount}} reviews&rpar;</p>
+                        <p id="num-of-reviews">&lpar;{{item.reviewCount}} reviews&rpar;</p>
                     </div>
                 </div>
             </div>
@@ -88,16 +88,16 @@
             </div>
             <div id="item-reviews-div">
                 <div id="review-form">
-                    <form id="item-review-form" action="/item-details-reviews" method="post" enctype="multipart/form-data">
+                    <form id="item-review-form" action="/item-details-reviews/{{item.id}}" method="post">
                         <div class="disp-name-and-badge">
-                            <p class="reviewer-name">{{lister.name}}</p>
-                            {{#if verified}}
+                            <p class="reviewer-name">{{currentUser.name}}</p>
+                            {{#if currentUser.verified}}
                             <span class="iconOrange" id="icon-verified"></span>
                             {{/if}}                     
                         </div>
                       
                         <label class="input-label" for="score-{{returnedRentalId}}">Rating:</label>
-                        <select class="username-input" id="score-{{returnedRentalId}}" name="score" required>
+                        <select class="reviewer-input" id="score-{{returnedRentalId}}" name="rating" required>
                             <option value="5">5 - Excellent</option>
                             <option value="4">4 - Good</option>
                             <option value="3">3 - Okay</option>
@@ -106,26 +106,36 @@
                         </select>
                     
                         <label class="input-label" for="score-{{returnedRentalId}}">Comment:</label>
-                        <textarea class="review-text" id="title-post" name="title" type="text" placeholder="(Optional) Write details about your rating for the item here"></textarea>
+                        <textarea class="review-text" id="title-post" name="reviewText" type="text" placeholder="(Optional) Write details about your rating for the item here"></textarea>
                         <button class="post-form-btn" id="submit-request-btn" type="submit">Post Review</button>
                     </form>
 
                 </div>
+
+                {{#each reviews}}
                 <div class="renter-review">
                     <div class="disp-name-and-badge">
-                        <p class="reviewer-name">Mark Q</p>
-                        <span class="iconOrange" id="icon-verified"></span>
-                        <p class="review-date">1 month ago</p>
+                        <p class="reviewer-name">{{reviewerName}}</p>
+                        {{#if verified}}<span class="iconOrange" id="icon-verified"></span>{{/if}}
+                        <p>&middot;</p>
+                        <p class="review-date">{{timeAgo}}</p>
                     </div>
                     <div class="star-rating">
-                        <span class="iconOrange" id="icon-star"></span>
-                        <span class="iconOrange" id="icon-star"></span>
-                        <span class="iconOrange" id="icon-star"></span>
-                        <span class="iconOrange" id="icon-star"></span>
-                        <span class="iconOrange" id="icon-outlinestar"></span>
+                        {{#each stars}}
+                            {{#if filled}}
+                            <span class="iconOrange" id="icon-star"></span>
+                            {{else}}
+                            <span class="iconOrange" id="icon-outlinestar"></span>
+                            {{/if}}
+                        {{/each}}
                     </div>
-                    <p class="review-comment">Was able to capture a lot of memories with this one, thanks Soph!</p>
+                    <p class="review-comment">{{reviewText}}</p>
                 </div>
+                {{else}}
+                <p class="empty-reviews">No reviews yet. Post the first one above.</p>
+                {{/each}}
+
+
             </div>
         </div>
 

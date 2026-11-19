@@ -149,7 +149,7 @@
 }
 .disp-name-and-badge{
     display: flex;
-    gap: 0;
+    gap: 3px;
     justify-content: flex-start;
     align-items: center;
     height: 1rem;
@@ -359,6 +359,7 @@
     flex-direction: column;
     justify-content: flex-start;
     align-items:flex-start;
+    gap: 0.5em;
 
     padding-bottom: 1em;
     border-bottom: 1px solid var(--stroke);
