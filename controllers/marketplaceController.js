@@ -89,6 +89,11 @@ const marketplaceController = {
                 ];
             }
 
+            if(req.query.location){
+                filter.location = req.query.location;
+            }
+
+
 
             const items = await Item.find(filter)
                 .populate(`owner`)
@@ -263,9 +268,16 @@ const marketplaceController = {
             if (!user) {
                 return res.redirect(`/signup`);
             }
-
+                
             const files = req.files && req.files.length ? req.files : (req.file ? [req.file] : []);
-            const cover = files[0];
+
+
+            // Store uploaded files as data URIs 
+            const images = files.map(function (file) {
+                return imageDataUri(file);
+            }).filter(function (uri) {
+                return uri;
+            });
 
             const item = new Item({
                 owner: user._id,
@@ -280,7 +292,7 @@ const marketplaceController = {
                 maxDays: Number(req.body.maxDays) || 30,
                 location: req.body.location,
                 rules: req.body.rules || ``,
-                image: cover ? imageDataUri(cover) : undefined
+                image: images.length ? images : [`/assets/images/items/dji.jpg`]
             });
 
             await item.save();

@@ -16,10 +16,16 @@
 
     <main id="item-details-main">
         <div id="item-pics">
-            <img src="{{item.image}}" id="main-img" alt="{{item.title}}">
+            {{#if item.image}}
+            <img src="{{item.image.[0]}}" id="main-img" alt="{{item.title}}">
             <div id="mini-img-div">
-                <img src="{{item.image}}" class="mini-img" alt="{{item.title}} thumbnail">
+                {{#each item.image}}
+                <img src="{{this}}" class="mini-img" alt="{{../item.title}} thumbnail">
+                {{/each}}
             </div>
+            {{else}}
+            <img src="/assets/images/items/dji.jpg" id="main-img" alt="{{item.title}}">
+            {{/if}}
         </div>
 
         <div id="item-rent">
@@ -102,7 +108,6 @@
             </div>
         </div>
     </main>
-
 
     {{> footer}}
 

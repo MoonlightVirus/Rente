@@ -65,8 +65,8 @@ const itemSchema = new mongoose.Schema({
         default: ``
     },
     image: {
-        type: String,
-        default: `/assets/images/items/notfound.png`
+        type: [String],
+        default: [`/assets/images/items/notfound.png`]
     },
     status: {
         type: String,

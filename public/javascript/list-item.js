@@ -1,4 +1,4 @@
-// List items Js stuff, Although it doesn't really add stuff in the marketplace because I need memory/storage manip
+// List items Js stuff
 
 $(document).ready(function(){
     const fileSelected = [];
@@ -6,7 +6,7 @@ $(document).ready(function(){
 
     /**
      * this will sync the file input with fileSelected so form shows the photos shown in the previews
-     * call this each time you add or remove photos in a listing
+     * we call this each time user add or remove photos in a listing
      */
     function syncInputFiles() {
         transfer.items.clear();
@@ -81,8 +81,8 @@ $(document).ready(function(){
     });
 
 
-    // The form now posts to /list-items (see marketplaceController.postListItem).
-    // Keep the client-side checks, then let the browser submit normally.
+    // The form now posts to /list-items route via marketplaceController.postListItem.
+    
     $('#list-item-form').on('submit', function (event) {
         if (fileSelected.length == 0) {
             event.preventDefault();
@@ -103,5 +103,13 @@ $(document).ready(function(){
         $submitBtn.text('Publishing Listing...').prop('disabled', true);
     });
 
+
+    $('.mini-img').on('click', function () {
+        $('#main-img').attr('src', $(this).attr('src'));
+        $('.mini-img').removeClass('active');
+        $(this).addClass('active');
+    });
+
+    
 
 });

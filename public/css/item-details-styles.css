@@ -395,3 +395,20 @@
 #item-more-info-content > p{
     margin-bottom: 5px;
 }
+
+
+/* --- clickable thumbnails --- */
+.mini-img {
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    transition: border-color 0.15s ease;
+}
+
+.mini-img:hover {
+    border-color: var(--primary);
+}
+
+.mini-img.active {
+    border-color: var(--primary);
+}
