@@ -4,11 +4,14 @@ const Rental = require(`../models/RentalModel.js`);
 
 // helps to get user by session, id, or latest
 async function getUser(req) {
-    if (req.session && req.session.userId) {
+    if (req && req.session && req.session.userId) {
         return await User.findById(req.session.userId);
     }
-    if (req.params.id) {
+    if (req && req.params && req.params.id) {
         return await User.findById(req.params.id);
+    }
+    if (req && req.params && req.params.userId) {
+        return await User.findById(req.params.userId);
     }
     return await User.findOne().sort({ createdAt: -1 });
 }
@@ -62,7 +65,6 @@ const profileController = {
             : [];
 
         // All rentals for this user's items, to show the latest rental state
-        // instead of only the item's availability status.
         const allRentals = user
             ? await Rental.find({ lister: user._id })
                 .populate(`renter`)
@@ -162,7 +164,7 @@ const profileController = {
             rental.renterReview = req.body.review || ``;
             await rental.save();
 
-            // Update renter's average score 
+            // Updates renter's average score 
             const renter = await User.findById(rental.renter);
             if (renter) {
                 renter.renterScore = score;
@@ -175,7 +177,22 @@ const profileController = {
             console.error(err);
             res.status(500).send(`Error saving rating`);
         }
-    }
+    },
+
+    getListerProfile: async function (req, res) {
+        const user = await getUser(req);
+
+        const listings = user
+            ? await Item.find({ owner: user._id, status: { $in: ['active', 'Available'] } })
+                  .sort({ createdAt: -1 })
+                  .lean()
+            : [];
+
+        res.render('profile/lister-profile', {
+            user: user,
+            listings: listings
+        });
+    },
 };
 
 module.exports = profileController;

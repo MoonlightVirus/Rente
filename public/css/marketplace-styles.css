@@ -217,6 +217,7 @@ display: grid;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    align-items: flex-start;
     height: 100%;
     padding: 0.8em;
     border: 1px solid var(--stroke);
@@ -260,6 +261,17 @@ display: grid;
     height: 1rem;
 }
 
+.username {
+    color: var(--text);
+    text-decoration: none;
+    font-size: var(--para);
+    font-weight: var(--fweight-sub);
+}
+
+.username:hover {
+    opacity: 0.8;
+}
+
 .price-and-type{
     display: flex;
     justify-content: space-between;
@@ -300,3 +312,33 @@ display: grid;
     color: var(--text);
 }
 
+
+
+/* --- layout fix --- */
+#marketplace-main {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.5em;
+}
+
+#items-div {
+    flex: 1;
+    min-width: 0;
+}
+
+#all-item-tiles {
+    width: 100%;
+}
+
+
+/* --- lister name link inside item tile --- */
+.lister-link {
+    cursor: pointer;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.lister-link:hover {
+    text-decoration: underline;
+}

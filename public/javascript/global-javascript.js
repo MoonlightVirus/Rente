@@ -76,3 +76,11 @@ $(document).ready(function() {
             }
         });
     }
+
+    function openRateModal(id) {
+        $('#rate-modal-' + id).css('display', 'flex');
+    }
+    
+    function closeRateModal(id) {
+        $('#rate-modal-' + id).hide();
+    }

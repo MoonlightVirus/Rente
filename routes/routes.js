@@ -72,6 +72,7 @@ app.post('/rentals/:id/rate-renter', profileController.submitRenterRating);
 app.get('/profile/listings', profileController.getProfileListings);
 app.get('/profile/history/:id', profileController.getProfileHistory);
 app.get('/profile/history', profileController.getProfileHistory);
+app.get('/lister/:id', profileController.getListerProfile);
 
 // Settings
 app.get('/settings/account', settingsController.getAccountSettings);
