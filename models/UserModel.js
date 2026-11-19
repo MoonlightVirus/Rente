@@ -18,7 +18,18 @@ const verificationSchema = new mongoose.Schema({
         type: Date
     }
 }, { _id: false });
-
+const paymentAccountDetailsSchema = new mongoose.Schema({
+    paymentMethod : {
+        type: String,
+        enum: ['GCash', 'BPI', 'BDO', 'VISA', 'PayMaya', 'ShopeePay']
+    },
+    accountName : String,
+    accountNumber : {
+        type: Number,
+        min: 4,
+        max: 24
+    }
+})
 const locationSchema = new mongoose.Schema({
     address: {
         type: String
@@ -103,6 +114,9 @@ const userSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: `Rental`
     }],
+    paymentAccountDetails: [{
+        type: paymentAccountDetailsSchema
+    }],
     phoneNumber: {
         type: String
     },
@@ -126,6 +140,9 @@ const userSchema = new mongoose.Schema({
 }, {
     timestamps: { createdAt: true, updatedAt: false }
 });
+
+
+
 
 // DisplayName is a combination of firstName and lastName
 userSchema.virtual(`displayName`).get(function () {

@@ -88,7 +88,10 @@ app.get('/rental-terms', pageController.getRentalTerms);
 
 // Payment
 app.get('/payment/options', paymentController.getPaymentOptions);
+app.get('/payment/options/:itemId', paymentController.getPaymentOptions);
 app.get('/payment/payment', paymentController.getPaymentPayment);
+app.get('/payment/payment/:itemId', paymentController.getPaymentPayment);
+app.post('/payment/payment/:itemId', paymentController.submitPaymentRequest);
 app.get('/payment/terms', paymentController.getPaymentTerms);
 
 // Rental actions
