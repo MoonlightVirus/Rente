@@ -333,15 +333,6 @@ const marketplaceController = {
                 .sort({ createdAt: -1 })
                 .lean();
 
-            const reviews = reviewDocs.map((r) => ({
-                reviewerName: displayName(r.reviewer),
-                verified: Boolean(r.reviewer
-                    && r.reviewer.verificationDetails
-                    && r.reviewer.verificationDetails.status === `verified`),
-                timeAgo: timeAgo(r.createdAt),
-                reviewText: r.reviewText
-            }));
-
             res.render(`marketplace/item-details`, {
                 item: {
                     id: String(item._id),
@@ -361,7 +352,7 @@ const marketplaceController = {
                     listedOn: formatDate(item.createdAt),
                     startDate: dateInputValue(0),
                     returnDate: dateInputValue(1),
-                    reviewCount: reviews.length
+                    reviewCount: reviewDocs.length
                 },
                 lister: {
                     id: owner ? String(owner._id): null,
@@ -541,14 +532,6 @@ const marketplaceController = {
                 .sort({ createdAt: -1 })
                 .lean();
 
-            const reviews = reviewDocs.map((r) => ({
-                reviewerName: displayName(r.reviewer),
-                verified: Boolean(r.reviewer
-                    && r.reviewer.verificationDetails
-                    && r.reviewer.verificationDetails.status === `verified`),
-                timeAgo: timeAgo(r.createdAt),
-                reviewText: r.reviewText
-            }));
 
             res.render(`marketplace/item-details-rentalterms`, {
                 item: {
@@ -569,7 +552,7 @@ const marketplaceController = {
                     listedOn: formatDate(item.createdAt),
                     startDate: dateInputValue(0),
                     returnDate: dateInputValue(1),
-                    reviewCount: reviews.length
+                    reviewCount: reviewDocs.length
                 },
                 lister: {
                     name: displayName(owner),
