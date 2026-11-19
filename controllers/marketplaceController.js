@@ -110,6 +110,7 @@ const marketplaceController = {
                     listingType: item.listingType,
                     category: item.category,
                     ownerName: displayName(item.owner),
+                    ownerId: item.owner ? String(item.owner._id || item.owner) : null,
                     verified: Boolean(item.owner
                         && item.owner.verificationDetails
                         && item.owner.verificationDetails.status === `verified`),
@@ -268,7 +269,7 @@ const marketplaceController = {
             if (!user) {
                 return res.redirect(`/signup`);
             }
-                
+
             const files = req.files && req.files.length ? req.files : (req.file ? [req.file] : []);
 
 
@@ -347,6 +348,7 @@ const marketplaceController = {
                     returnDate: dateInputValue(1)
                 },
                 lister: {
+                    id: owner ? String(owner._id): null,
                     name: displayName(owner),
                     username: owner && owner.username ? owner.username : ``,
                     avatar: avatar(owner),

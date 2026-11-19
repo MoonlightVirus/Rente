@@ -12,4 +12,15 @@ $(document).ready(function () {
       $(this).attr('id', 'active-category');
     }
   });
+
+
+  // Clicking a lister name navigates to their profile without breaking the item link
+  $(document).on('click', '.lister-link', function (event) {
+    event.stopPropagation();
+    var href = $(this).data('href');
+    if (href) {
+      window.location.href = href;
+    }
+  });
+  
 });
