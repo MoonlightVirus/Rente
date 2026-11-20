@@ -228,6 +228,7 @@
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
+    max-width: 19vw;
     width: 100%;
     height: 100%;
     padding: 0.8em;
@@ -342,6 +343,7 @@
     align-items: flex-start;
     gap: 1.5em;
     width: 100%;
+    max-width: 98vw;
     overflow-x: hidden;
 }
 
