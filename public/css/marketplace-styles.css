@@ -216,12 +216,11 @@
 
 #all-item-tiles{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16vw, 18vw));
-    justify-content: start;
+    grid-template-columns: repeat(auto-fill, minmax(16vw, 1fr));
     gap: 1em;
     width: 100%;
     padding: 1em;
-    overflow: hidden;
+    box-sizing: border-box;
 }
 
 .item-tile{
