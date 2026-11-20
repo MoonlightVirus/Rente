@@ -212,24 +212,29 @@ const profileController = {
     },
 
     getListerProfile: async function (req, res) {
-        const user = await getUser(req);
 
-        if (!user) {
-            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+        let userId = null;
+        let user = null;
+
+        if (req.params && req.params.id) {
+            userId = req.params.id;
+        } else {
+            userId = null;
         }
 
-        const rental = await Rental.findById(req.params.id)
-            .populate('renter')
-            .populate('lister')
-            .populate('item')
+        if (userId) {
+            user = await User.findById(userId);
+        } else {
+            user = null;
+        }
+
+        if (!user) {
+            return res.status(404).send('Lister not found');
+        }
+
+        const listings = await Item.find({ owner: user._id, status: { $in: ['active', 'Available'] } })
+            .sort({ createdAt: -1 })
             .lean();
-
-
-        const listings = user
-            ? await Item.find({ owner: user._id, status: { $in: ['active', 'Available'] } })
-                  .sort({ createdAt: -1 })
-                  .lean()
-            : [];
 
         res.render('profile/lister-profile', {
             user: user,
