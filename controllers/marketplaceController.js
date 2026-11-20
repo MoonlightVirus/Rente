@@ -95,9 +95,9 @@ const marketplaceController = {
                 user = null; 
             }
             
-            // if (!user) {
-            //     return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            // }
+            if (!user) {
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+            }
 
             const filter = { status: `Available` };
 

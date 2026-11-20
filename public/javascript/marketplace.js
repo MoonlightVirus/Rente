@@ -19,17 +19,6 @@ $(document).ready(function () {
     });
   }
 
-  // const queryCategory = new URLSearchParams(window.location.search).get('category');
-
-  // $('#categories-div li > a').removeAttr('id');
-
-  // $('#categories-div li > a').each(function () {
-  //   const hrefCategory = new URL(this.href).searchParams.get('category');
-  //   if (hrefCategory === queryCategory) {
-  //     $(this).attr('id', 'active-category');
-  //   }
-  // });
-
 
   // Clicking a lister name navigates to their profile without breaking the item link
   $(document).on('click', '.lister-link', function (event) {
