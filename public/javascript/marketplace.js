@@ -1,6 +1,5 @@
-//jquery for highlighting selected category
-
 $(document).ready(function () {
+  //highlighting selected category
   const params = new URLSearchParams(window.location.search);
   const current = params.get('category');
 
@@ -22,6 +21,11 @@ $(document).ready(function () {
     if (href) {
       window.location.href = href;
     }
+  });
+
+ // Changes URL based on individual filter
+  $('#item-filter > select').change(function(){
+    window.location.href = $(this).val();
   });
   
 });

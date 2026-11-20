@@ -72,6 +72,18 @@ function toRequestDetail(request) {
     };
 }
 
+function getItemSort(sort) {
+    if(sort === 'ascending'){
+        return {dailyRate: 1}
+    }
+    else if(sort === 'descending'){
+        return {dailyRate: -1}
+    }
+    
+    return {createdAt: -1}
+    
+}
+
 const marketplaceController = {
     getMarketplace: async function (req, res) {
         try {
@@ -105,13 +117,21 @@ const marketplaceController = {
                 filter.location = req.query.location;
             }
 
+            if(req.query.rent_type){
+                filter.listingType = req.query.rent_type;
+            }
 
+            var sort = 'undefined';
+
+            if(req.query.price){
+                sort = req.query.price.toString();
+            }
 
             const items = await Item.find(filter)
                 .populate(`owner`)
-                .sort({ createdAt: -1 })
+                .sort(getItemSort(sort))
                 .lean();
-            
+
             const itemIds = items.map((item) => item._id);
 
             const counts = await Review.aggregate([

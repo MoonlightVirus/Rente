@@ -179,6 +179,7 @@
 
 #item-filter{
     margin-bottom: 0.5rem;
+    padding-left: 1em;
     display: flex;
     justify-content: flex-start;
 }

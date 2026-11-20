@@ -38,7 +38,7 @@
   
         <div id="items-div">
             <div id="item-filter">
-                <select onChange="window.location.href=this.value">
+                <select>
                     <option value="/marketplace">Location</option>
                     <option value="/marketplace?location=Laguna">Laguna</option>
                     <option value="/marketplace?location=Taft">Taft</option>
@@ -51,18 +51,15 @@
                     <option>5 Stars</option>
                 </select>
                 <select>
-                    <option>Price</option>
-                    <option>&lt; Php 100</option>
-                    <option>Php 100-500</option>
-                    <option>Php 500-1000</option>
-                    <option>&gt; Php 1000 </option>
+                    <option value="/marketplace">Price</option>
+                    <option value="/marketplace?price=ascending">Low to High</option>
+                    <option value="/marketplace?price=descending">High to Low</option>
                 </select>
                 <select>
-                    <option>Rent Type</option>
-                    <option>Rent Only</option>
-                    <option>Try-Before-Buy</option>
+                    <option value="/marketplace">Rent Type</option>
+                    <option value="/marketplace?rent_type=Rent Only">Rent Only</option>
+                    <option value="/marketplace?rent_type=Try-Before-Buy">Try-Before-Buy</option>
                 </select>
-                <button type="submit" id="apply-filter">Apply Filters</button>
             </div>
 
             <div id="all-item-tiles">
