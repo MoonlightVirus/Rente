@@ -92,13 +92,17 @@
                             <div class="item-category">{{category}}</div>
                             <div class="item-rating">
                                 <div class="star-rating">
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-star"></span>
-                                    <span class="iconOrange" id="icon-halfstar"></span>
-                                    <span class="iconOrange" id="icon-outlinestar"></span>
+                                    {{#each avgRatingStars}}
+                                        {{#if full}}
+                                            <span class="iconOrange" id="icon-star"></span>
+                                        {{else}}{{#if half}}
+                                            <span class="iconOrange" id="icon-halfStar"></span>
+                                        {{else}}
+                                            <span class="iconOrange" id="icon-outlinestar"></span>
+                                        {{/if}}{{/if}}
+                                    {{/each}}
                                 </div>
-                                <p class="num-of-reviews">&lpar;{{reviewCount}}&rpar;</p>
+                                <p class="num-of-reviews">{{avgRating}} &lpar;{{reviewCount}}&rpar;</p>
                             </div>
                         </div>
                     </a>

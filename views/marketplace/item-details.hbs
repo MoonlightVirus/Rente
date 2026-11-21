@@ -38,7 +38,18 @@
                         <p>{{item.location}}</p>
                     </div>
                     <div id="item-rating">
-                        <p id="num-of-reviews">&lpar;{{item.reviewCount}} reviews&rpar;</p>
+                        <div class="star-rating">
+                            {{#each item.avgRatingStars}}
+                                {{#if full}}
+                                    <span class="iconOrange" id="icon-star"></span>
+                                {{else}}{{#if half}}
+                                    <span class="iconOrange" id="icon-halfStar"></span>
+                                {{else}}
+                                    <span class="iconOrange" id="icon-outlinestar"></span>
+                                {{/if}}{{/if}}
+                            {{/each}}
+                        </div>
+                        <p id="num-of-reviews">{{item.averageRating}} &lpar;{{item.reviewCount}}&rpar;</p>
                     </div>
                 </div>
             </div>
@@ -88,9 +99,9 @@
                 <a class="nav-button" href="/item-details-rentalterms/{{item.id}}">Rental Terms</a>
             </div>
             <div id="item-more-info-content">
-                <p>{{item.description}}</p>
                 <h2>Item details</h2>
                 <p>{{item.condition}} &middot; {{item.category}} &middot; Listed {{item.listedOn}}</p>
+                <p>{{item.description}}</p>
             </div>
         </div>
 
@@ -110,7 +121,7 @@
         </div>
     </main>
 
-    <script src="/javascript/item-details.js" type="text/javascript"></script>
+   
 
     {{> footer}}
 

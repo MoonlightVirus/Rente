@@ -353,6 +353,7 @@
     display: inline-flex;
     align-items: center;
     height: 1rem;
+    margin-bottom: 7px;
 }
 
 #item-rating .iconOrange {

@@ -134,15 +134,23 @@ const marketplaceController = {
 
             const itemIds = items.map((item) => item._id);
 
-            const counts = await Review.aggregate([
+            const reviewCounts = await Review.aggregate([
                 { $match: { item: { $in: itemIds } } },
                 { $group: { _id: `$item`, count: { $sum: 1 } } }
             ]);
 
             const reviewCountByItem = new Map(
-                counts.map((c) => [String(c._id), c.count])
+                reviewCounts.map((c) => [String(c._id), c.count])
             );
 
+            const avgRating = await Review.aggregate([
+                { $match: { item: { $in: itemIds } } },
+                { $group: { _id: `$item`, average: { $avg: '$rating' } } }
+            ]);
+
+            const avgRatingByItem = new Map(
+                avgRating.map((a) => [String(a._id), a.average]),
+            );
 
             res.render(`marketplace/marketplace`, {
                 listings: items.map((item) => ({
@@ -158,6 +166,12 @@ const marketplaceController = {
                     verified: Boolean(item.owner
                         && item.owner.verificationDetails
                         && item.owner.verificationDetails.status === `verified`),
+                    avgRating: avgRatingByItem.get(String(item._id))?.toFixed(2),
+                    avgRatingStars: [1, 2, 3, 4, 5].map((n) => ({
+                                    full:  avgRatingByItem.get(String(item._id)) >= n,
+                                    half:  avgRatingByItem.get(String(item._id)) >= n - 0.5 && avgRatingByItem.get(String(item._id)) < n,
+                                    empty: avgRatingByItem.get(String(item._id)) < n - 0.5,
+                                })),
                     reviewCount: reviewCountByItem.get(String(item._id)) || 0
                 })),
                 searchQuery: req.query.search || ``
@@ -381,6 +395,9 @@ const marketplaceController = {
                 .sort({ createdAt: -1 })
                 .lean();
 
+            const reviewCount = reviewDocs.length;
+            const avgRating = reviewDocs.reduce((sum, r) => sum + (r.rating || 0), 0) / reviewCount;
+        
             res.render(`marketplace/item-details`, {
                 item: {
                     id: String(item._id),
@@ -400,7 +417,13 @@ const marketplaceController = {
                     listedOn: formatDate(item.createdAt),
                     startDate: dateInputValue(0),
                     returnDate: dateInputValue(1),
-                    reviewCount: reviewDocs.length
+                    avgRatingStars: [1, 2, 3, 4, 5].map((n) => ({
+                                    full:  avgRating >= n,
+                                    half:  avgRating >= n - 0.5 && avgRating < n,
+                                    empty: avgRating < n - 0.5,
+                                })),
+                    averageRating: avgRating ? avgRating.toFixed(2) : 0,
+                    reviewCount: reviewCount
                 },
                 lister: {
                     id: owner ? String(owner._id): null,
@@ -467,6 +490,9 @@ const marketplaceController = {
                 .sort({ createdAt: -1 })
                 .lean();
 
+            const reviewCount = reviewDocs.length;
+            const avgRating = reviewDocs.reduce((sum, r) => sum + (r.rating || 0), 0) / reviewCount;
+
             const reviews = reviewDocs.map((r) => ({
                 reviewerName: displayName(r.reviewer),
                 verified: Boolean(r.reviewer
@@ -496,7 +522,13 @@ const marketplaceController = {
                     listedOn: formatDate(item.createdAt),
                     startDate: dateInputValue(0),
                     returnDate: dateInputValue(1),
-                    reviewCount: reviews.length
+                    avgRatingStars: [1, 2, 3, 4, 5].map((n) => ({
+                                    full:  avgRating >= n,
+                                    half:  avgRating >= n - 0.5 && avgRating < n,
+                                    empty: avgRating < n - 0.5,
+                                })),
+                    averageRating: avgRating ? avgRating.toFixed(2) : 0,
+                    reviewCount: reviewCount
                 },
                 lister: {
                     id: owner ? String(owner._id) : null,
@@ -580,6 +612,8 @@ const marketplaceController = {
                 .sort({ createdAt: -1 })
                 .lean();
 
+            const reviewCount = reviewDocs.length;
+            const avgRating = reviewDocs.reduce((sum, r) => sum + (r.rating || 0), 0) / reviewCount;
 
             res.render(`marketplace/item-details-rentalterms`, {
                 item: {
@@ -600,7 +634,13 @@ const marketplaceController = {
                     listedOn: formatDate(item.createdAt),
                     startDate: dateInputValue(0),
                     returnDate: dateInputValue(1),
-                    reviewCount: reviewDocs.length
+                    avgRatingStars: [1, 2, 3, 4, 5].map((n) => ({
+                                    full:  avgRating >= n,
+                                    half:  avgRating >= n - 0.5 && avgRating < n,
+                                    empty: avgRating < n - 0.5,
+                                })),
+                    averageRating: avgRating ? avgRating.toFixed(2) : 0,
+                    reviewCount: reviewCount
                 },
                 lister: {
                     name: displayName(owner),
