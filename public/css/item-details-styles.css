@@ -395,7 +395,7 @@
     scale: 0.18;
 }
 
-#item-more-info-content {
+#item-more-info-content, #item-more-info-content-terms {
     display: flex;
     align-items: flex-start;
     flex-direction: column;
