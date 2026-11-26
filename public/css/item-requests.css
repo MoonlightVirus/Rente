@@ -628,8 +628,37 @@
     transition: opacity 0.15s ease;
 }
 
+#cancel-edit-btn {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capt);
+    font-weight: var(--fweight-sub);
+    background-color: var(--bg);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+    padding: 0.7em 1.5em;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
 .submit-offer-btn:hover {
     opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+#edit-post-btn {
+    width: fit-content;
+    height: fit-content;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--capt);
+    font-weight: var(--fweight-sub);
+    background-color: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 40px;
+    padding: 0.7em 1.5em;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
 }
 
 /* --- expanded post stuff --- */
@@ -645,7 +674,6 @@
 }
 
 .close-request-form {
-    margin-top: 1rem;
     display: flex;
     justify-content: flex-end;
 }
@@ -685,6 +713,15 @@
     border-color: var(--primary);
 }
 
+.extra-footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1em;
+    }
+
+
 /* --- category sidebar links --- */
 #categories-div ul {
     list-style: none;
@@ -701,7 +738,6 @@
     padding: 0.4em 0.8em;
     border-radius: 8px;
     text-decoration: none;
-    
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
     font-size: var(--capt);
     transition: background-color 0.15s ease, color 0.15s ease;

@@ -51,6 +51,8 @@ app.get('/marketplace', marketplaceController.getMarketplace);
 app.get('/item-requests', marketplaceController.getItemRequests);
 app.post('/item-requests', upload.single('imageFile'), marketplaceController.postItemRequest);
 app.get('/item-requests/:id', marketplaceController.getRequestPost);
+app.get('/item-requests/:id/edit', marketplaceController.getEditRequest);
+app.post('/item-requests/:id/edit', marketplaceController.updateRequest);
 app.post('/item-requests/:id/comments', marketplaceController.postRequestComment);
 app.post('/item-requests/:id/close', marketplaceController.closeRequest);
 

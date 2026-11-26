@@ -6,6 +6,21 @@
 
 $(document).ready(function(){
 
+    // Toggle inline edit mode on the expanded request post
+    $(document).on('click', '#edit-post-btn', function () {
+        $('#request-display').hide();
+        $('#edit-post-btn').hide();
+        $('.close-request-form').hide();
+        $('#edit-request-form').show();
+    });
+
+    $(document).on('click', '#cancel-edit-btn', function () {
+        $('#edit-request-form').hide();
+        $('#edit-post-btn').show();
+        $('.close-request-form').show();
+        $('#request-display').show();
+    });
+
     $(document).on('change', '#post-attach-pic', function(event){
         var file = event.target.files && event.target.files[0];
 

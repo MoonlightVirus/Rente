@@ -264,6 +264,7 @@ const marketplaceController = {
             res.render(`marketplace/sample-expanded-post`, {
                 request: toRequestDetail(request),
                 canClose: Boolean(user && String(request.requester._id) === String(user._id)),
+                canEdit: Boolean(user && String(request.requester._id) === String(user._id)),
                 isClosed: request.status === `closed`
             });
         } catch (err) {
@@ -289,6 +290,74 @@ const marketplaceController = {
         } catch (err) {
             console.error(`closeRequest:`, err);
             res.status(500).send(`Error closing request`);
+        }
+    },
+
+    // GET /item-requests/:id/edit - edit a request (requester only)
+    getEditRequest: async function (req, res) {
+        try {
+            const request = await ItemRequest.findById(req.params.id)
+                .populate(`requester`)
+                .populate(`comments.author`)
+                .lean();
+
+            if (!request) {
+                return res.status(404).send(`Request not found`);
+            }
+
+            const user = await getCurrentUser(req);
+            if (!user) {
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+            }
+
+            if (String(request.requester._id) !== String(user._id)) {
+                return res.redirect('/item-requests/' + req.params.id);
+            }
+
+            res.render(`marketplace/sample-expanded-post`, {
+                request: toRequestDetail(request),
+                canClose: true,
+                canEdit: true,
+                isClosed: request.status === `closed`,
+                editMode: true
+            });
+        } catch (err) {
+            console.error(`getEditRequest:`, err);
+            res.status(500).send(`Error loading request`);
+        }
+    },
+
+    // POST /item-requests/:id/edit - update a request (requester only)
+    updateRequest: async function (req, res) {
+        try {
+            const request = await ItemRequest.findById(req.params.id);
+
+            if (!request) {
+                return res.status(404).send(`Request not found`);
+            }
+
+            const user = await getCurrentUser(req);
+            if (!user) {
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+            }
+
+            if (String(request.requester) !== String(user._id)) {
+                return res.redirect('/item-requests/' + req.params.id);
+            }
+
+            if (req.body.title) request.title = req.body.title;
+            if (req.body.description !== undefined) request.description = req.body.description;
+            if (req.body.category) request.category = req.body.category;
+
+            if (req.file) {
+                request.image = imageDataUri(req.file);
+            }
+
+            await request.save();
+            res.redirect('/item-requests/' + req.params.id);
+        } catch (err) {
+            console.error(`updateRequest:`, err);
+            res.status(500).send(`Error updating request`);
         }
     },
 

@@ -590,3 +590,20 @@
     opacity: 0.9;
     transform: translateY(-1px);
 }
+
+#rent-btn {
+    min-width: 80%;
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    margin-top: 0.5rem;
+    align-self: center;
+    background-color: var(--primary);
+    border: solid 1px var(--stroke);
+    box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.25);
+    border-radius: 0.7em;
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 1.1rem;
+    color: #FEFEFE;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}

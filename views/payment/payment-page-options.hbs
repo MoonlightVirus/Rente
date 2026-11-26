@@ -15,7 +15,8 @@
         var startDate = "{{ date.start }}";
         var returnDate = "{{ date.return }}";
     </script>
-    {{> header-payment-partial}}
+    
+    {{> headerPayment}}
 
     <form id="payment-options-form" action="/payment/options/{{itemId}}" method="POST">
         <input type="hidden" name="itemId" value="{{itemId}}">
