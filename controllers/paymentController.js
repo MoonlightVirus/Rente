@@ -54,11 +54,13 @@ const paymentController = {
                     .lean();
             }
 
+            const checkout = req.session.checkout;
+            const hasMatchingCheckout = checkout && String(checkout.itemId) === String(itemId);
             const minDate = dateInputValue(0);
             let startDate;
             let returnDate;
 
-            if (item && req.session.checkout) {
+            if (item && hasMatchingCheckout) {
                 startDate = req.session.checkout.startDate;
                 returnDate = req.session.checkout.returnDate;
             } else {
