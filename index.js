@@ -42,7 +42,7 @@ hbs.registerHelper('equality-stuff', equalityHelper);
 hbs.registerHelper('equalityStuff', equalityHelper);
 
 // Register additional header/footer partials used by some pages
-hbs.registerPartial('header-payment', fs.readFileSync(__dirname + '/views/payment/header-payment.hbs', 'utf8'));
+hbs.registerPartial('header-payment-partial', fs.readFileSync(__dirname + '/views/payment/header-payment-partial.hbs', 'utf8'));
 hbs.registerPartial('reusable-footer', fs.readFileSync(__dirname + '/views/footerPages/reusable-footer.hbs', 'utf8'));
 
 dotenv.config();
