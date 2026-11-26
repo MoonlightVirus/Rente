@@ -5,16 +5,17 @@
 const User = require(`../models/UserModel.js`);
 const Item = require(`../models/ItemModel.js`);
 const ItemRequest = require(`../models/ItemRequestModel.js`);
+const Review = require(`../models/ReviewModel.js`);
 const { displayName, avatar, timeAgo, formatDate } = require(`./viewHelpers.js`);
 
 async function getCurrentUser(req) {
     if (req.session && req.session.userId) {
         return await User.findById(req.session.userId);
     }
-    return await User.findOne().sort({ createdAt: -1 });
+    return null;
 }
 
-// helper function to return converted image bytes to data URI for mongodb
+// helper function to return converted image bytes to data URI for storing it in mongodb
 function imageDataUri(file) {
     if (!file || !file.buffer) {
         return ``;
@@ -71,9 +72,32 @@ function toRequestDetail(request) {
     };
 }
 
+function getItemSort(sort) {
+    if(sort === 'ascending'){
+        return {dailyRate: 1}
+    }
+    else if(sort === 'descending'){
+        return {dailyRate: -1}
+    }
+    
+    return {createdAt: -1}
+    
+}
+
 const marketplaceController = {
     getMarketplace: async function (req, res) {
         try {
+            let user = null;
+            
+            if (req.session && req.session.userId) {
+                user = await User.findById(req.session.userId);
+            } else {
+                user = null; 
+            }
+            
+            if (!user) {
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+            }
 
             const filter = { status: `Available` };
 
@@ -93,12 +117,40 @@ const marketplaceController = {
                 filter.location = req.query.location;
             }
 
+            if(req.query.rent_type){
+                filter.listingType = req.query.rent_type;
+            }
 
+            var sort = 'undefined';
+
+            if(req.query.price){
+                sort = req.query.price.toString();
+            }
 
             const items = await Item.find(filter)
                 .populate(`owner`)
-                .sort({ createdAt: -1 })
+                .sort(getItemSort(sort))
                 .lean();
+
+            const itemIds = items.map((item) => item._id);
+
+            const reviewCounts = await Review.aggregate([
+                { $match: { item: { $in: itemIds } } },
+                { $group: { _id: `$item`, count: { $sum: 1 } } }
+            ]);
+
+            const reviewCountByItem = new Map(
+                reviewCounts.map((c) => [String(c._id), c.count])
+            );
+
+            const avgRating = await Review.aggregate([
+                { $match: { item: { $in: itemIds } } },
+                { $group: { _id: `$item`, average: { $avg: '$rating' } } }
+            ]);
+
+            const avgRatingByItem = new Map(
+                avgRating.map((a) => [String(a._id), a.average]),
+            );
 
             res.render(`marketplace/marketplace`, {
                 listings: items.map((item) => ({
@@ -110,10 +162,17 @@ const marketplaceController = {
                     listingType: item.listingType,
                     category: item.category,
                     ownerName: displayName(item.owner),
+                    ownerId: item.owner ? String(item.owner._id || item.owner) : null,
                     verified: Boolean(item.owner
                         && item.owner.verificationDetails
                         && item.owner.verificationDetails.status === `verified`),
-                    reviewCount: (item.owner && item.owner.reviewCount) || 0,
+                    avgRating: avgRatingByItem.get(String(item._id))?.toFixed(2),
+                    avgRatingStars: [1, 2, 3, 4, 5].map((n) => ({
+                                    full:  avgRatingByItem.get(String(item._id)) >= n,
+                                    half:  avgRatingByItem.get(String(item._id)) >= n - 0.5 && avgRatingByItem.get(String(item._id)) < n,
+                                    empty: avgRatingByItem.get(String(item._id)) < n - 0.5,
+                                })),
+                    reviewCount: reviewCountByItem.get(String(item._id)) || 0
                 })),
                 searchQuery: req.query.search || ``
             });
@@ -162,8 +221,9 @@ const marketplaceController = {
             const user = await getCurrentUser(req);
 
             if (!user) {
-                return res.redirect(`/signup`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
+
             let image = req.body.image || ``;
             if (req.file) {
                 image = imageDataUri(req.file);
@@ -197,6 +257,10 @@ const marketplaceController = {
 
             const user = await getCurrentUser(req);
 
+            if (!user) {
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+            }
+
             res.render(`marketplace/sample-expanded-post`, {
                 request: toRequestDetail(request),
                 canClose: Boolean(user && String(request.requester._id) === String(user._id)),
@@ -213,7 +277,7 @@ const marketplaceController = {
         try {
             const user = await getCurrentUser(req);
             if (!user) {
-                return res.redirect(`/signup`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
 
             await ItemRequest.updateOne(
@@ -241,7 +305,7 @@ const marketplaceController = {
 
             const user = await getCurrentUser(req);
             if (!user) {
-                return res.redirect(`/signup`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
 
             await ItemRequest.updateOne(
@@ -266,9 +330,9 @@ const marketplaceController = {
             const user = await getCurrentUser(req);
 
             if (!user) {
-                return res.redirect(`/signup`);
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
-                
+
             const files = req.files && req.files.length ? req.files : (req.file ? [req.file] : []);
 
 
@@ -324,8 +388,28 @@ const marketplaceController = {
                 return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
             }
 
+            const user = await getCurrentUser(req);
+
             const owner = item.owner;
 
+            const reviewDocs = await Review.find({ item: item._id })
+                .populate(`reviewer`)
+                .sort({ createdAt: -1 })
+                .lean();
+
+            const reviewCount = reviewDocs.length;
+            const avgRating = reviewDocs.reduce((sum, r) => sum + (r.rating || 0), 0) / reviewCount;
+
+            const reviews = reviewDocs.map((r) => ({
+                reviewerName: displayName(r.reviewer),
+                verified: Boolean(r.reviewer
+                    && r.reviewer.verificationDetails
+                    && r.reviewer.verificationDetails.status === `verified`),
+                timeAgo: timeAgo(r.createdAt),
+                reviewText: r.reviewText,
+                stars: [1, 2, 3, 4, 5].map((n) => ({ filled: n <= r.rating }))
+            }));
+        
             res.render(`marketplace/item-details`, {
                 item: {
                     id: String(item._id),
@@ -344,9 +428,17 @@ const marketplaceController = {
                     maxDays: item.maxDays || 30,
                     listedOn: formatDate(item.createdAt),
                     startDate: dateInputValue(0),
-                    returnDate: dateInputValue(1)
+                    returnDate: dateInputValue(1),
+                    avgRatingStars: [1, 2, 3, 4, 5].map((n) => ({
+                                    full:  avgRating >= n,
+                                    half:  avgRating >= n - 0.5 && avgRating < n,
+                                    empty: avgRating < n - 0.5,
+                                })),
+                    averageRating: avgRating ? avgRating.toFixed(2) : 0,
+                    reviewCount: reviewCount
                 },
                 lister: {
+                    id: owner ? String(owner._id): null,
                     name: displayName(owner),
                     username: owner && owner.username ? owner.username : ``,
                     avatar: avatar(owner),
@@ -354,7 +446,14 @@ const marketplaceController = {
                         && owner.verificationDetails
                         && owner.verificationDetails.status === `verified`),
                     reviewCount: owner ? owner.reviewCount || 0 : 0
-                }
+                },
+                currentUser: {
+                    name: displayName(user),
+                    verified: Boolean(user
+                        && user.verificationDetails
+                        && user.verificationDetails.status === `verified`)
+                },
+                reviews: reviews
             });
         } catch (err) {
             if (err && err.name === `CastError`) {
@@ -385,120 +484,43 @@ const marketplaceController = {
         }
     },
 
-    getItemDetailsReviews: async function (req, res) {
+    postItemReview: async function (req, res) {
         try {
-            const byId = Boolean(req.params.id);
-            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `Available` })
-                .populate(`owner`)
-                .lean();
-
-            if (!byId) {
-                query = query.sort({ createdAt: -1 });
+            const user = await getCurrentUser(req);
+            if (!user) {
+                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
             }
 
-            const item = await query;
-
+            const item = await Item.findById(req.params.id);
             if (!item) {
-                return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
+                return res.status(404).send(`Item not found`);
             }
 
-            const owner = item.owner;
+            const rating = Number(req.body.rating);
+            if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+                return res.status(400).send(`Invalid rating`);
+            }
 
-            res.render('marketplace/item-details-reviews', {
-                item: {
-                    id: String(item._id),
-                    title: item.title,
-                    description: item.description || `No description provided.`,
-                    image: item.image,
-                    category: item.category,
-                    condition: item.condition,
-                    listingType: item.listingType,
-                    isTryBeforeBuy: item.listingType === `Try-Before-Buy`,
-                    location: item.location || `—`,
-                    rules: item.rules || ``,
-                    dailyRate: Number(item.dailyRate || 0).toLocaleString(`en-PH`),
-                    deposit: Number(item.deposit || 0).toLocaleString(`en-PH`),
-                    minDays: item.minDays || 1,
-                    maxDays: item.maxDays || 30,
-                    listedOn: formatDate(item.createdAt),
-                    startDate: dateInputValue(0),
-                    returnDate: dateInputValue(1)
-                },
-                lister: {
-                    name: displayName(owner),
-                    username: owner && owner.username ? owner.username : ``,
-                    avatar: avatar(owner),
-                    verified: Boolean(owner
-                        && owner.verificationDetails
-                        && owner.verificationDetails.status === `verified`),
-                    reviewCount: owner ? owner.reviewCount || 0 : 0
-                }
+            await Review.create({
+                item: item._id,
+                reviewer: user._id,
+                reviewText: req.body.reviewText,
+                rating: rating
             });
+
+            res.redirect(`/item-details/${item._id}#reviews`);
         } catch (err) {
-            if (err && err.name === `CastError`) {
-                return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
-            }
-            console.error(`getItemDetails:`, err);
-            res.status(500).send(`Error loading item details`);
+            console.error(`postItemReview:`, err);
+            res.status(500).send(`Error publishing review`);
         }
     },
 
-    getItemDetailsRentalTerms: async function (req, res) {
-        try {
-            const byId = Boolean(req.params.id);
-            let query = Item.findOne(byId ? { _id: req.params.id } : { status: `Available` })
-                .populate(`owner`)
-                .lean();
+    getItemDetailsReviews: async function (req, res){
+        res.redirect('/item-details/' + req.params.id + '#reviews');
+    },
 
-            if (!byId) {
-                query = query.sort({ createdAt: -1 });
-            }
-
-            const item = await query;
-
-            if (!item) {
-                return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
-            }
-
-            const owner = item.owner;
-
-            res.render(`marketplace/item-details-rentalterms`, {
-                item: {
-                    id: String(item._id),
-                    title: item.title,
-                    description: item.description || `No description provided.`,
-                    image: item.image,
-                    category: item.category,
-                    condition: item.condition,
-                    listingType: item.listingType,
-                    isTryBeforeBuy: item.listingType === `Try-Before-Buy`,
-                    location: item.location || `—`,
-                    rules: item.rules || ``,
-                    dailyRate: Number(item.dailyRate || 0).toLocaleString(`en-PH`),
-                    deposit: Number(item.deposit || 0).toLocaleString(`en-PH`),
-                    minDays: item.minDays || 1,
-                    maxDays: item.maxDays || 30,
-                    listedOn: formatDate(item.createdAt),
-                    startDate: dateInputValue(0),
-                    returnDate: dateInputValue(1)
-                },
-                lister: {
-                    name: displayName(owner),
-                    username: owner && owner.username ? owner.username : ``,
-                    avatar: avatar(owner),
-                    verified: Boolean(owner
-                        && owner.verificationDetails
-                        && owner.verificationDetails.status === `verified`),
-                    reviewCount: owner ? owner.reviewCount || 0 : 0
-                }
-            });
-        } catch (err) {
-            if (err && err.name === `CastError`) {
-                return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
-            }
-            console.error(`getItemDetails:`, err);
-            res.status(500).send(`Error loading item details`);
-        }
+    getItemDetailsRentalTerms: async function (req, res){
+        res.redirect('/item-details/' + req.params.id + '#rentalterms');
     }
 };
 

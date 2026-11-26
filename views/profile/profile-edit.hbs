@@ -18,7 +18,7 @@
         <div class="profile-info">
             <div class="profile-background">
                 <div class="profile-picture">
-                    <img src="../../../assets/images/profile-picture-placeholder.jpg" alt="Profile Picture">
+                    <img src="{{#if user.profilePic}}{{user.profilePic}}{{else}}../../../assets/images/profile-picture-placeholder.jpg{{/if}}" alt="Profile Picture">
                 </div>
             </div>
             <div class="nameContainer">
@@ -26,7 +26,9 @@
                 <div class="nameMain">
                     <div class="empty"></div>
                     <h2 class="profile-name">{{#if user}}{{user.displayName}}{{/if}}</h2>
+                    {{#if (equalityStuff user.verificationDetails.status "verified")}}
                     <div class="iconOrange" id="icon-verified"></div>
+                    {{/if}}
                 </div>
                 <p class="profile-username">@{{#if user}}{{user.username}}{{/if}}</p>
                 
@@ -62,13 +64,22 @@
                             {{#if user}}{{user.bio}}{{/if}}
                         </p>
                     </div>
+                {{#if (equalityStuff user.verificationDetails.status "verified")}}
                 <div class="verified-container">
                     <div class="iconOrange" id="icon-verified2"></div>
                     <div class="verified-info">
                         <h3 class="renter-label">Trusted Renter</h3>
                         <p class="verified-text">Renter with verified status and quality reviews</p>
-                    </div>
+                    </div>                    
                 </div>
+                {{else}}
+                <div class="verified-container">
+                    <div class="verified-info">
+                        <h3 class="renter-label">Unverified Renter</h3>
+                        <p class="verified-text">Renter has not been verified yet</p>
+                    </div>                    
+                </div>
+                {{/if}}
                 <div class="account-details">
                     Account Details
                     <div class="details-container">
@@ -91,7 +102,7 @@
                 <a class="nav-button" href="{{#if user}}/profile/listings/{{user._id}}{{else}}/profile/listings{{/if}}">Listings</a>
             </div>
 
-            <form class="edit-profile-form" action="/profile/edit" method="POST">
+            <form class="edit-profile-form" action="/profile/edit" method="POST" enctype="multipart/form-data">
                 <div class="edit-profile">
                     <h2 class="edit-profile-title">Edit Profile</h2>
                     
@@ -99,10 +110,10 @@
                         <div class="pfp-section">
                             <label class="input-label" for="upload-pfp-input">Profile Picture</label>
                             <div class="pfp-wrapper">
-                                <img class="pfp-img" src="../../../assets/images/profile-picture-placeholder.jpg" alt="Profile Picture">
+                                <img class="pfp-img" src="{{#if user.profilePic}}{{user.profilePic}}{{else}}../../../assets/images/profile-picture-placeholder.jpg{{/if}}" alt="Profile Picture">
                                 <label class="pfp-overlay" for="upload-pfp-input">
                                     <span class="iconWhite" id="icon-photo"></span>
-                                    <input class="upload-pfp" id="upload-pfp-input" type="file" accept="image/*">
+                                    <input class="upload-pfp" id="upload-pfp-input" name="profilePic" type="file" accept="image/*">
                                 </label>
                             </div>
                         </div>

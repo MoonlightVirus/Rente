@@ -20,6 +20,7 @@ const upload = multer({
         cb(null, file.mimetype.startsWith('image/'));
     }
 });
+
 // import controllers
 const controller = require('../controllers/controller.js');
 const signupController = require('../controllers/signupController.js');
@@ -58,13 +59,14 @@ app.get('/item-details', marketplaceController.getItemDetails);
 app.get('/item-details/:id', marketplaceController.getItemDetails);
 app.get('/sample-expanded-post', marketplaceController.getSampleExpandedPost);
 app.get('/item-details-reviews/:id', marketplaceController.getItemDetailsReviews);
+app.post('/item-details-reviews/:id', marketplaceController.postItemReview);
 app.get('/item-details-rentalterms/:id', marketplaceController.getItemDetailsRentalTerms);
 
 // Profile
 app.get('/profile/edit/:id', profileController.getProfileEdit);
-app.post('/profile/edit/:id', profileController.updateProfile);
+app.post('/profile/edit/:id', upload.single('profilePic'), profileController.updateProfile);
 app.get('/profile/edit', profileController.getProfileEdit);
-app.post('/profile/edit', profileController.updateProfile);
+app.post('/profile/edit', upload.single('profilePic'), profileController.updateProfile);
 app.get('/profile', profileController.getProfileEdit);
 app.get('/profile/listings/:id', profileController.getProfileListings);
 app.get('/rentals/:id/rate-renter', profileController.getRateRenter);
@@ -72,9 +74,12 @@ app.post('/rentals/:id/rate-renter', profileController.submitRenterRating);
 app.get('/profile/listings', profileController.getProfileListings);
 app.get('/profile/history/:id', profileController.getProfileHistory);
 app.get('/profile/history', profileController.getProfileHistory);
+app.get('/lister/:id', profileController.getListerProfile);
 
 // Settings
 app.get('/settings/account', settingsController.getAccountSettings);
+app.post('/settings/account/password', settingsController.changePassword);
+app.post('/settings/account/verify', upload.single('idFile'), settingsController.uploadId);
 app.get('/settings/privacy', settingsController.getPrivacySettings);
 app.get('/settings/notifications', settingsController.getNotificationSettings);
 app.get('/settings/help', settingsController.getHelpCenter);

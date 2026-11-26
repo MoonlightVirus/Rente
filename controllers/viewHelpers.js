@@ -36,10 +36,18 @@ function timeAgo(value) {
     return formatDate(value);
 }
 
+function fallbackLogin(req, res) {
+    if (!req.session || !req.session.userId) {
+        return res.redirect('/login?error=Unauthorized Access! Please Login First!');
+    }
+    return null;
+}
+
 module.exports = {
     PLACEHOLDER_AVATAR,
     displayName,
     avatar,
     formatDate,
-    timeAgo
+    timeAgo,
+    fallbackLogin
 };

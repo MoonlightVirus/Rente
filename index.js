@@ -27,12 +27,19 @@ app.set(`view engine`, `hbs`);
 // Register all partials 
 hbs.registerPartials(__dirname + '/views/partials');
 
-// Helper to format numbers to a fixed number of decimals
+// Helper to format numbers to a fixed number of dec
 hbs.registerHelper('toFixed', function (value, decimals) {
     const num = Number(value);
     if (isNaN(num)) return value;
     return num.toFixed(decimals || 1);
 });
+
+// Helper for equality checks in templates
+function equalityHelper(a, b) {
+    return a === b;
+}
+hbs.registerHelper('equality-stuff', equalityHelper);
+hbs.registerHelper('equalityStuff', equalityHelper);
 
 // Register additional header/footer partials used by some pages
 hbs.registerPartial('header-payment', fs.readFileSync(__dirname + '/views/payment/header-payment.hbs', 'utf8'));
