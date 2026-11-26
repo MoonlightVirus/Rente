@@ -25,7 +25,7 @@ const rentalController = {
             rental.status = `approved`;
             await rental.save();
 
-            await Item.updateOne({ _id: rental.item }, { status: `rented` });
+            await Item.updateOne({ _id: rental.item },{ status: `Rented` },{ runValidators: true });
 
             res.redirect(`/dashboard`);
         } catch (err) {
@@ -49,12 +49,13 @@ const rentalController = {
             }
 
             const rental = await Rental.findById(req.params.id);
-            if (!rental || String(rental.lister) !== String(user._id)) {
+            if (!rental||String(rental.lister) !== String(user._id)) {
                 return res.status(403).send(`Not allowed`);
             }
 
             rental.status = `returned`;
             await rental.save();
+            await Item.updateOne({_id: rental.item}, {status:`Returned`}, {runValidators: true});
 
             res.redirect(`/dashboard`);
         } catch (err) {
@@ -85,7 +86,7 @@ const rentalController = {
             rental.status = `completed`;
             await rental.save();
 
-            await Item.updateOne({ _id: rental.item }, { status: `active` });
+            await Item.updateOne({_id: rental.item},{status: `Available`},{runValidators: true});
 
             res.redirect(`/dashboard`);
         } catch (err) {

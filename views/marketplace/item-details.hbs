@@ -73,25 +73,12 @@
                 <p>Php {{item.deposit}}</p>
             </div>
 
-            <div class="price-div">
-                <p>Rental duration:</p>
-                <p>{{item.minDays}} to {{item.maxDays}} days</p>
-            </div>
+            <!-- Moved the start and end date to payments-->
 
-            <div id="item-rent-duration-div">
-                <h2>Select a Date:</h2>
-                <div class="label-input-div">
-                    <label for="rent-start-date">Start date</label>
-                    <input type="date" id="rent-start-date" name="rent-start-date" value="{{item.startDate}}" min="{{item.startDate}}">
-                </div>
-
-                <div class="label-input-div">
-                    <label for="rent-return-date">Return date</label>
-                    <input type="date" id="rent-return-date" name="rent-return-date" value="{{item.returnDate}}" min="{{item.returnDate}}">
-                </div>
-            </div>
-
-            <button id="rent-btn">Rent Now</button>
+            <form method = "GET" action="/payment/options/{{item.id}}">
+                <input type="hidden" name="itemID" value="{{item.id}}">
+                <button id="rent-btn">Rent Now</button>
+            </form>
         </div>
 
         <div id="item-more-info">

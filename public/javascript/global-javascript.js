@@ -28,7 +28,7 @@ $(document).ready(function() {
     $('.request-nav-btn').on('click', function(){
         window.location.replace("/item-requests");
     });
-
+    /*
     $('#rent-btn').on('click', function(){
         window.location.replace("/payment/options");
     });
@@ -47,7 +47,7 @@ $(document).ready(function() {
         window.location.replace('/item-details');
         alert('Successfully Paid! Kindly Contact the Lister for more details!');
     });
-
+    deprecate these, let the html or hbs handle it*/ 
 
     $('.toggle-password-btn').on('click', function() {
         var $btn = $(this);

@@ -45,8 +45,8 @@ hbs.registerHelper('isSelected', function (a, b) {
 });
 
 // Register additional header/footer partials used by some pages
-hbs.registerPartial('header-payment', fs.readFileSync(__dirname + '/views/payment/header-payment.hbs', 'utf8'));
-hbs.registerPartial('reusable-footer', fs.readFileSync(__dirname + '/views/footerPages/reusable-footer.hbs', 'utf8'));
+
+// Deprecated, not needed, Joax use the footer partial nalang hbs.registerPartial('reusable-footer', fs.readFileSync(__dirname + '/views/footerPages/reusable-footer.hbs', 'utf8'));
 
 dotenv.config();
 port = process.env.PORT;
