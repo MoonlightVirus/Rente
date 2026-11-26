@@ -19,7 +19,7 @@ const reviewSchema = new mongoose.Schema({
         default: ``
     },
     rating: {
-        type: Number,
+        type: mongoose.Schema.Types.Double,
         default: 0,
         min: 0,
         max: 5

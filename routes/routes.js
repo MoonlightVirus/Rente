@@ -32,6 +32,7 @@ const rentalController = require('../controllers/rentalController.js');
 const settingsController = require('../controllers/settingsController.js');
 const pageController = require('../controllers/pageController.js');
 
+// Index
 app.get('/', controller.getIndex);
 app.get('/login', controller.getLogin);
 app.get('/signup', signupController.getSignUp);
@@ -52,8 +53,10 @@ app.post('/item-requests', upload.single('imageFile'), marketplaceController.pos
 app.get('/item-requests/:id', marketplaceController.getRequestPost);
 app.post('/item-requests/:id/comments', marketplaceController.postRequestComment);
 app.post('/item-requests/:id/close', marketplaceController.closeRequest);
+
 app.get('/list-items', marketplaceController.getListItems);
 app.post('/list-items', upload.array('imageFile', 5), marketplaceController.postListItem);
+
 app.get('/item-details/:id', marketplaceController.getItemDetails);
 app.get('/item-details', marketplaceController.getItemDetails);
 app.get('/item-details/:id', marketplaceController.getItemDetails);
@@ -68,21 +71,25 @@ app.post('/profile/edit/:id', upload.single('profilePic'), profileController.upd
 app.get('/profile/edit', profileController.getProfileEdit);
 app.post('/profile/edit', upload.single('profilePic'), profileController.updateProfile);
 app.get('/profile', profileController.getProfileEdit);
+
 app.get('/profile/listings/:id', profileController.getProfileListings);
+app.get('/profile/listings/:id/edit', profileController.getEditListing);
+app.post('/profile/listings/:id/edit', profileController.updateListing);
+app.post('/profile/listings/:id/delete', profileController.deleteListing);
+
 app.get('/rentals/:id/rate-renter', profileController.getRateRenter);
 app.post('/rentals/:id/rate-renter', profileController.submitRenterRating);
+
 app.get('/profile/listings', profileController.getProfileListings);
 app.get('/profile/history/:id', profileController.getProfileHistory);
 app.get('/profile/history', profileController.getProfileHistory);
+
 app.get('/lister/:id', profileController.getListerProfile);
 
 // Settings
 app.get('/settings/account', settingsController.getAccountSettings);
 app.post('/settings/account/password', settingsController.changePassword);
 app.post('/settings/account/verify', upload.single('idFile'), settingsController.uploadId);
-app.get('/settings/privacy', settingsController.getPrivacySettings);
-app.get('/settings/notifications', settingsController.getNotificationSettings);
-app.get('/settings/help', settingsController.getHelpCenter);
 
 // Static pages (footer pages)
 app.get('/about', pageController.getAboutUs);

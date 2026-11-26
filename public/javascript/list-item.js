@@ -84,7 +84,9 @@ $(document).ready(function(){
     // The form now posts to /list-items route via marketplaceController.postListItem.
     
     $('#list-item-form').on('submit', function (event) {
-        if (fileSelected.length == 0) {
+        // Only require at least one picture when creating a new listing.
+        // The edit form does not include the image upload input.
+        if ($('#item-pic-input').length && fileSelected.length == 0) {
             event.preventDefault();
             alert('Please upload at least one picture of your item.');
             return;

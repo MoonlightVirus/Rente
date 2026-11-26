@@ -410,6 +410,7 @@ const marketplaceController = {
                 stars: [1, 2, 3, 4, 5].map((n) => ({ filled: n <= r.rating }))
             }));
         
+            console.log('DEBUG getItemDetails session:', req.session && req.session.userId ? String(req.session.userId) : 'none', 'owner:', item.owner && item.owner._id ? String(item.owner._id) : String(item.owner));
             res.render(`marketplace/item-details`, {
                 item: {
                     id: String(item._id),
@@ -453,6 +454,7 @@ const marketplaceController = {
                         && user.verificationDetails
                         && user.verificationDetails.status === `verified`)
                 },
+                isOwner: Boolean(req.session && req.session.userId && String(item.owner && item.owner._id ? item.owner._id : item.owner) === String(req.session.userId)),
                 reviews: reviews
             });
         } catch (err) {

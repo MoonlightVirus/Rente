@@ -74,7 +74,7 @@ const userSchema = new mongoose.Schema({
         default: "Hi! Welcome to my Page!"
     },
     renterScore: {
-        type: Number,
+        type: mongoose.Schema.Types.Double,
         min: 0,
         max: 5,
         default: 0
@@ -86,7 +86,7 @@ const userSchema = new mongoose.Schema({
         default: 1
     },
     listerScore: {
-        type: Number,
+        type: mongoose.Schema.Types.Double,
         min: 0,
         max: 5,
         default: 0

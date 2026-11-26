@@ -32,11 +32,15 @@
                         <div class="renter-rating">
                             <h3 class="profile-rating">Renter Rating</h3>
                             <div class="star-rating">
-                                <div class="iconOrange" id="icon-star"></div>
-                                <div class="iconOrange" id="icon-star"></div>
-                                <div class="iconOrange" id="icon-star"></div>
-                                <div class="iconOrange" id="icon-halfstar"></div>
-                                <div class="iconOrange" id="icon-outlinestar"></div>
+                                {{#each renterStars}}
+                                    {{#if (equalityStuff state "full")}}
+                                        <span class="iconOrange" id="icon-star"></span>
+                                    {{else if (equalityStuff state "half")}}
+                                        <span class="iconOrange" id="icon-halfstar"></span>
+                                    {{else}}
+                                        <span class="iconOrange" id="icon-outlinestar"></span>
+                                    {{/if}}
+                                {{/each}}
                             </div>
                             <h3 class="profile-ratingNumber">{{#if user}}{{toFixed user.renterScore 1}}{{/if}}</h3>
                             <p class="profile-numReviews">{{#if user}}{{user.reviewCount}}{{/if}} Reviews</p>
@@ -44,11 +48,15 @@
                         <div class="lister-rating">
                             <h3 class="profile-rating">Lister Rating</h3>
                             <div class="star-rating">
-                                <div class="iconOrange" id="icon-star"></div>
-                                <div class="iconOrange" id="icon-star"></div>
-                                <div class="iconOrange" id="icon-star"></div>
-                                <div class="iconOrange" id="icon-halfstar"></div>
-                                <div class="iconOrange" id="icon-outlinestar"></div>
+                                {{#each listerStars}}
+                                    {{#if (equalityStuff state "full")}}
+                                        <span class="iconOrange" id="icon-star"></span>
+                                    {{else if (equalityStuff state "half")}}
+                                        <span class="iconOrange" id="icon-halfstar"></span>
+                                    {{else}}
+                                        <span class="iconOrange" id="icon-outlinestar"></span>
+                                    {{/if}}
+                                {{/each}}
                             </div>
                             <h3 class="profile-ratingNumber">{{#if user}}{{toFixed user.listerScore 1}}{{/if}}</h3>
                             <p class="profile-numReviews">{{#if user}}{{user.listerReviewCount}}{{/if}} Reviews</p>
@@ -142,6 +150,16 @@
                                 </div>
                             </div>
                         </div>
+                        <div id="item-edit-delete">
+                            <div id="edit-btn">
+                                    <a href="/profile/listings/{{this._id}}/edit">
+                                        <span class="iconOrange" id="icon-edit2"></span>
+                                    </a>
+                            </div>
+                            <form action="/profile/listings/{{this._id}}/delete" method="POST">
+                                <button id="delete-btn" type="submit"><span class="iconWhite" id="icon-delete"></span></button>
+                            </form>
+                        </div>
                         {{#if returnedRentalId}}
                         <div class="history-card-footer">
                             <span class="renter-name">{{renterName}}</span>
@@ -149,6 +167,8 @@
                         </div>
                         {{/if}}
                     </div>
+
+
 
                     {{#if returnedRentalId}}
                     <div class="rate-modal" id="rate-modal-{{returnedRentalId}}" style="display: none;">
