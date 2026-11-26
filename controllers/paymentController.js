@@ -23,7 +23,7 @@ function isValidRange(startDate, returnDate, item){
     const start = new Date(startDate + 'T00:00:00');
     const end = new Date(returnDate+'T00:00:00');
     const days = Math.ceil((end-start)/ 86400000); //subtracting two dates together returns milliseconds
-    return start >= new Date(dateInputValue(0)+'T00:00:00')&& (days>= (item.minDays || 1 ) && (days <=item.maxDays|| 31));
+    return start >= new Date(dateInputValue(0)+'T00:00:00')&& (days>= (item.minDays || 1 )) && (days <=(item.maxDays|| 31));
 }
 
 
@@ -193,6 +193,7 @@ const paymentController = {
                 dueDate: endDate,
                 rentalFee: rentalFeeTemp,
                 deposit: item.deposit || 0,
+                totalFee: totalFeeTemp,
                 status: 'pending'
             });
 
