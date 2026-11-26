@@ -193,7 +193,7 @@ const paymentController = {
                 dueDate: endDate,
                 rentalFee: rentalFeeTemp,
                 deposit: item.deposit || 0,
-                totalFee: totalFeeTemp,
+                totalFee: totalFeeTemp, //added total fee
                 status: 'pending'
             });
 
