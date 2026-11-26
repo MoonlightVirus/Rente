@@ -74,10 +74,12 @@ const paymentController = {
 
                 returnDate = addDays(startDate, minDays);
             }
+            let listerTemp = null;
+            if (item) listerTemp = item.owner;
             res.render('payment/payment-page-options', {
                 item,
                 itemId,
-                lister: item ? item.owner : null,
+                lister: listerTemp,
                 isListerVerified: Boolean(
                     item && item.owner &&
                     item.owner.verificationDetails &&
