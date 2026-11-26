@@ -181,7 +181,8 @@ const paymentController = {
             const startDate = new Date(checkout.startDate + 'T00:00:00');
             const endDate = new Date(checkout.returnDate + 'T00:00:00');
             const rentalDays = Math.max(1, Math.ceil((endDate - startDate) / 86400000));
-            const amount = rentalDays * (item.dailyRate || 0) ;
+            const rentalFeeTemp = rentalDays * (item.dailyRate || 0) ;
+            const totalFeeTemp = rentalFeeTemp+item.deposit;
 
             const newRental = await Rental.create({
                 item: item._id,
@@ -190,7 +191,7 @@ const paymentController = {
                 startDate,
                 endDate,
                 dueDate: endDate,
-                rentalFee: amount,
+                rentalFee: rentalFeeTemp,
                 deposit: item.deposit || 0,
                 status: 'pending'
             });
