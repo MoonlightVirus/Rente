@@ -25,9 +25,10 @@ const paymentAccountDetailsSchema = new mongoose.Schema({
     },
     accountName : String,
     accountNumber : {
-        type: Number,
-        min: 4,
-        max: 24
+        type: String,
+        trim: true,
+        minlength: 4,
+        maxlength: 24
     }
 })
 const locationSchema = new mongoose.Schema({
