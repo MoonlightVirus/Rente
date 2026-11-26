@@ -7,23 +7,23 @@ function dateInputValue(daysFromNow){
     curDate.setDate(curDate.getDate() + daysFromNow); //get the current date, add days from now to it
     const month = String(curDate.getMonth()+1).padStart(2, '0'); //for some reason javascript uses 0 based months, also pad it if ever at the start with 0
     const day = String(curDate.getDate()).padStart(2, '0');
-    return '${curDate.getFullYear()}-${month}-${day}';
+    return `${curDate.getFullYear()}-${month}-${day}`;
 } //add the dates together from the current date now
 
 function addDays(targetDate, days){
     const curDate = new Date(targetDate + 'T00:00:00');
-    date.setDate(curDate.getDate()+days);
+    curDate.setDate(curDate.getDate()+days);
 
     const month = String(curDate.getMonth()+1).padStart(2, '0'); //for some reason javascript uses 0 based months, also pad it if ever at the start with 0
     const day = String(curDate.getDate()).padStart(2, '0');
-    return '${curDate.getFullYear()}-${month}-${day}';
+    return `${curDate.getFullYear()}-${month}-${day}`;
 }
 
 function isValidRange(startDate, returnDate, item){
     const start = new Date(startDate + 'T00:00:00');
     const end = new Date(returnDate+'T00:00:00');
     const days = Math.ceil((end-start)/ 86400000); //subtracting two dates together returns milliseconds
-    return start >= new Date(dateInputValue(0)+'T00:00:00')&& (days>= (item.minDays || 1 ) && (item.maxDays|| 31));
+    return start >= new Date(dateInputValue(0)+'T00:00:00')&& (days>= (item.minDays || 1 ) && (days <=item.maxDays|| 31));
 }
 
 
@@ -181,7 +181,7 @@ const paymentController = {
             const startDate = new Date(checkout.startDate + 'T00:00:00');
             const endDate = new Date(checkout.returnDate + 'T00:00:00');
             const rentalDays = Math.max(1, Math.ceil((endDate - startDate) / 86400000));
-            const amount = rentalDays * (item.dailyRate || 0) + (item.deposit || 0);
+            const amount = rentalDays * (item.dailyRate || 0) ;
 
             const newRental = await Rental.create({
                 item: item._id,

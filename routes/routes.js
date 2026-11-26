@@ -97,6 +97,7 @@ app.get('/payment/options/:itemId', paymentController.getPaymentOptions);
 app.get('/payment/payment', paymentController.getPaymentPayment);
 app.get('/payment/payment/:itemId', paymentController.getPaymentPayment);
 app.post('/payment/payment/:itemId', paymentController.submitPaymentRequest);
+app.post('/payment/payment/:itemId', paymentController.postPaymentOptions);
 app.get('/payment/terms', paymentController.getPaymentTerms);
 
 // Rental actions

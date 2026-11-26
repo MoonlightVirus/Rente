@@ -41,6 +41,11 @@ const rentalSchema = new mongoose.Schema({
         default: 0,
         min: 0
     },
+    totalFee: {
+        type: Number,
+        default: 0,
+        min: 0
+    }
     status: {
         type: String,
         enum: [`pending`,`approved`, `active`,`overdue`, `returned`,`completed`,`cancelled`],
