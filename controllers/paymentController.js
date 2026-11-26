@@ -2,6 +2,31 @@ const Item = require('../models/ItemModel.js');
 const Rental = require('../models/RentalModel.js');
 const User = require('../models/UserModel.js');
 
+function dateInputValue(daysFromNow){
+    const curDate = new Date();
+    curDate.setDate(curDate.getDate() + daysFromNow); //get the current date, add days from now to it
+    const month = String(curDate.getMonth()+1).padStart(2, '0'); //for some reason javascript uses 0 based months, also pad it if ever at the start with 0
+    const day = String(curDate.getDate()).padStart(2, '0');
+    return '${curDate.getFullYear()}-${month}-${day}';
+} //add the dates together from the current date now
+
+function addDays(targetDate, days){
+    const curDate = new Date(targetDate + 'T00:00:00');
+    date.setDate(curDate.getDate()+days);
+
+    const month = String(curDate.getMonth()+1).padStart(2, '0'); //for some reason javascript uses 0 based months, also pad it if ever at the start with 0
+    const day = String(curDate.getDate()).padStart(2, '0');
+    return '${curDate.getFullYear()}-${month}-${day}';
+}
+
+function isValidRange(startDate, returnDate, item){
+    const start = new Date(startDate + 'T00:00:00');
+    const end = new Date(returnDate+'T00:00:00');
+    const days = Math.ceil((end-start)/ 86400000); //subtracting two dates together returns milliseconds
+    return start >= new Date(dateInputValue(0)+'T00:00:00')&& (days>= (item.minDays || 1 ) && (item.maxDays|| 31));
+}
+
+
 const tryCatch = function (tryFunc, catchFunc) {
     return async function (req, res, next) {
         try {
@@ -21,27 +46,45 @@ const paymentController = {
     getPaymentOptions: tryCatch(
         async function (req, res) {
             const itemId = req.params.itemId || req.query.itemId || '';
-            const item = itemId
-                ? await Item.findById(itemId).populate('owner').lean()
-                : null;
+            let item = null;
 
-            const isListerVerified = Boolean(
-                item &&
-                item.owner &&
-                item.owner.verificationDetails &&
-                item.owner.verificationDetails.status === 'verified'
-            );
+            if (itemId) {
+                item = await Item.findById(itemId)
+                    .populate('owner')
+                    .lean();
+            }
 
+            const minDate = dateInputValue(0);
+            let startDate;
+            let returnDate;
+
+            if (item && req.session.checkout) {
+                startDate = req.session.checkout.startDate;
+                returnDate = req.session.checkout.returnDate;
+            } else {
+                startDate = minDate;
+
+                let minDays = 1;
+
+                if (item && item.minDays) {
+                    minDays = item.minDays;
+                }
+
+                returnDate = addDays(startDate, minDays);
+            }
             res.render('payment/payment-page-options', {
                 item,
                 itemId,
                 lister: item ? item.owner : null,
-                isListerVerified,
+                isListerVerified: Boolean(
+                    item && item.owner &&
+                    item.owner.verificationDetails &&
+                    item.owner.verificationDetails.status === 'verified'
+                ),
                 step: '1-2',
-                date: {
-                    start: req.query.startDate || '',
-                    return: req.query.returnDate || ''
-                }
+                minDate,
+                startDate,
+                returnDate
             });
         },
         function (err, req, res) {
@@ -49,34 +92,66 @@ const paymentController = {
         }
     ),
 
+    postPaymentOptions: tryCatch(
+        async function (req, res) {
+            const itemId = req.params.itemId;
+            const item = await Item.findById(itemId).lean();
+
+            if (!item) return res.status(404).send('Item not found');
+
+            const startDate = req.body.startDate || dateInputValue(0);
+            const returnDate = req.body.returnDate || addDays(startDate, item.minDays || 1);
+
+            if (!isValidRange(startDate, returnDate, item)) {
+                return res.status(400).send('Invalid rental dates');
+            }
+
+            req.session.checkout = {
+                itemId,
+                startDate,
+                returnDate,
+                plan: req.body.plan || ''
+            };
+
+            res.redirect(303, `/payment/payment/${itemId}`);
+        },
+        function (err, req, res) {
+            res.status(500).send('Error saving checkout details');
+        }
+    ),
+
     getPaymentPayment: tryCatch(
         async function (req, res) {
-            const itemId = req.params.itemId || req.query.itemId || '';
-            const plan = req.query.plan || 'monthly';
+            const itemId = req.params.itemId;
+            const checkout = req.session.checkout;
 
-            const item = itemId
-                ? await Item.findById(itemId).populate('owner').lean()
-                : null;
+            if (!checkout || String(checkout.itemId) !== String(itemId)) {
+                return res.redirect(`/payment/options/${itemId}`);
+            }
 
-            const listerAccounts = item && item.owner && item.owner.paymentAccountDetails
-                ? item.owner.paymentAccountDetails
-                : [];
+            const item = await Item.findById(itemId).populate('owner').lean();
+            if (!item) return res.status(404).send('Item not found');
 
-            const isListerVerified = Boolean(
-                item &&
-                item.owner &&
-                item.owner.verificationDetails &&
-                item.owner.verificationDetails.status === 'verified'
-            );
+            let listerAccounts = [];
+
+            if (item.owner && item.owner.paymentAccountDetails) {
+                listerAccounts = item.owner.paymentAccountDetails;
+            }
 
             res.render('payment/payment-page-payment', {
                 item,
                 itemId,
-                plan,
-                lister: item ? item.owner : null,
+                plan: checkout.plan,
+                lister: item.owner,
                 listerAccounts,
-                isListerVerified,
-                step: '2-2'
+                isListerVerified: Boolean(
+                    item.owner &&
+                    item.owner.verificationDetails &&
+                    item.owner.verificationDetails.status === 'verified'
+                ),
+                step: '2-2',
+                startDate: checkout.startDate,
+                returnDate: checkout.returnDate
             });
         },
         function (err, req, res) {
@@ -89,18 +164,24 @@ const paymentController = {
             const renterId = req.session && req.session.userId;
             if (!renterId) return res.redirect('/login');
 
-            const itemId = req.params.itemId || req.body.itemId;
+            const itemId = req.params.itemId;
+            const checkout = req.session.checkout;
+
+            if (!checkout || String(checkout.itemId) !== String(itemId)) {
+                return res.redirect(`/payment/options/${itemId}`);
+            }
+
             const item = await Item.findById(itemId);
             if (!item) return res.status(404).send('Item not found');
 
-            const startDate = new Date();
-            const endDate = req.body.returnDate
-                ? new Date(req.body.returnDate)
-                : new Date(Date.now() + (item.minDays || 1) * 24 * 60 * 60 * 1000);
+            if (!isValidRange(checkout.startDate, checkout.returnDate, item)) {
+                return res.status(400).send('Invalid rental dates');
+            }
 
-            const msPerDay = 1000 * 60 * 60 * 24;
-            const rentalDays = Math.max(1, Math.ceil((endDate - startDate) / msPerDay));
-            const calculatedFee = rentalDays * (item.dailyRate || 0);
+            const startDate = new Date(checkout.startDate + 'T00:00:00');
+            const endDate = new Date(checkout.returnDate + 'T00:00:00');
+            const rentalDays = Math.max(1, Math.ceil((endDate - startDate) / 86400000));
+            const amount = rentalDays * (item.dailyRate || 0) + (item.deposit || 0);
 
             const newRental = await Rental.create({
                 item: item._id,
@@ -109,7 +190,7 @@ const paymentController = {
                 startDate,
                 endDate,
                 dueDate: endDate,
-                rentalFee: Number(req.body.rentalFee) || calculatedFee,
+                rentalFee: amount,
                 deposit: item.deposit || 0,
                 status: 'pending'
             });
@@ -118,6 +199,7 @@ const paymentController = {
                 $push: { history: newRental._id }
             });
 
+            delete req.session.checkout;
             res.redirect('/dashboard/renter');
         },
         function (err, req, res) {

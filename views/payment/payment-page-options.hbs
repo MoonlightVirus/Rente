@@ -18,22 +18,13 @@
     {{> header-payment-partial}}
 
     <form id="payment-options-form" action="/payment/payment/{{itemId}}" method="GET">
-        <div class="date-wrapper">
-            <div class="date-card">
-                <div class="date-line">
-                    <span class="date-text">
-                        <h2 id="start-date-text"></h2>
-                    </span>
-                </div>
-            </div>
-            <div class="date-card">
-                <div class="date-line">
-                    <span class="date-text">
-                        <h2 id="return-date-text"></h2>
-                    </span>
-                </div>
-            </div>
-        </div>
+        <input type="hidden" name="itemId" value="{{itemId}}">
+
+        <label for="startDate">Start date</label>
+        <input type="date" id="startDate" name="startDate" value="{{startDate}}" min="{{minDate}}" required>
+
+        <label for="returnDate">Return date</label>
+        <input type="date" id="returnDate" name="returnDate" value="{{returnDate}}" min="{{startDate}}" required>
 
         <div class="full-wrapper"></div>
 

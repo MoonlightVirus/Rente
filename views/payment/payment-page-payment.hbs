@@ -12,6 +12,10 @@
 <body>
     {{> header-payment-partial}}
     <!-- Partials already being used -->
+
+
+<p><strong>Start date:</strong> {{startDate}}</p>
+<p><strong>Return date:</strong> {{returnDate}}</p>
     <form id="payment-form" action="/payment/payment/{{itemId}}" method="POST">
         <div class="full-body">
             <div class="full-wrapper-column">
@@ -38,11 +42,9 @@
             </div>
         </div>
 
-        <div class="return-group">
-            <h3>Return Date</h3>
-            <input type="date" id="returnDate" name="returnDate" class="date" required>
-            <button type="submit" class="small-button submit-button">Confirm &amp; Request Rental</button>
-        </div>
+
+        <button type="submit" class="small-button submit-button">Confirm &amp; Request Rental</button>
+
     </form>
 
     {{> footer}}
