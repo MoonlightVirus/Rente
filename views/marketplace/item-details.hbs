@@ -70,7 +70,15 @@
 
             <div class="price-div">
                 <p>Security deposit:</p>
-                <p>Php {{item.deposit}}</p>
+                <p id="tbb-price">Php {{item.deposit}}</p>
+            </div>
+
+            <div class="price-div">
+                <p>Item Details:</p>
+                <p>Condition: <span class="other-price">{{item.condition}}</span></p>
+                <p>Category: <span class="other-price">{{item.category}}</span></p>
+                <br>
+                <p class="other-price">Listed on {{item.listedOn}}</p>
             </div>
 
             <!-- Moved the start and end date to payments-->
@@ -104,8 +112,6 @@
 
             <div class="info-tab-panel" id="panel-description" data-panel="description">
                 <div id="item-more-info-content">
-                    <h2>Item details</h2>
-                    <p>{{item.condition}} &middot; {{item.category}} &middot; Listed {{item.listedOn}}</p>
                     <p>{{item.description}}</p>
                 </div>
             </div>

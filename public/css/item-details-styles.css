@@ -213,7 +213,7 @@
     width: 100%;
 }
 
-.price-div > p:not(#rent-price, #tbb-price) {
+.price-div > p:not(#rent-price, #tbb-price, .other-price) {
     color: var(--muted);
     font-size: var(--capt);
 }
@@ -232,7 +232,12 @@
 #tbb-price {
     font-size: 1.1rem;
     font-weight: 600;
-    color: var(--primary);
+    color: var(--text);
+}
+
+.other-price{
+    color: var(--text);
+    font-size: var(--capt);
 }
 
 #item-rent > button{
