@@ -166,7 +166,7 @@ const marketplaceController = {
                     verified: Boolean(item.owner
                         && item.owner.verificationDetails
                         && item.owner.verificationDetails.status === `verified`),
-                    avgRating: avgRatingByItem.get(String(item._id))?.toFixed(2),
+                    avgRating: Math.round((avgRatingByItem.get(String(item._id))??0 + Number.EPSILON) * 100) / 100?.toFixed(2),                 
                     avgRatingStars: [1, 2, 3, 4, 5].map((n) => ({
                                     full:  avgRatingByItem.get(String(item._id)) >= n,
                                     half:  avgRatingByItem.get(String(item._id)) >= n - 0.5 && avgRatingByItem.get(String(item._id)) < n,
