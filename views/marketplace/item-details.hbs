@@ -74,11 +74,25 @@
             </div>
 
             <!-- Moved the start and end date to payments-->
+            {{#unless isOwner}}
+            <div id="item-rent-now">
+                <form id="rent-form" method="GET" action="/payment/options/{{item.id}}">
+                    <input type="hidden" name="itemID" value="{{item.id}}">
+                    <button id="rent-btn">Rent Item</button>
+                </form>
+            </div>
+            {{/unless}}
+            {{#if isOwner}}
+            <div id="item-edit-delete">
+                <div id="edit-btn">
+                    <a href="/profile/listings/{{item.id}}/edit">Edit Listing</a>
+                </div>
+                <form action="/profile/listings/{{item.id}}/delete" method="POST">
+                    <button id="delete-btn" type="submit">Delete Listing</button>
+                </form>
+            </div>
+            {{/if}}
 
-            <form method="GET" action="/payment/options/{{item.id}}">
-                <input type="hidden" name="itemID" value="{{item.id}}">
-                <button id="rent-btn">Rent Now</button>
-            </form>
         </div>
 
         <div id="item-more-info">
@@ -172,16 +186,6 @@
                     {{/if}}
                 </div>
             </div>
-            {{#if isOwner}}
-            <div id="item-edit-delete">
-                <div id="edit-btn">
-                    <a href="/profile/listings/{{item.id}}/edit">Edit Listing</a>
-                </div>
-                <form action="/profile/listings/{{item.id}}/delete" method="POST">
-                    <button id="delete-btn" type="submit">Delete Listing</button>
-                </form>
-            </div>
-            {{/if}}
     </main>
 
    
