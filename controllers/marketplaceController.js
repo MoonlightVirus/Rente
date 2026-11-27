@@ -84,6 +84,13 @@ function getItemSort(sort) {
     
 }
 
+function getItemAvgRating(rating){
+    if(rating === undefined)
+        return 0;
+    else
+        return rating;
+}
+
 const marketplaceController = {
     getMarketplace: async function (req, res) {
         try {
@@ -152,6 +159,8 @@ const marketplaceController = {
                 avgRating.map((a) => [String(a._id), a.average]),
             );
 
+            
+
             res.render(`marketplace/marketplace`, {
                 listings: items.map((item) => ({
                     id: String(item._id),
@@ -166,7 +175,11 @@ const marketplaceController = {
                     verified: Boolean(item.owner
                         && item.owner.verificationDetails
                         && item.owner.verificationDetails.status === `verified`),
-                    avgRating: Math.round((avgRatingByItem.get(String(item._id))??0 + Number.EPSILON) * 100) / 100?.toFixed(2),                 
+                    avgRating: Math.round((getItemAvgRating(avgRatingByItem.get(String(item._id))) + Number.EPSILON) * 100) / 100,       
+                    
+                    
+                    
+
                     avgRatingStars: [1, 2, 3, 4, 5].map((n) => ({
                                     full:  avgRatingByItem.get(String(item._id)) >= n,
                                     half:  avgRatingByItem.get(String(item._id)) >= n - 0.5 && avgRatingByItem.get(String(item._id)) < n,
