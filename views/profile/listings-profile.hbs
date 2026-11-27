@@ -25,18 +25,24 @@
                     <div class="nameMain">
                         <div class="empty"></div>
                         <h2 class="profile-name">{{#if user}}{{user.displayName}}{{/if}}</h2>
+                        {{#if (equalityStuff user.verificationDetails.status "verified")}}
                         <div class="iconOrange" id="icon-verified"></div>
+                        {{/if}}
                     </div>
                     <p class="profile-username">@{{#if user}}{{user.username}}{{/if}}</p>
                     <div class="rating-container">
                         <div class="renter-rating">
                             <h3 class="profile-rating">Renter Rating</h3>
                             <div class="star-rating">
-                                <div class="iconOrange" id="icon-star"></div>
-                                <div class="iconOrange" id="icon-star"></div>
-                                <div class="iconOrange" id="icon-star"></div>
-                                <div class="iconOrange" id="icon-halfstar"></div>
-                                <div class="iconOrange" id="icon-outlinestar"></div>
+                                {{#each renterStars}}
+                                    {{#if (equalityStuff state "full")}}
+                                        <span class="iconOrange" id="icon-star"></span>
+                                    {{else if (equalityStuff state "half")}}
+                                        <span class="iconOrange" id="icon-halfstar"></span>
+                                    {{else}}
+                                        <span class="iconOrange" id="icon-outlinestar"></span>
+                                    {{/if}}
+                                {{/each}}
                             </div>
                             <h3 class="profile-ratingNumber">{{#if user}}{{toFixed user.renterScore 1}}{{/if}}</h3>
                             <p class="profile-numReviews">{{#if user}}{{user.reviewCount}}{{/if}} Reviews</p>
@@ -44,11 +50,15 @@
                         <div class="lister-rating">
                             <h3 class="profile-rating">Lister Rating</h3>
                             <div class="star-rating">
-                                <div class="iconOrange" id="icon-star"></div>
-                                <div class="iconOrange" id="icon-star"></div>
-                                <div class="iconOrange" id="icon-star"></div>
-                                <div class="iconOrange" id="icon-halfstar"></div>
-                                <div class="iconOrange" id="icon-outlinestar"></div>
+                                {{#each listerStars}}
+                                    {{#if (equalityStuff state "full")}}
+                                        <span class="iconOrange" id="icon-star"></span>
+                                    {{else if (equalityStuff state "half")}}
+                                        <span class="iconOrange" id="icon-halfstar"></span>
+                                    {{else}}
+                                        <span class="iconOrange" id="icon-outlinestar"></span>
+                                    {{/if}}
+                                {{/each}}
                             </div>
                             <h3 class="profile-ratingNumber">{{#if user}}{{toFixed user.listerScore 1}}{{/if}}</h3>
                             <p class="profile-numReviews">{{#if user}}{{user.listerReviewCount}}{{/if}} Reviews</p>
@@ -60,13 +70,22 @@
                                 {{#if user}}{{user.bio}}{{/if}}
                             </p>
                         </div>
+                    {{#if (equalityStuff user.verificationDetails.status "verified")}}
                     <div class="verified-container">
                         <div class="iconOrange" id="icon-verified2"></div>
                         <div class="verified-info">
                             <h3 class="renter-label">Trusted Renter</h3>
                             <p class="verified-text">Renter with verified status and quality reviews</p>
-                        </div>
+                        </div>                    
                     </div>
+                    {{else}}
+                    <div class="verified-container">
+                        <div class="verified-info">
+                            <h3 class="renter-label">Unverified Renter</h3>
+                            <p class="verified-text">Renter has not been verified yet</p>
+                        </div>                    
+                    </div>
+                    {{/if}}
                     <div class="account-details">
                         Account Details
                         <div class="details-container">
@@ -142,6 +161,16 @@
                                 </div>
                             </div>
                         </div>
+                        <div id="item-edit-delete">
+                            <div id="edit-btn">
+                                    <a href="/profile/listings/{{this._id}}/edit">
+                                        <span class="iconOrange" id="icon-edit2"></span>
+                                    </a>
+                            </div>
+                            <form action="/profile/listings/{{this._id}}/delete" method="POST">
+                                <button id="delete-btn" type="submit"><span class="iconWhite" id="icon-delete"></span></button>
+                            </form>
+                        </div>
                         {{#if returnedRentalId}}
                         <div class="history-card-footer">
                             <span class="renter-name">{{renterName}}</span>
@@ -149,6 +178,8 @@
                         </div>
                         {{/if}}
                     </div>
+
+
 
                     {{#if returnedRentalId}}
                     <div class="rate-modal" id="rate-modal-{{returnedRentalId}}" style="display: none;">

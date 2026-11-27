@@ -24,6 +24,23 @@ async function getUser(req) {
     return null;
 }
 
+function drawStars(score) {
+    const starScore = Math.max(0, Math.min(5, Number(score) || 0));
+    const full = Math.floor(starScore);
+    const half = starScore - full >= 0.5;
+    const stars = [];
+
+    for (let i = 1; i <= 5; i++) {
+        if (i <= full)
+            stars.push({state: 'full'});
+        else if (i === full + 1 && half)
+            stars.push({state: 'half'});
+        else 
+            stars.push({state: 'empty'});
+    }
+    return stars;
+}
+
 const profileController = {
     getProfileEdit: async function (req, res) {
         const user = await getUser(req);
@@ -31,8 +48,11 @@ const profileController = {
             return res.redirect('/login?error=Unauthorized Access! Please Login First!');
         }
         
-        res.render(`profile/profile-edit`, { user: user });
-
+        res.render(`profile/profile-edit`, {
+             user: user,
+             renterStars: drawStars(user.renterScore),
+             listerStars: drawStars(user.listerScore)
+        });
     },
 
     updateProfile: async function (req, res) {
@@ -124,7 +144,9 @@ const profileController = {
 
         res.render(`profile/listings-profile`, {
             user: user,
-            listings: listingsWithRental
+            listings: listingsWithRental,
+            renterStars: drawStars(user.renterScore),
+            listerStars: drawStars(user.listerScore),
         });
     },
 
@@ -142,7 +164,12 @@ const profileController = {
                 .sort({ createdAt: -1 })
                 .lean()
             : [];
-        res.render(`profile/history-profile`, { user: user, rentals: rentals });
+        res.render(`profile/history-profile`, { 
+            user: user, 
+            rentals: rentals,
+            renterStars: drawStars(user.renterScore),
+            listerStars: drawStars(user.listerScore)
+        });
     },
 
     getRateRenter: async function (req, res) {
@@ -238,9 +265,58 @@ const profileController = {
 
         res.render('profile/lister-profile', {
             user: user,
-            listings: listings
+            listings: listings,
+            renterStars: drawStars(user.renterScore),
+            listerStars: drawStars(user.listerScore)
         });
     },
+
+    getEditListing: async function (req, res) {
+        const item = await Item.findById(req.params.id).lean();
+        if (!item || String(item.owner) !== String(req.session.userId)) {
+            return res.redirect('/profile/listings');
+        }
+        res.render('marketplace/edit-listing', { item: item });
+    },
+
+    updateListing: async function (req, res) {
+        const item = await Item.findById(req.params.id);
+        if (!item || String(item.owner) !== String(req.session.userId)) {
+            return res.redirect('/profile/listings');
+        }
+
+        item.title = req.body.title;
+        item.description = req.body.description;
+        item.category = req.body.category;
+        item.condition = req.body.condition;
+        item.listingType = req.body.listingType;
+        item.dailyRate = Number(req.body.dailyRate);
+        item.deposit = Number(req.body.deposit) || 0;
+        item.minDays = Number(req.body.minDays) || 1;
+        item.maxDays = Number(req.body.maxDays) || 30;
+        item.location = req.body.location;
+        item.rules = req.body.rules || '';
+
+        await item.save();
+        res.redirect('/profile/listings');
+    },
+
+    deleteListing: async function (req, res) {
+        const item = await Item.findById(req.params.id);
+        if (!item || String(item.owner) !== String(req.session.userId)) {
+            return res.redirect('/profile/listings');
+        } 
+
+        await Item.deleteOne({_id: item._id}); 
+
+        await User.updateOne(
+            {_id: req.session.userId},
+            {$pull: {listedItems: item._id}}
+        );
+
+        res.redirect('/profile/listings');
+    }
+
 };
 
 module.exports = profileController;

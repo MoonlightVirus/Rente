@@ -31,6 +31,7 @@
 
         <div id="item-rent">
             <div id="item-name-loc-rating-div">
+
                 <h1 id="item-name">{{item.title}}</h1>
                 <div id="loc-and-rating">
                     <div id="item-location">
@@ -52,6 +53,7 @@
                         <p id="num-of-reviews">{{item.averageRating}} &lpar;{{item.reviewCount}}&rpar;</p>
                     </div>
                 </div>
+
             </div>
 
             <div class="price-div">
@@ -73,7 +75,7 @@
 
             <!-- Moved the start and end date to payments-->
 
-            <form method = "GET" action="/payment/options/{{item.id}}">
+            <form method="GET" action="/payment/options/{{item.id}}">
                 <input type="hidden" name="itemID" value="{{item.id}}">
                 <button id="rent-btn">Rent Now</button>
             </form>
@@ -156,20 +158,30 @@
             </div>
         </div>
 
-        <div id="item-user">
-            <img id="item-user-img" src="{{lister.avatar}}" alt="Profile Picture">
-            <div class="lister-name">
-                <div class="disp-name-and-badge">
-                    <a href="/lister/{{lister.id}}" id="user-display-name">{{lister.name}}</a>
-                    {{#if lister.verified}}
-                    <span class="iconOrange" id="icon-verified"></span>
+            <div id="item-user">
+                <img id="item-user-img" src="{{lister.avatar}}" alt="Profile Picture">
+                <div class="lister-name">
+                    <div class="disp-name-and-badge">
+                        <a href="/lister/{{lister.id}}" id="user-display-name">{{lister.name}}</a>
+                        {{#if lister.verified}}
+                        <span class="iconOrange" id="icon-verified"></span>
+                        {{/if}}
+                    </div>
+                    {{#if lister.username}}
+                    <p id="username">@{{lister.username}}</p>
                     {{/if}}
                 </div>
-                {{#if lister.username}}
-                <p id="username">@{{lister.username}}</p>
-                {{/if}}
             </div>
-        </div>
+            {{#if isOwner}}
+            <div id="item-edit-delete">
+                <div id="edit-btn">
+                    <a href="/profile/listings/{{item.id}}/edit">Edit Listing</a>
+                </div>
+                <form action="/profile/listings/{{item.id}}/delete" method="POST">
+                    <button id="delete-btn" type="submit">Delete Listing</button>
+                </form>
+            </div>
+            {{/if}}
     </main>
 
    
