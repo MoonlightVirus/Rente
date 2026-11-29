@@ -411,8 +411,7 @@
 
 
 
-#review-date{
-    margin-left: -2.5em;
+.review-date{
     font-size: small;
     color: var(--muted);
 }

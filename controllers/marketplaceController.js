@@ -6,6 +6,7 @@ const User = require(`../models/UserModel.js`);
 const Item = require(`../models/ItemModel.js`);
 const ItemRequest = require(`../models/ItemRequestModel.js`);
 const Review = require(`../models/ReviewModel.js`);
+const Rental = require(`../models/RentalModel.js`); 
 const { displayName, avatar, timeAgo, formatDate } = require(`./viewHelpers.js`);
 
 async function getCurrentUser(req) {
@@ -492,7 +493,20 @@ const marketplaceController = {
                 reviewText: r.reviewText,
                 stars: [1, 2, 3, 4, 5].map((n) => ({ filled: n <= r.rating }))
             }));
-        
+
+                    
+            let canReview = false;
+
+            if (user) {
+                const completedRental = await Rental.findOne({
+                    item: item._id,
+                    renter: user._id,
+                    status: `completed`
+                }).lean();
+
+                canReview = Boolean(completedRental);
+            }
+            
             console.log('DEBUG getItemDetails session:', req.session && req.session.userId ? String(req.session.userId) : 'none', 'owner:', item.owner && item.owner._id ? String(item.owner._id) : String(item.owner));
             res.render(`marketplace/item-details`, {
                 item: {
@@ -539,7 +553,8 @@ const marketplaceController = {
                         && user.verificationDetails.status === `verified`)
                 },
                 isOwner: Boolean(req.session && req.session.userId && String(item.owner && item.owner._id ? item.owner._id : item.owner) === String(req.session.userId)),
-                reviews: reviews
+                reviews: reviews,
+                canReview: canReview
             });
         } catch (err) {
             if (err && err.name === `CastError`) {
@@ -580,7 +595,7 @@ const marketplaceController = {
             const item = await Item.findById(req.params.id);
             if (!item) {
                 return res.status(404).send(`Item not found`);
-            }
+            }  
 
             const rating = Number(req.body.rating);
             if (!Number.isInteger(rating) || rating < 1 || rating > 5) {

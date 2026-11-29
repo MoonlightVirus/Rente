@@ -118,6 +118,8 @@
 
             <div class="info-tab-panel" id="panel-reviews" data-panel="reviews" hidden>
                 <div id="item-reviews-div">
+                    
+                    {{#if canReview}}
                     <div id="review-form">
                         <form id="item-review-form" action="/item-details-reviews/{{item.id}}" method="post">
                             <div class="disp-name-and-badge">
@@ -141,15 +143,15 @@
                             <button class="post-form-btn" id="submit-request-btn" type="submit">Post Review</button>
                         </form>
                     </div>
+                    {{/if}}
 
                     {{#each reviews}}
                         <div class="renter-review">
                             <div class="disp-name-and-badge">
                                 <p class="reviewer-name">{{reviewerName}}</p>
                                 {{#if verified}}<span class="iconOrange" id="icon-verified"></span>{{/if}}
-                                    <p>&middot;</p>
-                                    <p class="review-date">{{timeAgo}}</p>
                             </div>
+                            <p class="review-date">{{timeAgo}}</p>
                             <div class="star-rating">
                                 {{#each stars}}
                                     {{#if filled}}
@@ -162,7 +164,7 @@
                             <p class="review-comment">{{reviewText}}</p>
                         </div>
                     {{else}}
-                        <p class="empty-reviews">No reviews yet. Post the first one above.</p>
+                        <p class="empty-reviews">No reviews yet. Post the first one once you've rented out the item, and its status is "complete" on your renter dashboard or profile rent history.</p>
                     {{/each}}
                 </div>
             </div>
