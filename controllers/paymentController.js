@@ -123,7 +123,30 @@ const paymentController = {
             res.status(500).send('Error saving checkout details');
         }
     ),
+    getItemPricing: tryCatch(
+        async function (req, res){
+            const item = await Item.findById(req.params.itemId).lean(); //locate where the item is thru url params
+            if(!item){
+                return res.status(404).json(
+                    {error: 'Error, item is not found'}
+                )
+            }
 
+            res.json(
+                {
+                    dailyRate: item.dailyRate || 0,
+                    deposit: item.deposit || 0,
+                    minDays: item.minDays || 1,
+                    maxDays: item.maxDays || 31
+                }
+            );
+        },
+        function(error, req, res){
+            res.status(500).json(
+                {error: 'Error, cannot load price'}
+            )
+        }
+    )
     getPaymentPayment: tryCatch(
         async function (req, res) {
             const itemId = req.params.itemId;

@@ -94,6 +94,7 @@ app.get('/rental-terms', pageController.getRentalTerms);
 // Payment
 //redundant
 app.get('/payment/payment/:itemId', paymentController.getPaymentPayment);
+app.get('/payment/pricing/:itemId', paymentController.getItemPricing);
 app.post('/payment/payment/:itemId', paymentController.submitPaymentRequest);
 
 
