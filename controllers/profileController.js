@@ -1,6 +1,7 @@
 const User = require(`../models/UserModel.js`);
 const Item = require(`../models/ItemModel.js`);
 const Rental = require(`../models/RentalModel.js`);
+const Review = require("../models/ReviewModel.js");
 
 // helper function to return converted image bytes to data URI for mongodb
 function imageDataUri(file) {
@@ -315,6 +316,8 @@ const profileController = {
         } 
 
         await Item.deleteOne({_id: item._id}); 
+
+        await Review.deleteMany({item: item._id}); 
 
         await User.updateOne(
             {_id: req.session.userId},
