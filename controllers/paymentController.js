@@ -146,7 +146,7 @@ const paymentController = {
                 {error: 'Error, cannot load price'}
             )
         }
-    )
+    ),
     getPaymentPayment: tryCatch(
         async function (req, res) {
             const itemId = req.params.itemId;
