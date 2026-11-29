@@ -285,12 +285,19 @@ const profileController = {
             return res.redirect('/profile/listings');
         }
 
+        var itemTBBPrice = Number(req.body.tbbPrice);
+
+        if(req.body.listingType === 'Rent Only'){
+            itemTBBPrice = 0;
+        }
+
         item.title = req.body.title;
         item.description = req.body.description;
         item.category = req.body.category;
         item.condition = req.body.condition;
         item.listingType = req.body.listingType;
         item.dailyRate = Number(req.body.dailyRate);
+        item.tbbPrice = itemTBBPrice;
         item.deposit = Number(req.body.deposit) || 0;
         item.minDays = Number(req.body.minDays) || 1;
         item.maxDays = Number(req.body.maxDays) || 30;
