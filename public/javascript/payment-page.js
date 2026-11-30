@@ -1,4 +1,6 @@
 $(document).ready(function () {
+    const MS_PER_DAY = 24*60 * 60 * 1000;
+
     console.log("Working");
 
     const itemID = $('#payment-options-form input[name="itemId"]').val();
@@ -14,13 +16,22 @@ $(document).ready(function () {
     }; //setup a temporary model for the frontend js
 
 
-    let pricingLoaded = false; //has the frontend loaded any model or price
+    let pricingLoaded = false; //has the frontend loaded the json to the model?
     let pricingRequest = false; //is the frontend fetching something
-    function displayMoney(targetValue){
+    function _displayMoney(targetValue){
         return Number(targetValue || 0).toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2})
     }
+    function _loadPricing(){
+        return $.getJSON(`/payment/pricing/${itemID}`);
+    }
+    function _updateView(targetModel){
+        let v_selectedDays = targetModel.selectedDays;
+        let v_rentalFee = targetModel.rentalFee;
+        let v_estimatedFee = targetModel.estimatedFee;
 
-    function calculateFees(){
+        $('#estimated-fee').removeClass('estimate-error');
+    }
+    function _calculateFees(){
         const startVal = $('#startDate').val(); //get start dates and end dates val from html dates
         const endVal = $('#returnDate').val();
 
@@ -37,10 +48,10 @@ $(document).ready(function () {
 
         if(!startVal || !endVal){
             zero();
-            return; //if theres nothing selected , automatically set it up
+            return; //if theres no dates, return a version of the estimate being al 0
         }
 
-            const start = new Date(startVal + 'T00:00:00'); //if it passed all three checks start assigning them to the temp model
+            const start = new Date(startVal + 'T00:00:00'); //if it passed checks start parsing both dates at midnight
             const end = new Date(endVal + 'T00:00:00');
             const days = Math.ceil((end - start) / MS_PER_DAY); //convert the milliseconds to actual days
 
@@ -53,6 +64,41 @@ $(document).ready(function () {
     estimateModel.estimatedFee = estimateModel.rentalFee + estimateModel.deposit;
     }
 
+    async function updateEstimate(){
+        if(pricingLoaded){
+            _calculateFees();
+            _updateView(estimateModel);
+            return;
+        }
+        if(pricingRequest)
+            return;
+
+        pricingRequest = true;
+
+        try{
+            let tempPricing = await _loadPricing(); // no need for a callback function, just call an await
+
+            estimateModel.dailyRate = tempPricing.dailyRate;
+            estimateModel.deposit = tempPricing.deposit;
+            estimateModel.minDays = tempPricing.minDays;
+            estimateModel.maxDays = tempPricing.maxDays;
+            pricingLoaded = true;
+            _calculateFees();
+            _updateView();
+        }catch(error){
+            $('#estimated-fee').text('(Couldn\'t load fee)').addClass('.estimate-error');
+
+        }finally{
+            pricingRequest = false;
+        }
+
+    }
+
+
+
+    $('#startDate, #returnDate').on('input change keyup', updateEstimate);
+
+    updateEstimate();
 
 
 
