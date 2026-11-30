@@ -1,5 +1,83 @@
 $(document).ready(function () {
     console.log("Working");
+
+    const itemID = $('#payment-options-form input[name="itemId"]').val();
+
+    const estimateModel = {
+        dailyRate: 0,
+        deposit: 0,
+        minDays: 1,
+        maxDays: 30,
+        selectedDays: 0,
+        rentalFee: 0,
+        estimatedFee: 0
+    }; //setup a temporary model for the frontend js
+
+
+    let pricingLoaded = false; //has the frontend loaded any model or price
+    let pricingRequest = false; //is the frontend fetching something
+    function displayMoney(targetValue){
+        return Number(targetValue || 0).toLocaleString('en-PH', {minimumFractionDigits: 2, maximumFractionDigits: 2})
+    }
+
+    function calculateFees(){
+        const startVal = $('#startDate').val(); //get start dates and end dates val from html dates
+        const endVal = $('#returnDate').val();
+
+
+        let selectedDays;
+        let rentalFee;
+        let estimatedFee;
+
+        function zero(){
+            estimateModel.selectedDays = 0;
+            estimateModel.rentalFee = 0;
+            estimateModel.estimatedFee = 0;
+        }
+
+        if(!startVal || !endVal){
+            zero();
+            return; //if theres nothing selected , automatically set it up
+        }
+
+            const start = new Date(startVal + 'T00:00:00'); //if it passed all three checks start assigning them to the temp model
+            const end = new Date(endVal + 'T00:00:00');
+            const days = Math.ceil((end - start) / MS_PER_DAY); //convert the milliseconds to actual days
+
+        if(!Number.isFinite(days) || days <= 0){
+            zero();
+            return;
+        }
+    estimateModel.selectedDays = days;
+    estimateModel.rentalFee = days * estimateModel.dailyRate;
+    estimateModel.estimatedFee = estimateModel.rentalFee + estimateModel.deposit;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     const paymentfullcard = $("#paymentTypeTemplate");
     const wrapperReference = $(".full-wrapper");
 
