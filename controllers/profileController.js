@@ -289,15 +289,28 @@ const profileController = {
             return res.status(404).send('Lister not found');
         }
 
-        const listings = await Item.find({ owner: user._id, status: { $in: ['active', 'Available'] } })
+        const filter = { owner: user._id, status: { $in: ['active', 'Available'] } };
+
+        if (req.query.search) {
+            const regex = new RegExp(req.query.search, `i`);
+            filter.$or = [
+                { title: regex },
+                { description: regex }
+            ];
+        }
+
+        const listings = await Item.find(filter)
             .sort({ createdAt: -1 })
             .lean();
 
         res.render('profile/lister-profile', {
             user: user,
+            userFN: user.firstName,
+            userLN: user.lastName,
             listings: listings,
             renterStars: drawStars(user.renterScore),
-            listerStars: drawStars(user.listerScore)
+            listerStars: drawStars(user.listerScore),
+            listingsSearch: req.query.search || ``
         });
     },
 

@@ -110,12 +110,12 @@
                             <span class="history-count">{{listings.length}} Items Listed</span>
                         </h2>
                         <div class="history-search-bar">
-                            <div class="history-search-input-wrapper">
-                                <input class="history-search-input" type="search" placeholder="Search Listings">
+                            <form class="history-search-input-wrapper" action="/lister/{{user._id}}" method="get" role="search">
+                                <input class="history-search-input" name="search" value="{{listingsSearch}}" type="search" placeholder="Search {{userFN}} {{userLN}}'s listings">
                                 <button class="history-search-btn" type="submit">
                                     <span class="iconWhite" id="icon-search-btn"></span>
                                 </button>
-                            </div>
+                            </form>
                         </div>
                     </div>
 
