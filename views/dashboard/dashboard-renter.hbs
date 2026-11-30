@@ -35,167 +35,142 @@
             </div>
         </div>
 
+        <section>
+            <div id="renter-dash-items">
+                <div id="renter-left-pane">
+                    <h3>Currently Rented Items</h3>
 
-            <section>
-                <div id="renter-dash-items">
-                    <div id="renter-left-pane">
-                        <h3>Currently Rented Items</h3>
-
-                        {{#each currentRented}}
-                        <div class="rented-card">
-                            <div class="rented-card-header">
-                                <span class="status-badge">{{badge}}</span>
-                            </div>
-                            <div class="rented-card-body">
-                                <div class="rented-left">
-                                    <div class="rented-img">
-                                        <img src="{{image}}" alt="{{title}}">
-                                    </div>
-                                </div>
-                                <div class="rented-right">
-                                    <h4 class="rented-name">{{title}}</h4>
-                                    <p>Lister: {{listerName}}</p>
-                                    <h4 class="details-head">Details</h4>
-                                    <div class="item-deets">
-                                        <div class="details-container">
-                                            <p class="date-text">Due: {{dueDate}} ({{daysLeft}})</p>
-                                        </div>
-                                        <div class="details-container">
-                                            <p class="price-text">Rent Total: {{rentTotal}}</p>
-                                        </div>
-                                    </div>
+                    {{#each currentRented}}
+                    <div class="rented-card">
+                        <div class="rented-card-header">
+                            <span class="status-badge">{{badge}}</span>
+                        </div>
+                        <div class="rented-card-body">
+                            <div class="rented-left">
+                                <div class="rented-img">
+                                    <img src="{{image}}" alt="{{title}}">
                                 </div>
                             </div>
-                            <div class="rented-footer">
-                                <button class="reusable-btn" type="button">Extend Rental</button>
+                            <div class="rented-right">
+                                <h4 class="rented-name">{{title}}</h4>
+                                <p>Lister: {{listerName}}</p>
+                                <h4 class="details-head">Details</h4>
+                                <div class="item-deets">
+                                    <div class="details-container">
+                                        <p class="date-text">Due: {{dueDate}} ({{daysLeft}})</p>
+                                    </div>
+                                    <div class="details-container">
+                                        <p class="price-text">Rent Total: {{rentTotal}}</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        {{else}}
-                        <p class="empty-rentals">You are not renting anything right now. Head to the marketplace to find an item.</p>
-                        {{/each}}
+                        <div class="rented-footer">
+                            <button class="reusable-btn" type="button">Extend Rental</button>
+                        </div>
                     </div>
+                    {{else}}
+                    <p class="empty-rentals">You are not renting anything right now. Head to the marketplace to find an item.</p>
+                    {{/each}}
+                </div>
 
-                    <div id="renter-right-pane">
-                        <h3>My Rental Requests</h3>
+                <div id="renter-right-pane">
+                    <h3>My Rental Requests</h3>
 
-                        {{#each requests}}
-                        <div class="request-wrapper">
-                            <div class="request-header">
-                                <h4>{{title}}</h4>
-                                <button class="reusable-btn" id="delete-post-btn" type="button">Delete Request</button>
-                            </div>
-                            <p class="request-date">{{timeAgo}}</p>
-                            <p class="request-details">{{description}}</p>
-
-                            <div class="request-footer">
-                                <p class="offers-count">Offers: <span>{{offersCount}}</span></p>
-                                <a class="reusable-btn open-post-btn" href="/item-requests/{{id}}">Open Post</a>
-                            </div>
+                    {{#each requests}}
+                    <div class="request-wrapper" data-request-id="{{id}}">
+                        <div class="request-header">
+                            <h4>{{title}}</h4>
+                            <button class="reusable-btn delete-post-btn" type="button" data-id="{{id}}" aria-label="Delete request {{title}}">Delete Request</button>
                         </div>
-                        {{else}}
-                        <p class="empty-rentals">You have no open rental requests.</p>
-                        {{/each}}
+                        <p class="request-date">{{timeAgo}}</p>
+                        <p class="request-details">{{description}}</p>
 
-                        <h3>Monthly Spend Overview</h3>
+                        <div class="request-footer">
+                            <p class="offers-count">Offers: <span>{{offersCount}}</span></p>
+                            <a class="reusable-btn open-post-btn" href="/item-requests/{{id}}">Open Post</a>
+                        </div>
+                    </div>
+                    {{else}}
+                    <p class="empty-rentals">You have no open rental requests.</p>
+                    {{/each}}
+                </div>
+            </div>
+        </section>
 
-                        <div class="nums">
-                            <div class="num-card">
-                                <div>
-                                    <p class="big-num">{{spend.total}}</p>
-                                    <p class="num-label">TOTAL AMOUNT SPENT</p>
+        <section id="standing-and-spend">
+            <div id="metrics-spend-row">
+                <div id="standing-pane">
+                    <h3>Record and Trust Standing Metrics</h3>
+                    <div id="metrics">
+                        <div id="rating" class="metric-card">
+                            <h3>SAFETY AND TRUST SCORE</h3>
+                            <p class="score">
+                                <span id="score-val">{{metrics.trustScore}}</span>
+                                <span id="score-max">/5</span>
+                            </p>
+
+                            <div class="star-rating">
+                                <div class="iconOrange star-icon"></div>
+                                <div class="iconOrange star-icon"></div>
+                                <div class="iconOrange star-icon"></div>
+                                <div class="iconOrange halfstar-icon"></div>
+                                <div class="iconOrange outlinestar-icon"></div>
+                            </div>
+
+                            <p id="rating-count">Based on {{metrics.reviewCount}} ratings</p>
+
+                            <p id="verification">
+                                <span class="verification-label">Identity Verification</span>
+                                <span class="badge identified">{{metrics.verificationLabel}}</span>
+                            </p>
+                        </div>
+
+                        <div id="security-rank" class="metric-card">
+                            <div class="rank-top">
+                                <h3>SECURITY GUARDRAIL RANK</h3>
+                                <span class="badge rank">{{metrics.tierLabel}}</span>
+                            </div>
+
+                            <p class="rank-title">{{metrics.tierLabel}} Renter</p>
+                            <p class="rank-limit">Borrow Limit: <span class="rank-limit-value">{{metrics.borrowLimit}}</span></p>
+
+                            <div class="rank-progress-header">
+                                <p class="rank-req">Completed Rentals: <span class="rank-req-value">{{metrics.completedRentals}}</span></p>
+                                <span class="meter-value">{{metrics.tierProgress}}</span>
+                            </div>
+
+                            <div class="meter-row">
+                                <div class="bar-track">
+                                    <div class="bar-fill" id="rank-fill" style="width: {{metrics.tierProgressPercent}}%"></div>
                                 </div>
-                                <div class="deposit-footer">
-                                    <p class="dep-footer-capts">Amount Currently in Deposit: </p>
-                                    <p>{{spend.deposit}}</p>
-                                </div>
+                            </div>
+
+                            <div class="rank-footer">
+                                <p>Next Tier: <span class="rank-next">{{metrics.nextTier}}</span></p>
+                                <a href="/faq" class="rank-link">View Tier System →</a>
                             </div>
                         </div>
                     </div>
                 </div>
-            </section>
 
-            <section>
-                <h3>Record and Trust Standing Metrics</h3>
-                <div id="metrics">
-                    <div id="rating" class="metric-card">
-                        <h3>SAFETY AND TRUST SCORE</h3>
-                        <p class="score">
-                            <span id="score-val">{{metrics.trustScore}}</span>
-                            <span id="score-max">/5</span>
-                        </p>
-
-                        <div class="star-rating">
-                            <div class="iconOrange" id="icon-star"></div>
-                            <div class="iconOrange" id="icon-star"></div>
-                            <div class="iconOrange" id="icon-star"></div>
-                            <div class="iconOrange" id="icon-halfstar"></div>
-                            <div class="iconOrange" id="icon-outlinestar"></div>
-                        </div>
-
-                        <p id="rating-count">Based on {{metrics.reviewCount}} ratings</p>
-
-                        <p id="verification">
-                            <span class="verification-label">Identity Verification</span>
-                            <span class="badge identified">{{metrics.verificationLabel}}</span>
-                        </p>
-                    </div>
-
-
-                    <div id="renter-metrics" class="metric-card">
-                        <h3>RENTER METRICS</h3>
-
-                        <div class="meter-row">
-                            <p class="meter-label">On-Time Return Rate</p>
-                            <div class="bar-track">
-                                <div class="bar-fill" id="klang-fill" style="width: {{metrics.onTimeRate}}%"></div>
-                            </div>
-                            <span class="meter-value">{{metrics.onTimeRate}}%</span>
-                        </div>
-
-                        <div class="meter-row">
-                            <p class="meter-label">Item Care Score</p>
-                            <div class="bar-track">
-                                <div class="bar-fill" id="verygood-fill" style="width: {{metrics.itemCareRate}}%"></div>
-                            </div>
-                            <span class="meter-value">{{metrics.itemCareRate}}%</span>
-                        </div>
-
-                        <div class="metric-stats">
+                <div id="spend-pane">
+                    <h3>Monthly Spend Overview</h3>
+                    <div class="nums">
+                        <div class="num-card">
                             <div>
-                                <p>Completed Borrows</p>
-                                <p>{{metrics.completedBorrows}}</p>
+                                <p class="big-num">{{spend.total}}</p>
+                                <p class="num-label">TOTAL AMOUNT SPENT</p>
                             </div>
-                            <div>
-                                <p>Deposit Refunded</p>
-                                <p>{{metrics.depositRefundRate}}%</p>
+                            <div class="deposit-footer">
+                                <p class="dep-footer-capts">Amount Currently in Deposit:</p>
+                                <p>{{spend.deposit}}</p>
                             </div>
-                        </div>
-                    </div>
-
-                    <div id="security-rank" class="metric-card">
-                        <div class="rank-top">
-                            <h3>SECURITY GUARDRAIL RANK</h3>
-                            <span class="badge rank">{{metrics.tierLabel}}</span>
-                        </div>
-
-                        <p class="rank-title">Verified Renter Status</p>
-                        <p class="rank-limit">Borrow Limit: <span class="rank-limit-value">Up to {{metrics.borrowLimit}} Item Value</span></p>
-
-                        <div class="meter-row">
-                            <p class="meter-label">Progress to Next Tier</p>
-                            <div class="bar-track">
-                                <div class="bar-fill" id="rank-fill" style="width: {{metrics.tierProgressPercent}}%"></div>
-                            </div>
-                            <span class="meter-value">{{metrics.tierProgress}}</span>
-                        </div>
-
-                        <div class="rank-footer">
-                            <p>Next Rank: <span class="rank-next">{{metrics.nextRank}}</span></p>
-                            <a href="/marketplace" class="rank-link">Explore Listings →</a>
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
         </main>
 
