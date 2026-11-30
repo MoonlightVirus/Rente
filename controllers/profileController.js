@@ -106,8 +106,18 @@ const profileController = {
             return res.redirect('/login?error=Unauthorized Access! Please Login First!');
         }
 
+        const filter = { owner: user._id };
+
+        if (req.query.search) {
+            const regex = new RegExp(req.query.search, `i`);
+            filter.$or = [
+                { title: regex },
+                { description: regex }
+            ];
+        }
+
         const listings = user
-            ? await Item.find({ owner: user._id }).sort({ createdAt: -1 }).lean()
+            ? await Item.find(filter).sort({ createdAt: -1 }).lean()
             : [];
 
         // All rentals for this user's items, to show the latest rental state
@@ -148,6 +158,7 @@ const profileController = {
             listings: listingsWithRental,
             renterStars: drawStars(user.renterScore),
             listerStars: drawStars(user.listerScore),
+            listingsSearch: req.query.search || ``
         });
     },
 
@@ -157,9 +168,26 @@ const profileController = {
         if (!user) {
             return res.redirect('/login?error=Unauthorized Access! Please Login First!');
         }
+
+        const filter = { renter:  user._id};
+
+
+        if (req.query.search) {
+            const regex = new RegExp(req.query.search, `i`);
+            const rentalItem = await Item.find({
+                $or: [
+                    { title: regex },
+                    { description: regex }
+                ]
+            })
+            .select(`_id`)
+            .lean();
+
+            filter.item = { $in: rentalItem.map((i) => i._id) };
+        }
         
         const rentals = user
-            ? await Rental.find({ renter: user._id })
+            ? await Rental.find(filter)
                 .populate('item')
                 .populate('lister')
                 .sort({ createdAt: -1 })
@@ -169,7 +197,8 @@ const profileController = {
             user: user, 
             rentals: rentals,
             renterStars: drawStars(user.renterScore),
-            listerStars: drawStars(user.listerScore)
+            listerStars: drawStars(user.listerScore),
+            historySearch: req.query.search || ``
         });
     },
 
