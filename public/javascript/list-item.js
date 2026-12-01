@@ -84,7 +84,9 @@ $(document).ready(function(){
     // The form now posts to /list-items route via marketplaceController.postListItem.
     
     $('#list-item-form').on('submit', function (event) {
-        if (fileSelected.length == 0) {
+        // Only require at least one picture when creating a new listing.
+        // The edit form does not include the image upload input.
+        if ($('#item-pic-input').length && fileSelected.length == 0) {
             event.preventDefault();
             alert('Please upload at least one picture of your item.');
             return;
@@ -110,6 +112,24 @@ $(document).ready(function(){
         $(this).addClass('active');
     });
 
-    
+    //try-before-buy price setting only appears if its radio option is checked
+
+    $("input[name='listingType']").click(function() {
+        if($("input[value='Try-Before-Buy']").is(':checked')){
+            $('#tbb-location-container').prop('hidden', false);
+        }
+        else{
+            $('#tbb-location-container').prop('hidden', true);
+        }
+    });
+
+    //for edit-listing, tbb price shows up automatically bc tbb radio option is checked
+    if($("input[value='Try-Before-Buy']").is(':checked')){
+        $('#tbb-location-container').prop('hidden', false);
+    }
+    else{
+        $('#tbb-location-container').prop('hidden', true);
+    }
+  
 
 });

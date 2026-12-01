@@ -189,6 +189,8 @@ body {
     transform: scale(1.2);        
 }
 
+
+
 .rating-container {
     display: flex;
     justify-content: center;
@@ -1103,4 +1105,85 @@ body {
 .listing-title-link:hover {
     color: var(--primary);
     text-decoration: underline;
+}
+
+/* --- item edit/delete buttons --- */
+#icon-edit2 {
+    background-position: -294px -294px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: 0px;
+    margin-top: 5px;
+    scale: 0.3;
+}
+
+#icon-delete {
+    background-position: -588px -686px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: 0px;
+    margin-bottom: 0px;
+    scale: 0.25;
+}
+
+
+#item-edit-delete {
+    display: flex;
+    gap: 1em;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    background-color: none;
+    border: none;
+    box-shadow: none;
+    padding: 0px;
+    z-index: 99;
+}
+
+#item-edit-delete form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+#edit-btn,
+#delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    min-width: 36px;
+    height: 3em;
+    padding: 0 1em;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    font-weight: var(--fweight-sub);
+    border: 1px solid var(--stroke);
+    border-radius: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+    box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.25);
+}
+
+#edit-btn a {
+    color: var(--text);
+    font-weight: var(--fweight-sub);
+    text-decoration: none;
+}
+
+#delete-btn {
+    background-color: #B00020;
+    font-weight: var(--fweight-sub);
+    color: #FFFFFF;
+    border: none;
+}
+
+#edit-btn:hover,
+#delete-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
 }

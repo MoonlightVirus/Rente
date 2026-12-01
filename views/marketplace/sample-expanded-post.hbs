@@ -35,8 +35,30 @@
                 </div>
 
                 <div class="post-body">
-                    <h2 class="request-title-text">{{request.title}}</h2>
-                    <p class="request-details">{{request.description}}</p>
+                    <div id="request-display">
+                        <h2 class="request-title-text">{{request.title}}</h2>
+                        <p class="request-details">{{request.description}}</p>
+                    </div>
+
+                    <form id="edit-request-form" action="/item-requests/{{request.id}}/edit" method="post" style="display: none;">
+                        <input class="post-title" name="title" type="text" value="{{request.title}}" required>
+                        <textarea class="post-description" name="description" rows="4" required>{{request.description}}</textarea>
+                        <div class="cat-select">
+                            <span class="iconOrange" id="icon-tag"></span>
+                            <select id="post-category" name="category" required>
+                                <option value="Digital Devices" {{#if (equalityStuff request.category "Digital Devices")}}selected{{/if}}>Digital Devices</option>
+                                <option value="Power Tools" {{#if (equalityStuff request.category "Power Tools")}}selected{{/if}}>Power Tools</option>
+                                <option value="Lighting Equipment" {{#if (equalityStuff request.category "Lighting Equipment")}}selected{{/if}}>Lighting Equipment</option>
+                                <option value="Hair Care Tools" {{#if (equalityStuff request.category "Hair Care Tools")}}selected{{/if}}>Hair Care Tools</option>
+                                <option value="Childcare Items" {{#if (equalityStuff request.category "Childcare Items")}}selected{{/if}}>Childcare Items</option>
+                                <option value="Others" {{#if (equalityStuff request.category "Others")}}selected{{/if}}>Others</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" id="cancel-edit-btn" class="submit-offer-btn">Cancel</button>
+                            <button type="submit" class="submit-offer-btn">Save</button>
+                        </div>
+                    </form>
 
                     {{#if request.image}}
                     <img class="request-attached-image" src="{{request.image}}" alt="{{request.title}}">
@@ -46,17 +68,24 @@
                 <div class="post-footer-stats">
                     <p class="offers-count">Total Offers / Comments: <span id="comments-count-num">{{request.offersCount}}</span></p>
                 </div>
+
+                <div class="extra-footer">
                     {{#if isClosed}}
                     <p class="request-closed">This request is closed.</p>
                     {{/if}}
-
+                
                     {{#if canClose}}
                     {{#unless isClosed}}
+                    {{#if canEdit}}
+                    <button type="button" id="edit-post-btn" class="edit-post-btn">Edit Post</button>
+                    {{/if}}
+
                     <form class="close-request-form" action="/item-requests/{{request.id}}/close" method="post">
                         <button type="submit" class="close-request-btn">Close Request</button>
                     </form>
                     {{/unless}}
                     {{/if}}
+                </div>
             </div>
 
             <div class="offers-comments-section">
@@ -84,6 +113,7 @@
 
                 </div>
 
+                {{#unless isClosed}}
                 <form class="add-offer-form" id="offer-form" action="/item-requests/{{request.id}}/comments" method="post">
                     <h4 class="form-sub-title">Have an item for this renter? Drop your offer or link:</h4>
                     <textarea class="offer-textarea" id="offer-text-input" name="body" rows="3" placeholder="Leave a message or paste your listing link here..." required></textarea>
@@ -93,6 +123,7 @@
                         <button type="submit" class="submit-offer-btn">Comment</button>
                     </div>
                 </form>
+                {{/unless}}
 
 
             </div>

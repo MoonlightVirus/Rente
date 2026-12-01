@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RENTE | Request Details</title>
+    <link rel="icon" type="image/png" href="/assets/images/icons/RENTE-ICON.png">
+    <link rel="stylesheet" href="/css/global-style.css">
+    <link rel="stylesheet" href="/css/marketplace-styles.css">
+    <link rel="stylesheet" href="/css/item-requests.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/javascript/global-javascript.js" type="text/javascript"></script>
+    <script src="/javascript/item-requests.js" type="text/javascript" defer></script>
+</head>
+<body>
+
+    {{> header}}
+
+    <main id="expanded-post-main">
+        <div class="side-nav">
+            <a class="back-btn" href="/item-requests">Back</a>
+        </div>
+
+        <div class="expanded-post-container">
+
+            {{#if request}}
+            <div class="expanded-request-card">
+                <div class="post-header">
+                    <img class="poster-avatar" src="{{request.posterAvatar}}" alt="{{request.posterName}}">
+                    <div class="poster-meta">
+                        <h3 class="poster-name">{{request.posterName}}</h3>
+                        <p class="request-date">Posted {{request.postedAt}}</p>
+                    </div>
+                    <div class="post-category">{{request.category}}</div>
+                </div>
+
+                <div class="post-body">
+                    <h2 class="request-title-text">{{request.title}}</h2>
+                    <p class="request-details">{{request.description}}</p>
+
+                    {{#if request.image}}
+                    <img class="request-attached-image" src="{{request.image}}" alt="{{request.title}}">
+                    {{/if}}
+                </div>
+
+                <div class="post-footer-stats">
+                    <p class="offers-count">Total Offers / Comments: <span id="comments-count-num">{{request.offersCount}}</span></p>
+                </div>
+                    {{#if isClosed}}
+                    <p class="request-closed">This request is closed.</p>
+                    {{/if}}
+
+                    {{#if canClose}}
+                        {{#unless isClosed}}
+                        <form class="close-request-form" action="/item-requests/{{request.id}}/close" method="post">
+                            <button type="submit" class="close-request-btn">Close Request</button>
+                        </form>
+                        {{/unless}}
+                    {{/if}}
+            </div>
+
+            <div class="offers-comments-section">
+                <h3 class="section-title">Offers & Discussions</h3>
+
+                <div class="comments-feed-list" id="comments-feed-list">
+
+                    {{#each request.comments}}
+                    <div class="comment-card">
+                        <img class="comment-avatar" src="{{authorAvatar}}" alt="{{authorName}}">
+                        <div class="comment-body">
+                            <div class="comment-header">
+                                <h4 class="comment-author">{{authorName}} <span class="badge-lister">{{authorBadge}}</span></h4>
+                                <span class="comment-time">{{timeAgo}}</span>
+                            </div>
+                            <p class="comment-text">{{body}}</p>
+                            {{#if listingUrl}}
+                            <a class="lister-item-link" href="{{listingUrl}}">&rarr; View Listing</a>
+                            {{/if}}
+                        </div>
+                    </div>
+                    {{else}}
+                    <p class="empty-comments">No offers yet. Be the first to comment.</p>
+                    {{/each}}
+
+                </div>
+
+                <form class="add-offer-form" id="offer-form" action="/item-requests/{{request.id}}/comments" method="post">
+                    <h4 class="form-sub-title">Have an item for this renter? Drop your offer or link:</h4>
+                    <textarea class="offer-textarea" id="offer-text-input" name="body" rows="3" placeholder="Leave a message or paste your listing link here..." required></textarea>
+                    <input class="offer-listing-url" name="listingUrl" type="text" placeholder="Listing URL (optional)">
+
+                    <div class="form-actions">
+                        <button type="submit" class="submit-offer-btn">Comment</button>
+                    </div>
+                </form>
+
+
+            </div>
+            {{else}}
+            <div class="expanded-request-card">
+                <div class="post-body">
+                    <h2 class="request-title-text">Request not found</h2>
+                    <p class="request-details">This request may have been removed. <a href="/item-requests">Back to all requests</a>.</p>
+                </div>
+            </div>
+            {{/if}}
+
+        </div>
+    </main>
+
+    {{> footer}}
+
+</body>
+</html>

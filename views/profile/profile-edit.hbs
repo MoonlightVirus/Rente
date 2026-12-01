@@ -36,11 +36,15 @@
                     <div class="renter-rating">
                         <h3 class="profile-rating">Renter Rating</h3>
                         <div class="star-rating">
-                            <div class="iconOrange" id="icon-star"></div>
-                            <div class="iconOrange" id="icon-star"></div>
-                            <div class="iconOrange" id="icon-star"></div>
-                            <div class="iconOrange" id="icon-halfstar"></div>
-                            <div class="iconOrange" id="icon-outlinestar"></div>
+                            {{#each renterStars}}
+                                {{#if (equalityStuff state "full")}}
+                                    <span class="iconOrange" id="icon-star"></span>
+                                {{else if (equalityStuff state "half")}}
+                                    <span class="iconOrange" id="icon-halfstar"></span>
+                                {{else}}
+                                    <span class="iconOrange" id="icon-outlinestar"></span>
+                                {{/if}}
+                            {{/each}}
                         </div>
                         <h3 class="profile-ratingNumber">{{#if user}}{{toFixed user.renterScore 1}}{{/if}}</h3>
                         <p class="profile-numReviews">{{#if user}}{{user.reviewCount}}{{/if}} Reviews</p>
@@ -48,11 +52,15 @@
                     <div class="lister-rating">
                         <h3 class="profile-rating">Lister Rating</h3>
                         <div class="star-rating">
-                            <div class="iconOrange" id="icon-star"></div>
-                            <div class="iconOrange" id="icon-star"></div>
-                            <div class="iconOrange" id="icon-star"></div>
-                            <div class="iconOrange" id="icon-halfstar"></div>
-                            <div class="iconOrange" id="icon-outlinestar"></div>
+                            {{#each listerStars}}
+                                {{#if (equalityStuff state "full")}}
+                                    <span class="iconOrange" id="icon-star"></span>
+                                {{else if (equalityStuff state "half")}}
+                                    <span class="iconOrange" id="icon-halfstar"></span>
+                                {{else}}
+                                    <span class="iconOrange" id="icon-outlinestar"></span>
+                                {{/if}}
+                            {{/each}}
                         </div>
                         <h3 class="profile-ratingNumber">{{#if user}}{{toFixed user.listerScore 1}}{{/if}}</h3>
                         <p class="profile-numReviews">{{#if user}}{{user.listerReviewCount}}{{/if}} Reviews</p>
@@ -160,14 +168,6 @@
                     </div>
 
                     <h3 class="section-title">Lister Details</h3>
-
-                    <div class="input-group">
-                        <label class="input-label" for="website-input">Website</label>
-                        <div class="input-wrapper">
-                            <input class="username-input" id="website-input" name="website" type="text" value="JuanDeLaCruz.com.ph">
-                            <div class="iconOrange" id="icon-edit"></div>
-                        </div>
-                    </div>
 
                     <div class="input-group">
                         <label class="input-label" for="address-input">Address</label>

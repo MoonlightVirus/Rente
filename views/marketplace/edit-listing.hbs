@@ -1,0 +1,169 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>RENTE | Edit a Listing</title>
+        <link rel="icon" type="image/png" href="/assets/images/icons/RENTE-ICON.png">
+        <link rel="stylesheet" type="text/css" href="/css/global-style.css">
+        <link rel="stylesheet" type="text/css" href="/css/settings.css">
+        <link rel="stylesheet" type="text/css" href="/css/profile.css">
+        <link rel="stylesheet" type="text/css" href="/css/list-item.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="/javascript/global-javascript.js"></script>
+        <script src="/javascript/list-item.js"></script>
+    </head>
+    <body>
+
+    {{> header}}
+
+    <div class="list-item-container">
+        <form class="list-item-card" id="list-item-form" action="/profile/listings/{{item._id}}/edit" method="post">
+            <div class="form-header">
+                <h2 class="settings-title">Update Item for Rent</h2>
+                <p class="section-description">Edit in details about your item to publish on the RENTE marketplace.</p>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="section-subtitle">Item Details</h3>
+
+                <div class="input-group">
+                    <label class="input-label" for="item-title">Item Name / Title</label>
+                    <div class="input-wrapper">
+                        <input class="username-input" id="item-title" name="title" type="text" value="{{item.title}}">
+                    </div>
+                </div>
+
+                <div class="location-container">
+                    <div class="input-group">
+                        <label class="input-label" for="item-category">Category</label>
+                        <div class="input-wrapper">
+                            <select class="settings-select" id="item-category" name="category" value="{{item.category}}">
+                                <option value="Digital Devices" {{isSelected item.category "Digital Devices"}}>Digital Devices</option>
+                                <option value="Power Tools" {{isSelected item.category "Power Tools"}}>Power Tools</option>
+                                <option value="Lighting Equipment" {{isSelected item.category "Lighting Equipment"}}>Lighting Equipment</option>
+                                <option value="Hair Care Tools" {{isSelected item.category "Hair Care Tools"}}>Hair Care Tools</option>
+                                <option value="Childcare Items" {{isSelected item.category "Childcare Items"}}>Childcare Items</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="item-condition">Item Condition</label>
+                        <div class="input-wrapper">
+                            <select class="settings-select" id="item-condition" name="condition" value="{{item.condition}}">
+                                <option value="Brand New" {{isSelected item.condition "Brand New"}}>Brand New</option>
+                                <option value="Like New" {{isSelected item.condition "Like New"}}>Like New</option>
+                                <option value="Good" {{isSelected item.condition "Good"}}>Good</option>
+                                <option value="Fair" {{isSelected item.condition "Fair"}}>Fair</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="item-description">Description & Included Accessories</label>
+                    <div class="input-wrapper">
+                        <textarea class="settings-textarea" id="item-description" name="description" rows="5">{{item.description}}</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="section-subtitle">Pricing & Rental Terms</h3>
+
+                <div class="input-group">
+                    <label class="input-label">Listing Type</label>
+                    <div class="listing-type-options">
+                        <label class="radio-card">
+                            <input type="radio" name="listingType" value="Rent Only" {{#if (equalityStuff item.listingType "Rent Only")}}checked{{/if}}>
+                            <div class="radio-info">
+                                <span class="radio-title">Rent Only</span>
+                                <span class="radio-sub">Item is available exclusively for temporary rental.</span>
+                            </div>
+                        </label>
+
+                        <label class="radio-card">
+                            <input type="radio" name="listingType" value="Try-Before-Buy" {{#if (equalityStuff item.listingType "Try-Before-Buy")}}checked{{/if}}>
+                            <div class="radio-info">
+                                <span class="radio-title">Try-Before-Buy</span>
+                                <span class="radio-sub">Renters can buy the item if they like it after renting.</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="location-container">
+                    <div class="input-group">
+                        <label class="input-label" for="daily-rate">Daily Rental Rate (PHP)</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="daily-rate" name="dailyRate" type="number" min="1" value="{{item.dailyRate}}">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="security-deposit">Security Deposit (PHP)</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="security-deposit" name="deposit" type="number" min="0" value="{{item.deposit}}">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-container">
+                    <div class="input-group">
+                        <label class="input-label" for="min-duration">Min. Rental Period (Days)</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="min-duration" name="minDays" type="number" min="1" value="{{item.minDays}}">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label" for="max-duration">Max. Rental Period (Days)</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="max-duration" name="maxDays" type="number" min="1" value="{{item.maxDays}}">
+                        </div>
+                    </div>
+                </div>
+
+                <div hidden class="location-container" id="tbb-location-container" >
+                    <div class="input-group">
+                        <label class="input-label" for="tbb-price">Try-Before-Buy Price (PHP)</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="tbb-price" name="tbbPrice" type="number" min="0" value="{{item.tbbPrice}}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="section-subtitle">Location & Fulfillment</h3>
+
+                <div class="input-group">
+                    <label class="input-label" for="item-location-select">Primary Pickup Area</label>
+                    <div class="input-wrapper">
+                        <select class="settings-select" id="item-location-select" name="location" value="{{item.location}}">
+                            <option value="Biñan" {{isSelected item.location "Biñan"}}>Biñan</option>
+                            <option value="Sta. Rosa" {{isSelected item.location "Sta. Rosa"}}>Sta. Rosa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label" for="lister-rules">Lister Guidelines / Special Rules (Optional)</label>
+                    <div class="input-wrapper">
+                        <textarea class="settings-textarea" id="lister-rules" name="rules" rows="3">{{item.rules}}</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a class="cancel-btn" id="cancel-btn" href="/item-details/{{id}}">Cancel</a>
+                <button class="save-btn" id="publish-item-btn" type="submit">Update Listing</button>
+            </div>
+        </form>
+    </div>
+
+    {{> footer}}
+
+    </body>
+</html>

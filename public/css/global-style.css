@@ -424,6 +424,7 @@ footer li img {
 
 .cancel-btn {
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    text-decoration: none;
     background-color: transparent;
     border: 1px solid var(--stroke);
     color: var(--text);

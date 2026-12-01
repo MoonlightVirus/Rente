@@ -2,6 +2,7 @@
     color: var(--text);
     background: var(--bg);
 }
+
 main {
     width: min(1200px, calc(100% - 40px));
     margin: 0 auto;
@@ -11,16 +12,16 @@ main {
 h1, h2, h3, p, ul {
     margin: 0;
 }
- 
+
 section {
     margin-top: 32px;
 }
- 
+
 section > h2,
 section > h3 {
     margin-bottom: 12px;
 }
- 
+
 button {
     font-family: inherit;
 }
@@ -34,19 +35,19 @@ button {
     background: var(--primary);
     border-radius: var(--radius);
 }
- 
+
 #welcome-title {
     margin-bottom: 6px;
     font-size: var(--h2);
     font-weight: 700;
 }
- 
+
 .welcome-dash p {
     max-width: 480px;
     font-size: var(--para);
     line-height: 1.5;
 }
- 
+
 .dash-header {
     display: flex;
     align-items: center;
@@ -64,34 +65,10 @@ button {
     margin-right: -132px;
     margin-top: -36px;
     margin-bottom: -36px;
-    transform: scale(0.8) rotate(45deg);  
+    transform: scale(0.8) rotate(45deg);
 }
 
-.list-items {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--bg);
-    border: solid 2px var(--stroke);
-    border-radius: 50px;
-    width: 8.5em;
-    padding-right: 1.2em;
-    white-space: no-wrap;
-}
-
-.list-btn {
-    font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    background: transparent;
-    border: none;
-    padding-right: 1em;
-    padding: 0.75em 1em;
-    color: var(--text);
-    font-weight: 700;
-    font-size: var(--para);
-    cursor: pointer;
-}
-
+.list-items,
 .rent-items {
     display: flex;
     flex-direction: row;
@@ -102,14 +79,14 @@ button {
     border-radius: 50px;
     width: 8.5em;
     padding-right: 1.2em;
-    white-space: no-wrap;
+    white-space: nowrap;
 }
 
+.list-btn,
 .rent-btn {
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
     background: transparent;
     border: none;
-    padding-right: 1em;
     padding: 0.75em 1em;
     color: var(--text);
     font-weight: 700;
@@ -117,13 +94,7 @@ button {
     cursor: pointer;
 }
 
-.list-items:hover {
-    background: rgba(247, 247, 247, 0.75);
-    border-radius: 50px;
-    color: var(--text);
-    cursor: pointer;
-}
-
+.list-items:hover,
 .rent-items:hover {
     background: rgba(247, 247, 247, 0.75);
     border-radius: 50px;
@@ -131,14 +102,13 @@ button {
     cursor: pointer;
 }
 
-
 /* Listed or Rented Toggle */
 .toggle-group {
     display: inline-flex;
-    padding:2px;
-    border:1px solid var(--primary);
+    padding: 2px;
+    border: 1px solid var(--primary);
     border-radius: var(--radius);
-    background: var(--bg)
+    background: var(--bg);
 }
 
 .toggle-btn {
@@ -156,21 +126,20 @@ button {
 .toggle-btn:hover {
     text-decoration: none;
     background: var(--stroke);
-    color:var(--primary);
+    color: var(--primary);
 }
- 
+
 .toggle-btn.active {
     background: var(--primary);
     color: #ffffff;
 }
- 
 
 .view-toggle {
     padding: 4px;
     border-color: var(--stroke);
     box-shadow: var(--shadow);
 }
- 
+
 .view-toggle .toggle-btn {
     padding: 6px 28px;
     font-size: var(--capts);
@@ -179,17 +148,17 @@ button {
 /* Summary Grid */
 .summary-grid {
     display: flex;
-    align-items:stretch;
-    gap:20px;
+    align-items: stretch;
+    gap: 20px;
 }
- 
+
 .nums {
     display: flex;
     flex-direction: column;
     gap: 16px;
     flex: 0 0 250px;
 }
- 
+
 .num-card,
 #profit-chart,
 #most-rented-chart,
@@ -199,22 +168,22 @@ button {
     border-radius: var(--radius);
     box-shadow: var(--shadow);
 }
- 
+
 .num-card {
     flex: 1;
-    display:flex;
+    display: flex;
     flex-direction: column;
-    align-items:center;
+    align-items: center;
     justify-content: center;
     text-align: center;
 }
- 
+
 .big-num {
     color: var(--primary);
     font-size: var(--h3);
     font-weight: 700;
 }
- 
+
 .num-label {
     margin-top: 6px;
     color: var(--muted);
@@ -224,36 +193,36 @@ button {
 }
 
 .chart-container {
-    display:flex;
+    display: flex;
     gap: 20px;
     flex: 1;
-    min-width:0;
+    min-width: 0;
 }
- 
+
 #profit-chart,
 #most-rented-chart {
     flex: 1;
     min-width: 0;
-    display:flex;
-    flex-direction:column;
-    padding:20px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
 }
- 
+
 .chart-hdr {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 16px;
 }
- 
+
 .chart-hdr p {
     font-size: var(--para);
     font-weight: 700;
 }
- 
+
 .chart-body {
-    position:relative;
-    flex:1;
+    position: relative;
+    flex: 1;
     min-height: 300px;
     color: var(--muted);
 }
@@ -269,7 +238,6 @@ button {
 }
 
 /* Table stuff */
-
 table {
     width: 100%;
     table-layout: fixed;
@@ -298,12 +266,12 @@ td {
 th, td {
     text-align: center;
 }
- 
+
 th:first-child,
 td:first-child {
     text-align: left;
 }
- 
+
 .status {
     display: inline-block;
     min-width: 76px;
@@ -313,48 +281,47 @@ td:first-child {
     font-size: var(--capts);
     font-weight: 700;
 }
- 
-.status.rented     { background: var(--statgreen); }
-.status.overdue    { background: var(--statred); }
-.status.pending { background: var(--statblue); }
- 
 
-/* Metrics Section */ 
+.status.rented  { background: var(--statgreen); }
+.status.overdue { background: var(--statred); }
+.status.pending { background: var(--statblue); }
+
+/* Metrics Section */
 #metrics {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
- 
+
 .metric-card {
     padding: 18px 20px;
 }
- 
+
 #rating {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
 }
- 
+
 #rating h3 {
     color: var(--primary);
     font-size: var(--para);
     font-weight: 700;
-     align-self: flex-start;
+    align-self: flex-start;
 }
- 
+
 .score {
     display: flex;
     align-items: baseline;
 }
- 
+
 #score-val {
     color: var(--primary);
     font-size: var(--h2);
     font-weight: 700;
 }
- 
+
 #score-max {
     margin-left: 4px;
     color: var(--muted);
@@ -369,8 +336,6 @@ td:first-child {
     gap: 4px;
     width: auto;
     margin-top: 0.1px;
-    height:30px;
-    width:30px;
 }
 
 #icon-cart2 {
@@ -383,45 +348,39 @@ td:first-child {
     margin-right: -136px;
     margin-top: -36px;
     margin-bottom: -36px;
-    transform: scale(0.8);       
+    transform: scale(0.8);
 }
 
+.star-rating .iconOrange {
+    margin: -36px;
+}
 
-#icon-star {
+.star-icon {
     background-position: -98px -686px;
     width: 96px;
     height: 96px;
     flex-shrink: 0;
-    margin-left: -36px;
-    margin-right: -36px;
-    transform: scale(1.2);       
 }
 
-#icon-halfstar {
+.halfstar-icon {
     background-position: -196px -686px;
     width: 96px;
     height: 96px;
     flex-shrink: 0;
-    margin-left: -36px;
-    margin-right: -36px;
-    transform: scale(1.2);       
 }
 
-#icon-outlinestar {
-    background-position: -0px -686px;
+.outlinestar-icon {
+    background-position: 0px -686px;
     width: 96px;
     height: 96px;
     flex-shrink: 0;
-    margin-left: -36px;
-    margin-right: -36px;
-    transform: scale(1.2);        
 }
- 
+
 #rating-count {
     color: var(--muted);
     font-size: var(--capts);
 }
- 
+
 #verification {
     display: flex;
     align-items: center;
@@ -431,94 +390,24 @@ td:first-child {
     font-size: var(--capts);
     font-weight: 600;
 }
- 
+
 .badge {
     padding: 4px 14px;
     border-radius: 4px;
-    color: #FFFFFF;
+    color: #ffffff;
     font-size: var(--capts);
     font-weight: 700;
     white-space: nowrap;
 }
- 
+
 #verification .badge.identified {
     background: var(--statgreen);
 }
- 
-#renter-metrics h3 {
-    margin-bottom: 14px;
-    color: var(--primary);
-    font-size: var(--para);
-    font-weight: 700;
-}
- 
-.meter-row {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-        "label value"
-        "track track";
-    row-gap: 4px;
-    margin-bottom: 14px;
-}
- 
-.meter-label {
-    grid-area: label;
-    font-size: var(--capts);
-    font-weight: 600;
-}
- 
-.meter-value {
-    grid-area: value;
-    font-size: var(--capts);
-    font-weight: 600;
-}
- 
-.bar-track {
-    grid-area: track;
-    height: 6px;
-    background: var(--stroke);
-    border-radius: 999px;
-    overflow: hidden;
-}
- 
+
 .bar-fill {
     height: 100%;
     border-radius: 999px;
 }
-
-#poor-fill {
-    width: 25%;
-    background: var(--statred);
-}
-
-#half-fill {
-    width: 50%;
-    background: var(--statyellow);
-}
-
-#klang-fill {
-    width: 75%;
-    background: var(--statyellow);
-}
- 
-#verygood-fill {
-    width: 100%;
-    background: var(--statgreen);
-}
- 
-.metric-stats {
-    display: flex;
-    justify-content: space-between;
-    margin-top: auto;
-}
- 
-.metric-stats div {
-    display: flex;
-    gap: 6px;
-    font-size: var(--capts);
-}
-
 
 .rank-top {
     display: flex;
@@ -550,18 +439,46 @@ td:first-child {
     font-size: var(--capts);
 }
 
-.rank-limit-value {
+.rank-progress-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.rank-req {
+    color: var(--muted);
+    font-size: var(--capts);
+}
+
+.rank-req-value {
     color: var(--text);
     font-weight: 700;
 }
 
 #security-rank .meter-value {
     color: var(--primary);
+    font-size: var(--capts);
     font-weight: 700;
+    white-space: nowrap;
+}
+
+#security-rank .meter-row {
+    display: block;
+    margin-bottom: 14px;
+}
+
+#security-rank .bar-track {
+    width: 100%;
+    height: 6px;
+    background: var(--stroke);
+    border-radius: 999px;
+    overflow: hidden;
 }
 
 #rank-fill {
-    width: 40%;              
+    width: 40%;
     background: var(--primary);
 }
 
@@ -573,7 +490,7 @@ td:first-child {
     gap: 8px;
     margin-top: 6px;
     padding-top: 14px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--stroke);
     color: var(--muted);
     font-size: var(--capts);
 }
@@ -588,9 +505,8 @@ td:first-child {
     font-weight: 700;
     text-decoration: none;
 }
- 
-/* RENTER DASHBOARD */
 
+/* RENTER DASHBOARD */
 #renter-dash-items {
     display: flex;
     gap: 24px;
@@ -614,7 +530,6 @@ td:first-child {
 #renter-right-pane > h3 {
     margin-top: 8px;
 }
-
 
 .rented-card {
     display: flex;
@@ -696,15 +611,13 @@ td:first-child {
     color: var(--muted);
 }
 
-
-
 .details-head {
     margin-top: 10px;
     font-size: var(--capts);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--primary);
-    font-weight:var(--fweight-title);
+    font-weight: var(--fweight-title);
 }
 
 .item-deets {
@@ -727,7 +640,6 @@ td:first-child {
     color: var(--text);
 }
 
-
 .rented-footer {
     display: flex;
     justify-content: flex-end;
@@ -749,15 +661,21 @@ td:first-child {
 }
 
 .open-post-btn {
-    margin-top:10px;
+    margin-top: 10px;
 }
 
-#delete-post-btn {
+#requestClosed{
+    margin-left: auto;
+    margin-right: 5px;
+    background-color: rgba(200, 0, 0, 0.08);
+    color: #B00020;
+}
+
+.delete-post-btn {
     background-color: var(--statred);
-    margin-top:10px;
 }
 
-#delete-post-btn:hover {
+.delete-post-btn:hover {
     opacity: 0.8;
 }
 
@@ -765,9 +683,8 @@ td:first-child {
     opacity: 0.9;
 }
 
-/* rental req cards */
-
-.request-wrapper{
+/* Rental request cards */
+.request-wrapper {
     background: var(--bg);
     border: 1px solid var(--stroke);
     border-radius: var(--radius);
@@ -785,51 +702,38 @@ td:first-child {
     gap: 12px;
 }
 
-.request-wrapper h4{
+.request-wrapper h4 {
     font-size: var(--para);
     font-weight: 700;
-    color:var(--text);
+    color: var(--text);
 }
 
 .request-details {
-    font-size:var(--para);
+    font-size: var(--para);
     color: var(--muted);
     line-height: 1.4;
 }
 
-.request-date{
-    color:var(--muted);
-    font-weight:bold;
-    font-size:var(--capts);
+.request-date {
+    color: var(--muted);
+    font-weight: bold;
+    font-size: var(--capts);
 }
 
 .request-wrapper .offers-count {
-    font-weight:700;
+    font-weight: 700;
     color: var(--primary);
-    margin-top:4px;
-    font-size:var(--capts);
+    margin-top: 4px;
+    font-size: var(--capts);
 }
 
-.request-footer{
-    display:flex;
+.request-footer {
+    display: flex;
     align-items: center;
-    justify-content:space-between;
-    margin-top:8px;
-    padding: top 8px;
-    border-top:1px solid var(--stroke);
-}
-
-#renter-right-pane .nums {
-    display:flex;
-    flex-direction: row;
-    gap:16px;
-    width:100%;
-}
-
-#renter-right-pane .num-card {
-    width: 100%;
-    align-items: center;
-    padding:20px;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--stroke);
 }
 
 .deposit-footer {
@@ -840,35 +744,90 @@ td:first-child {
     margin-top: 12px;
     padding-top: 10px;
     border-top: 1px solid var(--stroke);
-    margin-left:20px;
-    margin-right:20px;
+    margin-left: 20px;
+    margin-right: 20px;
 }
 
 .deposit-footer p {
     font-weight: var(--fweight-para);
-    font-size:var(--capts);
-    color:var(--text);
+    font-size: var(--capts);
+    color: var(--text);
 }
- 
+
 @media (max-width: 1200px) {
     .summary-grid {
-        flex-direction:column;
+        flex-direction: column;
     }
- 
-    #nums {
-        flex-direction: row;
-        flex:none;
-    }
- 
-    .num-card{
-        flex:1;
-        padding:16px;
+
+    .num-card {
+        flex: 1;
+        padding: 16px;
     }
 }
- 
 
+#metrics-spend-row {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+}
 
-/* --- Rental action buttons in dashboard table --- */
+#standing-pane {
+    flex: 1.3;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#standing-pane > h3,
+#spend-pane > h3 {
+    margin-bottom: 12px;
+}
+
+#standing-pane #metrics {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#spend-pane {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#spend-pane .nums {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#spend-pane .num-card {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    justify-content: space-between;
+}
+
+#spend-pane .deposit-footer {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+@media (max-width: 900px) {
+    #renter-dash-items,
+    #metrics-spend-row {
+        flex-direction: column;
+    }
+
+    #standing-pane #metrics {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Rental action buttons in dashboard table */
 .rental-action-btn {
     display: block;
     width: fit-content;
@@ -881,7 +840,7 @@ td:first-child {
     font-size: 0.85rem;
     font-weight: var(--fweight-sub);
     background-color: var(--primary);
-    color: #FFFFFF;
+    color: #ffffff;
     border: none;
     border-radius: 16px;
     cursor: pointer;

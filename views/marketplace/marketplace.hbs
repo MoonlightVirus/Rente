@@ -95,11 +95,11 @@
                                     {{#each avgRatingStars}}
                                         {{#if full}}
                                             <span class="iconOrange" id="icon-star"></span>
-                                        {{else}}{{#if half}}
-                                            <span class="iconOrange" id="icon-halfStar"></span>
+                                        {{else if half}}
+                                            <span class="iconOrange" id="icon-halfstar"></span>
                                         {{else}}
                                             <span class="iconOrange" id="icon-outlinestar"></span>
-                                        {{/if}}{{/if}}
+                                        {{/if}}
                                     {{/each}}
                                 </div>
                                 <p class="num-of-reviews">{{avgRating}} &lpar;{{reviewCount}}&rpar;</p>

@@ -188,7 +188,7 @@ const paymentController = {
 
     submitPaymentRequest: tryCatch(
         async function (req, res) {
-            const renterId = req.session && req.session.userId;
+            const renterId = req.userId;
             if (!renterId) return res.redirect('/login');
 
             const itemId = req.params.itemId;

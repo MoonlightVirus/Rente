@@ -86,7 +86,29 @@
     margin-bottom: 5px;
     scale: 0.22;
 }
+
+#icon-edit {
+    background-position: -294px -294px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: -34px;
+    margin-bottom: 5px;
+    scale: 0.22;
+}
+
+#icon-delete {
+    background-position: -588px -686px;
+    width: 96px;                 
+    height: 96px;     
+    flex-shrink: 0;
+    margin-left: -34px;
+    margin-bottom: 5px;
+    scale: 0.22;
+}
 /* sprites end */
+
+
 
 #mini-img-div{
     display: flex;
@@ -131,11 +153,11 @@
     align-items: center;
 }
 
-#item-rent {
+#item-rent:not(#item-edit-delete, #item-rent-now) {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
     justify-content: flex-start;
+    align-items: stretch;
     width: 100%;
     padding: 2rem 2.2rem;
     gap: 1.25rem;
@@ -191,7 +213,7 @@
     width: 100%;
 }
 
-.price-div > p:not(#rent-price, #tbb-price) {
+.price-div > p:not(#rent-price, #tbb-price, .other-price) {
     color: var(--muted);
     font-size: var(--capt);
 }
@@ -210,7 +232,12 @@
 #tbb-price {
     font-size: 1.1rem;
     font-weight: 600;
-    color: var(--primary);
+    color: var(--text);
+}
+
+.other-price{
+    color: var(--text);
+    font-size: var(--capt);
 }
 
 #item-rent > button{
@@ -384,8 +411,7 @@
 
 
 
-#review-date{
-    margin-left: -2.5em;
+.review-date{
     font-size: small;
     color: var(--muted);
 }
@@ -512,4 +538,85 @@
     border-radius: 0.5em;
     color: var(--text);
     cursor: pointer;
+}
+
+#rent-form{
+    display: flex;
+    flex-wrap: nowrap;
+    width: 90%;
+}
+
+
+/* --- item edit/delete buttons --- */
+#item-edit-delete, #item-rent-now {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-evenly;
+    align-items: flex-end;
+    padding: 0;
+    margin-top: auto;
+    background-color: none;
+    border: none;
+    box-shadow: none;
+}
+
+#item-edit-delete form {
+    width: 25%;
+    min-width: 200px;
+}
+
+
+#edit-btn,
+#delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25%;
+    min-width: 200px;
+    height: 3em;
+    padding: 0 1em;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    font-weight: var(--fweight-sub);
+    border: 1px solid var(--stroke);
+    border-radius: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+    box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.25);
+}
+
+#edit-btn a {
+    color: var(--text);
+    font-weight: var(--fweight-sub);
+    text-decoration: none;
+}
+
+#delete-btn {
+    background-color: #B00020;
+    font-weight: var(--fweight-sub);
+    color: #FFFFFF;
+    border: none;
+}
+
+#edit-btn:hover,
+#delete-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+#rent-btn {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    margin-top: 0.5rem;
+    align-self: center;
+    background-color: var(--primary);
+    border: solid 1px var(--stroke);
+    box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.25);
+    border-radius: 0.7em;
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 1.1rem;
+    color: #FEFEFE;
+    cursor: pointer;
+    transition: all 0.15s ease;
 }
