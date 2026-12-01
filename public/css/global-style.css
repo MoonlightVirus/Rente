@@ -344,6 +344,7 @@ button, input, textarea, select {
     cursor: pointer;
     transition: opacity 0.15s ease;
     padding: 10px;
+    text-decoration: none;
 }
 
 .settings-popup-footer:hover {
