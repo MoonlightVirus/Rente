@@ -59,39 +59,20 @@
         <label for="returnDate">Return date</label>
         <input type="date" id="returnDate" name="returnDate" value="{{returnDate}}" min="{{startDate}}" required>
 
-        <div class="full-wrapper"></div>
+        <div class="full-wrapper">
+            <label for="try-before-buy">
+                <div>
+                    <h2>Try Before You Buy</h2>
+                    <span id="tbb-description">Check this option if you want to try the item before buying it.</span>
 
-        <template id="paymentTypeTemplate">
-            <div class="payment-wrapper">
-                <label class="labelcard">
-                    <div class="card-basic">
-                        <div class="full-card">
-                            <div class="card-header">
-                                <h2 class="type"></h2>
-                                <span class="fullprice">
-                                    <span class="currency"></span>
-                                    <span class="price"></span>
-                                </span>
-                            </div>
-                            <span class="subtitle"></span>
-                            <hr class="card-line">
+                    <span id="tbb-status"></span>
+                </div>
+            </label>
+            <input type="checkbox" id="try-before-buy" name="tryBeforeBuy"> 
 
-                            <div class="description-list-div">
-                                <ul class="description-list">
-                                    <li>
-                                        <span class="list-line">
-                                            Access to all basic features
-                                            <span class="iconOrange" id="icon-check"></span>
-                                        </span>
-                                    </li>
-                                </ul>
-                            </div>
-                            <input type="radio" id="button" class="button-card" name="plan" required>
-                        </div>
-                    </div>
-                </label>
-            </div>
-        </template>
+        </div>
+
+
 
         <div class="midfooter">
             <button type="submit" class="small-button submit-button" id="submit-btn">Submit</button>
