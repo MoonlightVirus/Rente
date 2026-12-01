@@ -25,3 +25,52 @@ strong, .tos{
     display: inline;
     font-family: "HelveticaNowDisplay", "FreeSans", Arial, sans-serif;   
 }
+
+.tiers-section {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.tier-card {
+    background-color: #fffaf5;
+    border: 1.5px solid #ffd8b8;
+    border-radius: 14px;
+    padding: 1.75rem 1.5rem;
+    color: #421800;
+    box-shadow: 0 4px 12px rgba(66, 24, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.tier-card h3 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.35rem;
+    color: #ff7918;
+}
+
+.tier-card p {
+    margin: 0;
+    color: #421800;
+    line-height: 1.45;
+}
+
+.tier-card p:last-child {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px dashed #ffd8b8;
+    font-size: 0.92rem;
+    color: #6e3b1e;
+}
+
+@media (max-width: 992px) {
+    .footerPage-Main {
+        margin: 6rem 2.5rem;
+    }
+
+    .tiers-section {
+        grid-template-columns: 1fr;
+    }
+}
