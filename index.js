@@ -66,6 +66,10 @@ database.connect()
 
         app.use('/', routes);
 
+        app.use(function (req, res) {
+            res.status(404).render('error', { errorMessage: 'Page not found' });
+        });
+
         //connection
         app.listen(port, function() {
             console.log(`Server running at: http://:` + port);
