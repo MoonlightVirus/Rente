@@ -67,19 +67,10 @@ database.connect()
         app.use('/', routes);
 
         //connection
-        app.listen(port, hostname, function() {
+        app.listen(port, function() {
             console.log(`Server running at: http://` + hostname + `:` + port);
         });
     })
     .catch(function (err) {
         console.error(`MongoDB connection error:`, err);
     });
-
-app.use('/', routes);
-
-
-//connection
-app.listen(port, function() {
-    console.log(`Server running at: `);
-    console.log(`http://` +  `:` + port);
-});
