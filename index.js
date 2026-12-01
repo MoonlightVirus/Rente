@@ -4,10 +4,11 @@ const bodyParser = require(`body-parser`);
 const fs = require(`fs`);
 const hbs = require(`hbs`);
 const session = require(`express-session`);
+const mongoose = require(`mongoose`);
+const { MongoStore } = require('connect-mongo');
+
 const database = require('./models/db.js');
 const routes = require('./routes/routes.js');
-
-const db = require('./models/db.js'); 
 
 const app = express();
 
@@ -15,11 +16,7 @@ const app = express();
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-app.use(session({
-    secret: process.env.SESSION_SECRET || `rente-secret`,
-    resave: false,
-    saveUninitialized: false
-}));
+
 app.use(express.static(`public`));
 
 app.set(`view engine`, `hbs`);
@@ -44,17 +41,35 @@ hbs.registerHelper('isSelected', function (a, b) {
     return a === b ? 'selected' : '';
 });
 
-// Register additional header/footer partials used by some pages
-
-// Deprecated, not needed, Joax use the footer partial nalang hbs.registerPartial('reusable-footer', fs.readFileSync(__dirname + '/views/footerPages/reusable-footer.hbs', 'utf8'));
 
 dotenv.config();
 port = process.env.PORT;
 
 // MongoDB connection (via models/db.js)
+// If the connection is successful, the Express server will start listening for requests. If not, an error will be logged.
 database.connect()
     .then(function () {
         console.log(`MongoDB connected`);
+
+        // If mongoose connection is successful, starts express server and sessions
+        app.use(session({
+            secret: process.env.SECRET,
+            resave: false,
+            saveUninitialized: false,
+            name: 'rente.sid',
+            store: MongoStore.create({client: mongoose.connection.getClient()}),
+            cookie: {
+                httpOnly: true,
+                maxAge: 1000 * 60 * 60 * 24 * 7                                 // 7 days session expiration
+            }
+        }));
+
+        app.use('/', routes);
+
+        //connection
+        app.listen(port, hostname, function() {
+            console.log(`Server running at: http://` + hostname + `:` + port);
+        });
     })
     .catch(function (err) {
         console.error(`MongoDB connection error:`, err);

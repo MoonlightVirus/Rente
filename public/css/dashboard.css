@@ -664,6 +664,13 @@ td:first-child {
     margin-top: 10px;
 }
 
+#requestClosed{
+    margin-left: auto;
+    margin-right: 5px;
+    background-color: rgba(200, 0, 0, 0.08);
+    color: #B00020;
+}
+
 .delete-post-btn {
     background-color: var(--statred);
 }

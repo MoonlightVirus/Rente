@@ -5,19 +5,51 @@
     <link rel="stylesheet" href="../../css/global-style.css">
     <link rel="stylesheet" href="../../css/marketplace-styles.css">
     <link rel="stylesheet" href="../../css/payments.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.1/gsap.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="../../javascript/global-javascript.js" type="text/javascript"></script>
     <script src="../../javascript/payment-page.js" type="text/javascript"></script>
+    
+
 </head>
 
 <body>
-    <script>
-        var startDate = "{{ date.start }}";
-        var returnDate = "{{ date.return }}";
-    </script>
-    
-    {{> headerPayment}}
 
+    {{> headerpaymentpartial}}
+    <div id="estimate-card" class="full-card payment-wrapper">
+        <div id="estimate-group">
+            <h2>
+                Days: 
+                <span id="selected-days" class="priority">
+                    0
+                </span>
+            </h2>
+
+            <h2>
+                Rental Fee: Php 
+                <span id="rental-fee" class="priority">
+                    0
+                </span>
+            </h2>  
+
+            <h2>
+                Deposit Fee: Php 
+                <span id="deposit-fee" class="priority">
+                    0
+                </span>
+            </h2>  
+
+            <h2>
+                Estimated Total: Php 
+                <span id="estimated-fee" class="priority">
+                    0
+                </span>
+            </h2>      
+
+            <h3></h3>      
+
+        </div>
+    </div>
     <form id="payment-options-form" action="/payment/options/{{itemId}}" method="POST">
         <input type="hidden" name="itemId" value="{{itemId}}">
 
@@ -35,13 +67,13 @@
                     <div class="card-basic">
                         <div class="full-card">
                             <div class="card-header">
-                                <h2 class="type">MONTHLY</h2>
+                                <h2 class="type"></h2>
                                 <span class="fullprice">
-                                    <span class="currency">Php</span>
-                                    <span class="price">68</span>
+                                    <span class="currency"></span>
+                                    <span class="price"></span>
                                 </span>
                             </div>
-                            <span class="subtitle">Must be paid at the end of the month i.e. January 31</span>
+                            <span class="subtitle"></span>
                             <hr class="card-line">
 
                             <div class="description-list-div">

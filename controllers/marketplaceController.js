@@ -9,13 +9,6 @@ const Review = require(`../models/ReviewModel.js`);
 const Rental = require(`../models/RentalModel.js`); 
 const { displayName, avatar, timeAgo, formatDate } = require(`./viewHelpers.js`);
 
-async function getCurrentUser(req) {
-    if (req.session && req.session.userId) {
-        return await User.findById(req.session.userId);
-    }
-    return null;
-}
-
 // helper function to return converted image bytes to data URI for storing it in mongodb
 function imageDataUri(file) {
     if (!file || !file.buffer) {
@@ -95,17 +88,7 @@ function getItemAvgRating(rating){
 const marketplaceController = {
     getMarketplace: async function (req, res) {
         try {
-            let user = null;
-            
-            if (req.session && req.session.userId) {
-                user = await User.findById(req.session.userId);
-            } else {
-                user = null; 
-            }
-            
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             const filter = { status: `Available` };
 
@@ -232,11 +215,7 @@ const marketplaceController = {
     // POST /item-requests - publish a request post
     postItemRequest: async function (req, res) {
         try {
-            const user = await getCurrentUser(req);
-
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             let image = req.body.image || ``;
             if (req.file) {
@@ -269,11 +248,7 @@ const marketplaceController = {
                 return res.status(404).send(`Request not found`);
             }
 
-            const user = await getCurrentUser(req);
-
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             res.render(`marketplace/sample-expanded-post`, {
                 request: toRequestDetail(request),
@@ -290,10 +265,7 @@ const marketplaceController = {
     // POST /item-requests/:id/close - close a request (requester only)
     closeRequest: async function (req, res) {
         try {
-            const user = await getCurrentUser(req);
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             await ItemRequest.updateOne(
                 { _id: req.params.id, requester: user._id },
@@ -319,10 +291,7 @@ const marketplaceController = {
                 return res.status(404).send(`Request not found`);
             }
 
-            const user = await getCurrentUser(req);
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             if (String(request.requester._id) !== String(user._id)) {
                 return res.redirect('/item-requests/' + req.params.id);
@@ -350,10 +319,7 @@ const marketplaceController = {
                 return res.status(404).send(`Request not found`);
             }
 
-            const user = await getCurrentUser(req);
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             if (String(request.requester) !== String(user._id)) {
                 return res.redirect('/item-requests/' + req.params.id);
@@ -386,10 +352,7 @@ const marketplaceController = {
                 return res.redirect(`/item-requests/` + requestId);
             }
 
-            const user = await getCurrentUser(req);
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             await ItemRequest.updateOne(
                 { _id: requestId },
@@ -410,11 +373,7 @@ const marketplaceController = {
     // POST /list-items - saves the form in views/marketplace/list-items.hbs
     postListItem: async function (req, res) {
         try {
-            const user = await getCurrentUser(req);
-
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             const files = req.files && req.files.length ? req.files : (req.file ? [req.file] : []);
 
@@ -472,7 +431,7 @@ const marketplaceController = {
                 return res.status(404).send(`Item not found. <a href="/marketplace">Back to marketplace</a>`);
             }
 
-            const user = await getCurrentUser(req);
+            const user = await User.findById(req.userId);
 
             const owner = item.owner;
 
@@ -507,7 +466,7 @@ const marketplaceController = {
                 canReview = Boolean(completedRental);
             }
             
-            console.log('DEBUG getItemDetails session:', req.session && req.session.userId ? String(req.session.userId) : 'none', 'owner:', item.owner && item.owner._id ? String(item.owner._id) : String(item.owner));
+            
             res.render(`marketplace/item-details`, {
                 item: {
                     id: String(item._id),
@@ -552,7 +511,7 @@ const marketplaceController = {
                         && user.verificationDetails
                         && user.verificationDetails.status === `verified`)
                 },
-                isOwner: Boolean(req.session && req.session.userId && String(item.owner && item.owner._id ? item.owner._id : item.owner) === String(req.session.userId)),
+                isOwner: Boolean(String(item.owner && item.owner._id ? item.owner._id : item.owner) === String(req.userId)),
                 reviews: reviews,
                 canReview: canReview
             });
@@ -587,10 +546,7 @@ const marketplaceController = {
 
     postItemReview: async function (req, res) {
         try {
-            const user = await getCurrentUser(req);
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             const item = await Item.findById(req.params.id);
             if (!item) {

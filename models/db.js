@@ -13,7 +13,7 @@ var name = process.env.DB_NAME
 
 
 // RenteDatabase is the name of the database
-const url = 'mongodb+srv://' + user + ':' + pw + '@' + cluster + '.lc8hukp.mongodb.net/';
+const url = 'mongodb+srv://' + user + ':' + pw + '@' + cluster + '.lc8hukp.mongodb.net/' + name;
 
 // additional connection options
 const options = {};

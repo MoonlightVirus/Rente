@@ -13,8 +13,8 @@ function imageDataUri(file) {
 
 // helps to get user by session, id, or latest
 async function getUser(req) {
-    if (req && req.session && req.session.userId) {
-        return await User.findById(req.session.userId);
+    if (req && req.userId) {
+        return await User.findById(req.userId);
     }
     if (req && req.params && req.params.id) {
         return await User.findById(req.params.id);
@@ -44,10 +44,7 @@ function drawStars(score) {
 
 const profileController = {
     getProfileEdit: async function (req, res) {
-        const user = await getUser(req);
-        if (!user) {
-            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-        }
+        const user = await User.findById(req.userId);
         
         res.render(`profile/profile-edit`, {
              user: user,
@@ -58,19 +55,7 @@ const profileController = {
 
     updateProfile: async function (req, res) {
         try {
-            let user = null;
-
-            if (req.session && req.session.userId) {
-                user = await User.findById(req.session.userId);
-            } else if (req.params && req.params.id) {
-                user = await User.findById(req.params.id);
-            } else {
-                user = null;
-            }
-
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             if (req.file) {
                 user.profilePic = imageDataUri(req.file);
@@ -100,11 +85,7 @@ const profileController = {
     },
 
     getProfileListings: async function (req, res) {
-        const user = await getUser(req);
-
-        if (!user) {
-            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-        }
+        const user = await User.findById(req.userId);
 
         const filter = { owner: user._id };
 
@@ -163,11 +144,7 @@ const profileController = {
     },
 
     getProfileHistory: async function (req, res) {
-        const user = await getUser(req);
-
-        if (!user) {
-            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-        }
+        const user = await User.findById(req.userId);
 
         const filter = { renter:  user._id};
 
@@ -203,11 +180,7 @@ const profileController = {
     },
 
     getRateRenter: async function (req, res) {
-        const user = await getUser(req);
-
-        if (!user) {
-            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-        }
+        const user = await User.findById(req.userId);
 
         const rental = await Rental.findById(req.params.id)
             .populate('renter')
@@ -228,11 +201,7 @@ const profileController = {
 
     submitRenterRating: async function (req, res) {
         try {
-            const user = await getUser(req);
-
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             const rental = await Rental.findById(req.params.id);
 
@@ -316,7 +285,7 @@ const profileController = {
 
     getEditListing: async function (req, res) {
         const item = await Item.findById(req.params.id).lean();
-        if (!item || String(item.owner) !== String(req.session.userId)) {
+        if (!item || String(item.owner) !== String(req.userId)) {
             return res.redirect('/profile/listings');
         }
         res.render('marketplace/edit-listing', { item: item });
@@ -324,7 +293,7 @@ const profileController = {
 
     updateListing: async function (req, res) {
         const item = await Item.findById(req.params.id);
-        if (!item || String(item.owner) !== String(req.session.userId)) {
+        if (!item || String(item.owner) !== String(req.userId)) {
             return res.redirect('/profile/listings');
         }
 
@@ -353,7 +322,7 @@ const profileController = {
 
     deleteListing: async function (req, res) {
         const item = await Item.findById(req.params.id);
-        if (!item || String(item.owner) !== String(req.session.userId)) {
+        if (!item || String(item.owner) !== String(req.userId)) {
             return res.redirect('/profile/listings');
         } 
 
@@ -362,7 +331,7 @@ const profileController = {
         await Review.deleteMany({item: item._id}); 
 
         await User.updateOne(
-            {_id: req.session.userId},
+            {_id: req.userId},
             {$pull: {listedItems: item._id}}
         );
 

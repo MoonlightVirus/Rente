@@ -5,17 +5,7 @@ const User = require(`../models/UserModel.js`);
 const rentalController = {
     approveRental: async function (req, res) {
         try {
-            let user = null;
-            
-            if (req.session && req.session.userId) {
-                user = await User.findById(req.session.userId);
-            } else {
-                user = null; 
-            }
-            
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             const rental = await Rental.findById(req.params.id);
             if (!rental || String(rental.lister) !== String(user._id)) {
@@ -36,17 +26,7 @@ const rentalController = {
 
     markReturned: async function (req, res) {
         try {
-            let user = null;
-            
-            if (req.session && req.session.userId) {
-                user = await User.findById(req.session.userId);
-            } else {
-                user = null; 
-            }
-            
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             const rental = await Rental.findById(req.params.id);
             if (!rental||String(rental.lister) !== String(user._id)) {
@@ -66,17 +46,7 @@ const rentalController = {
 
     completeRental: async function (req, res) {
         try {
-            let user = null;
-            
-            if (req.session && req.session.userId) {
-                user = await User.findById(req.session.userId);
-            } else {
-                user = null; 
-            }
-            
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             const rental = await Rental.findById(req.params.id);
             if (!rental || String(rental.lister) !== String(user._id)) {
