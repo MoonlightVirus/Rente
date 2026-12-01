@@ -20,13 +20,6 @@ const BORROW_LIMITS = {
     5: 50000
 };
 
-async function getCurrentUser(req) {
-    if (req.session && req.session.userId) {
-        return await User.findById(req.session.userId);
-    }
-    return null;
-}
-
 function money(value) {
     return `PHP ` + Number(value || 0).toLocaleString(`en-PH`, {
         minimumFractionDigits: 2,
@@ -155,11 +148,7 @@ function buildMostRented(items, rentals, onlyThisMonth) {
 const dashboardController = {
     getDashboardLister: async function (req, res) {
         try {
-            const user = await getCurrentUser(req);
-
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             const [items, rentals] = await Promise.all([
                 Item.find({ owner: user._id }).sort({ createdAt: -1 }).lean(),
@@ -236,11 +225,7 @@ const dashboardController = {
     // /dashboard/renter - what the current user is borrowing
     getDashboardRenter: async function (req, res) {
         try {
-            const user = await getCurrentUser(req);
-
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             const [rentals, requests] = await Promise.all([
                 Rental.find({ renter: user._id })
@@ -254,35 +239,35 @@ const dashboardController = {
             const currentRented = rentals
                 .filter((rental) => OUT_STATUSES.includes(rental.status))
                 .map((rental) => {
-            const meta = statusMeta(rental.status);
+                    const meta = statusMeta(rental.status);
 
-            let image;
-            let title;
-            if (rental.item) {
-                image = rental.item.image;
-                title = rental.item.title;
-            } else {
-                image = `/assets/images/items/notfound.png`;
-                title = `Deleted item`;
-            }
+                    let image;
+                    let title;
+                    if (rental.item) {
+                        image = rental.item.image;
+                        title = rental.item.title;
+                    } else {
+                        image = `/assets/images/items/notfound.png`;
+                        title = `Deleted item`;
+                    }
 
-            let listerName;
-            if (rental.lister) {
-                listerName = `${rental.lister.firstName} ${rental.lister.lastName}`;
-            } else {
-                listerName = `Unknown`;
-            }
+                    let listerName;
+                    if (rental.lister) {
+                        listerName = `${rental.lister.firstName} ${rental.lister.lastName}`;
+                    } else {
+                        listerName = `Unknown`;
+                    }
 
-            return {
-                image: image,
-                title: title,
-                listerName: listerName,
-                dueDate: formatDate(rental.dueDate),
-                daysLeft: daysLeftText(rental.dueDate),
-                rentTotal: peso(rental.rentalFee),
-                badge: meta.badge
-            };
-        });
+                    return {
+                        image: image,
+                        title: title,
+                        listerName: listerName,
+                        dueDate: formatDate(rental.dueDate),
+                        daysLeft: daysLeftText(rental.dueDate),
+                        rentTotal: peso(rental.rentalFee),
+                        badge: meta.badge
+                    };
+                });
 
             const now = new Date();
             const spendThisMonth = rentals

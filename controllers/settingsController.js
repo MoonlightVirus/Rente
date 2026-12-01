@@ -10,80 +10,33 @@ function imageDataUri(file) {
 
 const settingsController = {
     getAccountSettings: async function (req, res) {
-        let user = null;
-
-        if (req.session && req.session.userId) {
-            user = await User.findById(req.session.userId);
-        } else {
-            user = null; 
-        }
-
-        if (!user) {
-            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-        }
+        const user = await User.findById(req.userId);
 
         res.render('settings/account-settings', { user: user });
     },
 
     getPrivacySettings: async function (req, res) {
-        let user = null;
+        const user = await User.findById(req.userId);
 
-        if (req.session && req.session.userId) {
-            user = await User.findById(req.session.userId);
-        } else {
-            user = null; 
-        }
-
-        if (!user) {
-            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-        }
         res.render('settings/privacy-settings', { user: user });
     },
 
     getNotificationSettings: async function (req, res) {
-        let user = null;
+        const user = await User.findById(req.userId);
 
-        if (req.session && req.session.userId) {
-            user = await User.findById(req.session.userId);
-        } else {
-            user = null; 
-        }
-
-        if (!user) {
-            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-        }
         res.render('settings/notification-settings', { user: user });
     },
 
     getHelpCenter: async function (req, res) {
-        let user = null;
+        const user = await User.findById(req.userId);
 
-        if (req.session && req.session.userId) {
-            user = await User.findById(req.session.userId);
-        } else {
-            user = null; 
-        }
-
-        if (!user) {
-            return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-        }
         res.render('settings/help-center', { user: user });
     },
 
-    // change password (plain text for now)
+    // change password 
     changePassword: async function (req, res) {
         try {
-            let user = null;
-
-            if (req.session && req.session.userId) {
-                user = await User.findById(req.session.userId);
-            } else {
-                user = null; 
-            }
-
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             if (user.password !== req.body.currentPassword) {
                 return res.redirect(`/settings/account`);
@@ -106,17 +59,7 @@ const settingsController = {
     // upload government ID and mark user as verified
     uploadId: async function (req, res) {
         try {
-            let user = null;
-
-            if (req.session && req.session.userId) {
-                user = await User.findById(req.session.userId);
-            } else {
-                user = null; 
-            }
-
-            if (!user) {
-                return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-            }
+            const user = await User.findById(req.userId);
 
             if (req.file) {
                 user.verificationDetails = user.verificationDetails || {};
