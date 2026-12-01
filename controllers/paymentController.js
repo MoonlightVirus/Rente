@@ -53,7 +53,8 @@ const paymentController = {
                     .populate('owner')
                     .lean();
             }
-
+            if(!item)
+                return res.status(404).send('Item not found');
             const checkout = req.session.checkout;
             const hasMatchingCheckout = checkout && String(checkout.itemId) === String(itemId);
             const minDate = dateInputValue(0);
@@ -75,11 +76,18 @@ const paymentController = {
                 returnDate = addDays(startDate, minDays);
             }
             let listerTemp = null;
-            if (item) listerTemp = item.owner;
+
+            listerTemp = item.owner;
+            let itemTBBPrice = Number(item.tbbPrice) || 0;
+            const is_tbb_available = item.listingType === `Try-Before-Buy` && itemTBBPrice > 0;
+            
+            
             res.render('payment/payment-page-options', {
                 item,
                 itemId,
                 lister: listerTemp,
+                tbbPrice: itemTBBPrice,
+                isTryBeforeBuyAvailable: is_tbb_available,
                 isListerVerified: Boolean(
                     item && item.owner &&
                     item.owner.verificationDetails &&
@@ -109,15 +117,25 @@ const paymentController = {
             if (!isValidRange(startDate, returnDate, item)) {
                 return res.status(400).send('Invalid rental dates');
             }
+            const wantedTBB = req.body.tryBeforeBuy === `Try-Before-Buy`;
 
+            if(wantedTBB && item.listingType !== `Try-Before-Buy`){
+                return res.status(400).send('Invalid rental type');
+            }
+            let tempPlan;
+            if(wantedTBB){
+                tempPlan = `Try-Before-Buy`;
+            }else{
+                tempPlan = `Rent Only`;
+            }
             req.session.checkout = {
                 itemId,
                 startDate,
                 returnDate,
-                plan: req.body.plan || ''
+                plan: tempPlan
             };
 
-            res.redirect(303, `/payment/payment/${itemId}`);
+            res.redirect(303, `/payment/payment/${itemId}`); //redirects you to the final payment page after you submit the form
         },
         function (err, req, res) {
             res.status(500).send('Error saving checkout details');
@@ -189,8 +207,6 @@ const paymentController = {
     submitPaymentRequest: tryCatch(
         async function (req, res) {
             const renterId = req.userId;
-            if (!renterId) return res.redirect('/login');
-
             const itemId = req.params.itemId;
             const checkout = req.session.checkout;
 
@@ -210,6 +226,7 @@ const paymentController = {
             const rentalDays = Math.max(1, Math.ceil((endDate - startDate) / 86400000)+1);
             const rentalFeeTemp = rentalDays * (item.dailyRate || 0) ;
             const totalFeeTemp = rentalFeeTemp+(item.deposit || 0);
+            const tbbPriceTemp = item.tbbPrice || 0;
 
             const newRental = await Rental.create({
                 item: item._id,
@@ -221,7 +238,9 @@ const paymentController = {
                 rentalFee: rentalFeeTemp,
                 deposit: item.deposit || 0,
                 totalFee: totalFeeTemp, //added total fee
-                status: 'pending'
+                status: 'pending',
+                listingType: checkout.plan || 'Rent Only',
+                tbbPrice: tbbPriceTemp
             });
 
             await User.findByIdAndUpdate(renterId, {

@@ -61,15 +61,24 @@
 
         <div class="full-wrapper">
             <label for="try-before-buy">
+
+                {{#if isTryBeforeBuyAvailable}}
+                    <h3>Php {{tbbPrice}}</h3>
+                {{/if}}
                 <div>
                     <h2>Try Before You Buy</h2>
                     <span id="tbb-description">Check this option if you want to try the item before buying it.</span>
-
+                    {{#if isTryBeforeBuyAvailable}}
+                        <span id="tbb-availability">This option is available for this item.</span>
+                    {{else}}
+                        <span id="tbb-availability">This option is not available for this item.</span>
+                    {{/if}}
                     <span id="tbb-status"></span>
                 </div>
             </label>
-            <input type="checkbox" id="try-before-buy" name="tryBeforeBuy"> 
-
+            <input type="checkbox" id="try-before-buy" name="tryBeforeBuy" value="Try-Before-Buy"
+            {{#unless isTryBeforeBuyAvailable}}disabled{{/unless}}> <!-- equivalent to if not isTryBeforeBuyAvailable -->
+            
         </div>
 
 

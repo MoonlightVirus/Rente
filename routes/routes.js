@@ -134,6 +134,7 @@ app.get('/rental-terms', pageController.getRentalTerms);
 
 
 // ====================== PAYMENT ROUTES ====================== //
+app.get('/payment/pricing/:itemId', checkSession, paymentController.getItemPricing);
 app.get('/payment/payment/:itemId', checkSession, paymentController.getPaymentPayment);
 app.post('/payment/payment/:itemId', checkSession, paymentController.submitPaymentRequest);
 
