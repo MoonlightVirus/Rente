@@ -24,12 +24,30 @@ $(document).ready(function () {
     function _loadPricing(){
         return $.getJSON(`/payment/pricing/${itemID}`);
     }
+    const displayModel = {
+        selectedDays: 0,
+        rentalFee: 0,
+        estimatedFee: 0
+    }
     function _updateView(targetModel){
-        let v_selectedDays = targetModel.selectedDays;
-        let v_rentalFee = targetModel.rentalFee;
-        let v_estimatedFee = targetModel.estimatedFee;
 
-        $('#estimated-fee').removeClass('estimate-error');
+        function paint(){
+            $('#selected-days').text(Math.round(displayModel.selectedDays));
+            $('#rental-fee').text(_displayMoney(displayModel.rentalFee));
+            $('#estimated-fee').text(_displayMoney(displayModel.estimatedFee));
+            $('#estimated-fee').removeClass('estimate-error');
+        }
+        gsap.to(displayModel, {
+            selectedDays: targetModel.selectedDays,
+            rentalFee: targetModel.rentalFee,
+            estimatedFee: targetModel.estimatedFee,
+            duration: 0.35,
+            ease: "power2.inOut",
+            overwrite: true,
+            onUpdate: paint
+        });
+
+        
     }
     function _calculateFees(){
         const startVal = $('#startDate').val(); //get start dates and end dates val from html dates
@@ -84,9 +102,10 @@ $(document).ready(function () {
             estimateModel.maxDays = tempPricing.maxDays;
             pricingLoaded = true;
             _calculateFees();
-            _updateView();
+            _updateView(estimateModel);
         }catch(error){
-            $('#estimated-fee').text('(Couldn\'t load fee)').addClass('.estimate-error');
+            gsap.killTweensOf(displayModel);
+            $('#estimated-fee').text('(Couldn\'t load fee)').addClass('estimate-error');
 
         }finally{
             pricingRequest = false;
@@ -199,27 +218,5 @@ $(document).ready(function () {
         newPaymentFullCard.find(".labelcard").attr("for", newButtonID);
 
         wrapperReference.append(newPaymentFullCard);
-    }
-
-    if (paymentfullcard.length > 0 && wrapperReference.length > 0) {
-        createNewPaymentCard(
-            "DAILY!",
-            "268",
-            "Perfect for short-term users!",
-            `Access to all daily features
-            Unlimited browsing
-            Standard customer support
-            No recurring payments`
-        );
-
-        createNewPaymentCard(
-            "Try then Buy!",
-            "268",
-            "Perfect for short-term users!",
-            `Access to all daily features
-            Unlimited browsing
-            Standard customer support
-            No recurring payments`
-        );
     }
 });
