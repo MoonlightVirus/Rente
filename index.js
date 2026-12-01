@@ -43,8 +43,7 @@ hbs.registerHelper('isSelected', function (a, b) {
 
 
 dotenv.config();
-const port = process.env.PORT;
-const hostname = process.env.HOSTNAME;
+port = process.env.PORT;
 
 // MongoDB connection (via models/db.js)
 // If the connection is successful, the Express server will start listening for requests. If not, an error will be logged.
@@ -72,8 +71,8 @@ database.connect()
         });
 
         //connection
-        app.listen(port, hostname, function() {
-            console.log(`Server running at: http://` + hostname + `:` + port);
+        app.listen(port, function() {
+            console.log(`Server running at: http://:` + port);
         });
     })
     .catch(function (err) {

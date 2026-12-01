@@ -22,7 +22,7 @@ function addDays(targetDate, days){
 function isValidRange(startDate, returnDate, item){
     const start = new Date(startDate + 'T00:00:00');
     const end = new Date(returnDate+'T00:00:00');
-    const days = Math.ceil((end-start)/ 86400000); //subtracting two dates together returns milliseconds
+    const days = Math.ceil((end-start)/ 86400000) + 1; //subtracting two dates together returns milliseconds
     return start >= new Date(dateInputValue(0)+'T00:00:00')&& (days>= (item.minDays || 1 )) && (days <=(item.maxDays|| 31));
 }
 
@@ -123,7 +123,30 @@ const paymentController = {
             res.status(500).send('Error saving checkout details');
         }
     ),
+    getItemPricing: tryCatch(
+        async function (req, res){
+            const item = await Item.findById(req.params.itemId).lean(); //locate where the item is thru url params
+            if(!item){
+                return res.status(404).json(
+                    {error: 'Error, item is not found'}
+                )
+            }
 
+            res.json(
+                {
+                    dailyRate: item.dailyRate || 0,
+                    deposit: item.deposit || 0,
+                    minDays: item.minDays || 1,
+                    maxDays: item.maxDays || 31
+                }
+            );
+        },
+        function(error, req, res){
+            res.status(500).json(
+                {error: 'Error, cannot load price'}
+            )
+        }
+    ),
     getPaymentPayment: tryCatch(
         async function (req, res) {
             const itemId = req.params.itemId;
@@ -184,7 +207,7 @@ const paymentController = {
 
             const startDate = new Date(checkout.startDate + 'T00:00:00');
             const endDate = new Date(checkout.returnDate + 'T00:00:00');
-            const rentalDays = Math.max(1, Math.ceil((endDate - startDate) / 86400000));
+            const rentalDays = Math.max(1, Math.ceil((endDate - startDate) / 86400000)+1);
             const rentalFeeTemp = rentalDays * (item.dailyRate || 0) ;
             const totalFeeTemp = rentalFeeTemp+(item.deposit || 0);
 
