@@ -12,7 +12,8 @@ $(document).ready(function () {
         maxDays: 30,
         selectedDays: 0,
         rentalFee: 0,
-        estimatedFee: 0
+        estimatedFee: 0,
+        validity: true
     }; //setup a temporary model for the frontend js
 
 
@@ -27,22 +28,28 @@ $(document).ready(function () {
     const displayModel = {
         selectedDays: 0,
         rentalFee: 0,
-        estimatedFee: 0
+        estimatedFee: 0,
+        validity: true
     }
     function _updateView(targetModel){
 
         function paint(){
-            $('#selected-days').text(Math.round(displayModel.selectedDays));
+            if(displayModel.validity && displayModel.selectedDays > 0){
+                $('#selected-days').text(Math.round(displayModel.selectedDays));
+            }else{
+                $('#selected-days').text("Invalid");
+            }
             $('#rental-fee').text(_displayMoney(displayModel.rentalFee));
             $('#estimated-fee').text(_displayMoney(displayModel.estimatedFee));
+            $('#deposit-fee').text(_displayMoney(estimateModel.deposit));
             $('#estimated-fee').removeClass('estimate-error');
         }
         gsap.to(displayModel, {
             selectedDays: targetModel.selectedDays,
             rentalFee: targetModel.rentalFee,
             estimatedFee: targetModel.estimatedFee,
-            duration: 0.35,
-            ease: "power2.inOut",
+            duration: 0.4,
+            ease: "power1.out",
             overwrite: true,
             onUpdate: paint
         });
@@ -62,6 +69,10 @@ $(document).ready(function () {
             estimateModel.selectedDays = 0;
             estimateModel.rentalFee = 0;
             estimateModel.estimatedFee = 0;
+            estimateModel.validity = false;
+        }
+        function sameDay(){
+            estimateModel.selectedDays = 1;
         }
 
         if(!startVal || !endVal){
@@ -73,13 +84,19 @@ $(document).ready(function () {
             const end = new Date(endVal + 'T00:00:00');
             const days = Math.ceil((end - start) / MS_PER_DAY); //convert the milliseconds to actual days
 
-        if(!Number.isFinite(days) || days <= 0){
+        if(!Number.isFinite(days) || days < 0){
             zero();
             return;
         }
-    estimateModel.selectedDays = days;
+        if(days==0){
+            estimateModel.selectedDays = 1;
+        }else{
+            estimateModel.selectedDays = days;
+        }
+
     estimateModel.rentalFee = days * estimateModel.dailyRate;
     estimateModel.estimatedFee = estimateModel.rentalFee + estimateModel.deposit;
+    estimateModel.validity = true;
     }
 
     async function updateEstimate(){
