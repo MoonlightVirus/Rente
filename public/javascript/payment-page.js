@@ -71,10 +71,6 @@ $(document).ready(function () {
             estimateModel.estimatedFee = 0;
             estimateModel.validity = false;
         }
-        function sameDay(){
-            estimateModel.selectedDays = 1;
-        }
-
         if(!startVal || !endVal){
             zero();
             return; //if theres no dates, return a version of the estimate being al 0
@@ -82,18 +78,14 @@ $(document).ready(function () {
 
             const start = new Date(startVal + 'T00:00:00'); //if it passed checks start parsing both dates at midnight
             const end = new Date(endVal + 'T00:00:00');
-            const days = Math.ceil((end - start) / MS_PER_DAY); //convert the milliseconds to actual days
+            const days = Math.ceil((end - start) / MS_PER_DAY)+1; //convert the milliseconds to actual days
 
         if(!Number.isFinite(days) || days < 0){
             zero();
             return;
         }
-        if(days==0){
-            estimateModel.selectedDays = 1;
-        }else{
-            estimateModel.selectedDays = days;
-        }
 
+    estimateModel.selectedDays = days;
     estimateModel.rentalFee = days * estimateModel.dailyRate;
     estimateModel.estimatedFee = estimateModel.rentalFee + estimateModel.deposit;
     estimateModel.validity = true;
