@@ -68,7 +68,7 @@ database.connect()
 
         //connection
         app.listen(port, function() {
-            console.log(`Server running at: http://` + hostname + `:` + port);
+            console.log(`Server running at: http://:` + port);
         });
     })
     .catch(function (err) {
