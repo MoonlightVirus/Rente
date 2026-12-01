@@ -113,6 +113,7 @@
 
                 </div>
 
+                {{#unless isClosed}}
                 <form class="add-offer-form" id="offer-form" action="/item-requests/{{request.id}}/comments" method="post">
                     <h4 class="form-sub-title">Have an item for this renter? Drop your offer or link:</h4>
                     <textarea class="offer-textarea" id="offer-text-input" name="body" rows="3" placeholder="Leave a message or paste your listing link here..." required></textarea>
@@ -122,6 +123,7 @@
                         <button type="submit" class="submit-offer-btn">Comment</button>
                     </div>
                 </form>
+                {{/unless}}
 
 
             </div>
