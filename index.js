@@ -50,7 +50,6 @@ hbs.registerHelper('isSelected', function (a, b) {
 
 dotenv.config();
 port = process.env.PORT;
-hostname = process.env.HOSTNAME;
 
 // MongoDB connection (via models/db.js)
 database.connect()
@@ -65,7 +64,7 @@ app.use('/', routes);
 
 
 //connection
-app.listen(port, hostname, function() {
+app.listen(port, function() {
     console.log(`Server running at: `);
-    console.log(`http://` + hostname + `:` + port);
+    console.log(`http://` +  `:` + port);
 });
