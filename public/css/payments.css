@@ -1,4 +1,7 @@
-
+.estimate-error {
+    color: #d32f2f;
+    font-weight: bold;
+}
 
 .page-buttons {
     display: flex;
