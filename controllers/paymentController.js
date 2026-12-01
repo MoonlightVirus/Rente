@@ -119,7 +119,7 @@ const paymentController = {
             }
             const wantedTBB = req.body.tryBeforeBuy === `Try-Before-Buy`;
 
-            if(wantedTBB && item.listingType !== `Try-Before-Buy`){
+            if(wantedTBB && (item.listingType !== `Try-Before-Buy` || Number(item.tbbPrice) <= 0)){
                 return res.status(400).send('Invalid rental type');
             }
             let tempPlan;
@@ -223,11 +223,16 @@ const paymentController = {
 
             const startDate = new Date(checkout.startDate + 'T00:00:00');
             const endDate = new Date(checkout.returnDate + 'T00:00:00');
-            const rentalDays = Math.max(1, Math.ceil((endDate - startDate) / 86400000)+1);
+            const rawRentalDays = Math.ceil((endDate - startDate) / 86400000);
+            const rentalDays = Math.max(1, rawRentalDays + 1);
             const rentalFeeTemp = rentalDays * (item.dailyRate || 0) ;
             const totalFeeTemp = rentalFeeTemp+(item.deposit || 0);
-            const tbbPriceTemp = item.tbbPrice || 0;
-
+            let tbbPriceTemp = 0;
+            if(checkout.plan === `Try-Before-Buy` && Number(item.tbbPrice) > 0){
+                tbbPriceTemp = item.tbbPrice || 0;
+            }else{
+                tbbPriceTemp = 0;
+            }
             const newRental = await Rental.create({
                 item: item._id,
                 lister: item.owner,

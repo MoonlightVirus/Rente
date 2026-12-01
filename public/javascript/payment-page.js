@@ -32,7 +32,7 @@ $(document).ready(function () {
         validity: true
     }
     function _updateView(targetModel){
-
+        displayModel.validity = targetModel.validity;
         function paint(){
             if(displayModel.validity && displayModel.selectedDays > 0){
                 $('#selected-days').text(Math.round(displayModel.selectedDays));
@@ -78,9 +78,9 @@ $(document).ready(function () {
 
             const start = new Date(startVal + 'T00:00:00'); //if it passed checks start parsing both dates at midnight
             const end = new Date(endVal + 'T00:00:00');
-            const days = Math.ceil((end - start) / MS_PER_DAY)+1; //convert the milliseconds to actual days
-
-        if(!Number.isFinite(days) || days < 0){
+            const rawDays = Math.ceil((end - start) / MS_PER_DAY); //convert the milliseconds to actual days
+            const days = rawDays + 1; //add 1 to include the start date as a day
+        if(!Number.isFinite(rawDays) || rawDays < 0){
             zero();
             return;
         }
