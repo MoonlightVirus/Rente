@@ -343,7 +343,7 @@ const profileController = {
         item.rules = req.body.rules || '';
 
         await item.save();
-        res.redirect('/profile/listings');
+        res.redirect('/item-details/' + item._id);
     },
 
     /**
