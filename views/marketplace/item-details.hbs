@@ -112,7 +112,7 @@
 
             <div class="info-tab-panel" id="panel-description" data-panel="description">
                 <div id="item-more-info-content">
-                    <p>{{item.description}}</p>
+                    <p style="white-space: pre-wrap;">{{item.description}}</p>
                 </div>
             </div>
 
@@ -172,7 +172,7 @@
             <div class="info-tab-panel" id="panel-rentalterms" data-panel="rentalterms" hidden>
                 <div id="item-more-info-content-terms">
                     {{#if item.rules}}
-                        <p>{{item.rules}}</p>
+                        <p style="white-space: pre-wrap;">{{item.rules}}</p>
                     {{else}}
                         <p>No specific rental terms for this item.</p>
                     {{/if}}
