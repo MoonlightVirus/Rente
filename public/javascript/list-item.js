@@ -112,6 +112,24 @@ $(document).ready(function(){
         $(this).addClass('active');
     });
 
-    
+    //try-before-buy price setting only appears if its radio option is checked
+
+    $("input[name='listingType']").click(function() {
+        if($("input[value='Try-Before-Buy']").is(':checked')){
+            $('#tbb-location-container').prop('hidden', false);
+        }
+        else{
+            $('#tbb-location-container').prop('hidden', true);
+        }
+    });
+
+    //for edit-listing, tbb price shows up automatically bc tbb radio option is checked
+    if($("input[value='Try-Before-Buy']").is(':checked')){
+        $('#tbb-location-container').prop('hidden', false);
+    }
+    else{
+        $('#tbb-location-container').prop('hidden', true);
+    }
+  
 
 });

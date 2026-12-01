@@ -1,6 +1,7 @@
 const User = require(`../models/UserModel.js`);
 const Item = require(`../models/ItemModel.js`);
 const Rental = require(`../models/RentalModel.js`);
+const Review = require("../models/ReviewModel.js");
 
 // helper function to return converted image bytes to data URI for mongodb
 function imageDataUri(file) {
@@ -105,8 +106,18 @@ const profileController = {
             return res.redirect('/login?error=Unauthorized Access! Please Login First!');
         }
 
+        const filter = { owner: user._id };
+
+        if (req.query.search) {
+            const regex = new RegExp(req.query.search, `i`);
+            filter.$or = [
+                { title: regex },
+                { description: regex }
+            ];
+        }
+
         const listings = user
-            ? await Item.find({ owner: user._id }).sort({ createdAt: -1 }).lean()
+            ? await Item.find(filter).sort({ createdAt: -1 }).lean()
             : [];
 
         // All rentals for this user's items, to show the latest rental state
@@ -147,6 +158,7 @@ const profileController = {
             listings: listingsWithRental,
             renterStars: drawStars(user.renterScore),
             listerStars: drawStars(user.listerScore),
+            listingsSearch: req.query.search || ``
         });
     },
 
@@ -156,9 +168,26 @@ const profileController = {
         if (!user) {
             return res.redirect('/login?error=Unauthorized Access! Please Login First!');
         }
+
+        const filter = { renter:  user._id};
+
+
+        if (req.query.search) {
+            const regex = new RegExp(req.query.search, `i`);
+            const rentalItem = await Item.find({
+                $or: [
+                    { title: regex },
+                    { description: regex }
+                ]
+            })
+            .select(`_id`)
+            .lean();
+
+            filter.item = { $in: rentalItem.map((i) => i._id) };
+        }
         
         const rentals = user
-            ? await Rental.find({ renter: user._id })
+            ? await Rental.find(filter)
                 .populate('item')
                 .populate('lister')
                 .sort({ createdAt: -1 })
@@ -168,7 +197,8 @@ const profileController = {
             user: user, 
             rentals: rentals,
             renterStars: drawStars(user.renterScore),
-            listerStars: drawStars(user.listerScore)
+            listerStars: drawStars(user.listerScore),
+            historySearch: req.query.search || ``
         });
     },
 
@@ -259,15 +289,28 @@ const profileController = {
             return res.status(404).send('Lister not found');
         }
 
-        const listings = await Item.find({ owner: user._id, status: { $in: ['active', 'Available'] } })
+        const filter = { owner: user._id, status: { $in: ['active', 'Available'] } };
+
+        if (req.query.search) {
+            const regex = new RegExp(req.query.search, `i`);
+            filter.$or = [
+                { title: regex },
+                { description: regex }
+            ];
+        }
+
+        const listings = await Item.find(filter)
             .sort({ createdAt: -1 })
             .lean();
 
         res.render('profile/lister-profile', {
             user: user,
+            userFN: user.firstName,
+            userLN: user.lastName,
             listings: listings,
             renterStars: drawStars(user.renterScore),
-            listerStars: drawStars(user.listerScore)
+            listerStars: drawStars(user.listerScore),
+            listingsSearch: req.query.search || ``
         });
     },
 
@@ -285,12 +328,19 @@ const profileController = {
             return res.redirect('/profile/listings');
         }
 
+        var itemTBBPrice = Number(req.body.tbbPrice);
+
+        if(req.body.listingType === 'Rent Only'){
+            itemTBBPrice = 0;
+        }
+
         item.title = req.body.title;
         item.description = req.body.description;
         item.category = req.body.category;
         item.condition = req.body.condition;
         item.listingType = req.body.listingType;
         item.dailyRate = Number(req.body.dailyRate);
+        item.tbbPrice = itemTBBPrice;
         item.deposit = Number(req.body.deposit) || 0;
         item.minDays = Number(req.body.minDays) || 1;
         item.maxDays = Number(req.body.maxDays) || 30;
@@ -308,6 +358,8 @@ const profileController = {
         } 
 
         await Item.deleteOne({_id: item._id}); 
+
+        await Review.deleteMany({item: item._id}); 
 
         await User.updateOne(
             {_id: req.session.userId},

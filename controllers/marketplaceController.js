@@ -6,6 +6,7 @@ const User = require(`../models/UserModel.js`);
 const Item = require(`../models/ItemModel.js`);
 const ItemRequest = require(`../models/ItemRequestModel.js`);
 const Review = require(`../models/ReviewModel.js`);
+const Rental = require(`../models/RentalModel.js`); 
 const { displayName, avatar, timeAgo, formatDate } = require(`./viewHelpers.js`);
 
 async function getCurrentUser(req) {
@@ -84,6 +85,13 @@ function getItemSort(sort) {
     
 }
 
+function getItemAvgRating(rating){
+    if(rating === undefined)
+        return 0;
+    else
+        return rating;
+}
+
 const marketplaceController = {
     getMarketplace: async function (req, res) {
         try {
@@ -152,6 +160,8 @@ const marketplaceController = {
                 avgRating.map((a) => [String(a._id), a.average]),
             );
 
+            
+
             res.render(`marketplace/marketplace`, {
                 listings: items.map((item) => ({
                     id: String(item._id),
@@ -166,7 +176,11 @@ const marketplaceController = {
                     verified: Boolean(item.owner
                         && item.owner.verificationDetails
                         && item.owner.verificationDetails.status === `verified`),
-                    avgRating: avgRatingByItem.get(String(item._id))?.toFixed(2),
+                    avgRating: Math.round((getItemAvgRating(avgRatingByItem.get(String(item._id))) + Number.EPSILON) * 100) / 100,       
+                    
+                    
+                    
+
                     avgRatingStars: [1, 2, 3, 4, 5].map((n) => ({
                                     full:  avgRatingByItem.get(String(item._id)) >= n,
                                     half:  avgRatingByItem.get(String(item._id)) >= n - 0.5 && avgRatingByItem.get(String(item._id)) < n,
@@ -420,6 +434,7 @@ const marketplaceController = {
                 condition: req.body.condition,
                 listingType: req.body.listingType,
                 dailyRate: Number(req.body.dailyRate),
+                tbbPrice: Number(req.body.tbbPrice) || 0,
                 deposit: Number(req.body.deposit) || 0,
                 minDays: Number(req.body.minDays) || 1,
                 maxDays: Number(req.body.maxDays) || 30,
@@ -478,7 +493,20 @@ const marketplaceController = {
                 reviewText: r.reviewText,
                 stars: [1, 2, 3, 4, 5].map((n) => ({ filled: n <= r.rating }))
             }));
-        
+
+                    
+            let canReview = false;
+
+            if (user) {
+                const completedRental = await Rental.findOne({
+                    item: item._id,
+                    renter: user._id,
+                    status: `completed`
+                }).lean();
+
+                canReview = Boolean(completedRental);
+            }
+            
             console.log('DEBUG getItemDetails session:', req.session && req.session.userId ? String(req.session.userId) : 'none', 'owner:', item.owner && item.owner._id ? String(item.owner._id) : String(item.owner));
             res.render(`marketplace/item-details`, {
                 item: {
@@ -493,6 +521,7 @@ const marketplaceController = {
                     location: item.location || `—`,
                     rules: item.rules || ``,
                     dailyRate: Number(item.dailyRate || 0).toLocaleString(`en-PH`),
+                    tbbPrice: Number(item.tbbPrice || 0).toLocaleString(`en-PH`),
                     deposit: Number(item.deposit || 0).toLocaleString(`en-PH`),
                     minDays: item.minDays || 1,
                     maxDays: item.maxDays || 30,
@@ -524,7 +553,8 @@ const marketplaceController = {
                         && user.verificationDetails.status === `verified`)
                 },
                 isOwner: Boolean(req.session && req.session.userId && String(item.owner && item.owner._id ? item.owner._id : item.owner) === String(req.session.userId)),
-                reviews: reviews
+                reviews: reviews,
+                canReview: canReview
             });
         } catch (err) {
             if (err && err.name === `CastError`) {
@@ -565,7 +595,7 @@ const marketplaceController = {
             const item = await Item.findById(req.params.id);
             if (!item) {
                 return res.status(404).send(`Item not found`);
-            }
+            }  
 
             const rating = Number(req.body.rating);
             if (!Number.isInteger(rating) || rating < 1 || rating > 5) {

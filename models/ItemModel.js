@@ -39,6 +39,10 @@ const itemSchema = new mongoose.Schema({
         required: true,
         min: 0
     },
+    tbbPrice:{
+        type: Number,
+        min: 0
+    },
     deposit: {
         type: Number,
         default: 0,

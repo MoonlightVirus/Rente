@@ -64,21 +64,43 @@
             {{#if item.isTryBeforeBuy}}
             <div class="price-div">
                 <p>Try-Before-Buy Price:</p>
-                <p id="tbb-price">Price on request</p>
+                <p id="tbb-price">{{item.tbbPrice}}</p>
             </div>
             {{/if}}
 
             <div class="price-div">
                 <p>Security deposit:</p>
-                <p>Php {{item.deposit}}</p>
+                <p id="tbb-price">Php {{item.deposit}}</p>
+            </div>
+
+            <div class="price-div">
+                <p>Item Details:</p>
+                <p>Condition: <span class="other-price">{{item.condition}}</span></p>
+                <p>Category: <span class="other-price">{{item.category}}</span></p>
+                <br>
+                <p class="other-price">Listed on {{item.listedOn}}</p>
             </div>
 
             <!-- Moved the start and end date to payments-->
+            {{#unless isOwner}}
+            <div id="item-rent-now">
+                <form id="rent-form" method="GET" action="/payment/options/{{item.id}}">
+                    <input type="hidden" name="itemID" value="{{item.id}}">
+                    <button id="rent-btn">Rent Item</button>
+                </form>
+            </div>
+            {{/unless}}
+            {{#if isOwner}}
+            <div id="item-edit-delete">
+                <div id="edit-btn">
+                    <a href="/profile/listings/{{item.id}}/edit">Edit Listing</a>
+                </div>
+                <form action="/profile/listings/{{item.id}}/delete" method="POST">
+                    <button id="delete-btn" type="submit">Delete Listing</button>
+                </form>
+            </div>
+            {{/if}}
 
-            <form method="GET" action="/payment/options/{{item.id}}">
-                <input type="hidden" name="itemID" value="{{item.id}}">
-                <button id="rent-btn">Rent Now</button>
-            </form>
         </div>
 
         <div id="item-more-info">
@@ -90,14 +112,14 @@
 
             <div class="info-tab-panel" id="panel-description" data-panel="description">
                 <div id="item-more-info-content">
-                    <h2>Item details</h2>
-                    <p>{{item.condition}} &middot; {{item.category}} &middot; Listed {{item.listedOn}}</p>
                     <p>{{item.description}}</p>
                 </div>
             </div>
 
             <div class="info-tab-panel" id="panel-reviews" data-panel="reviews" hidden>
                 <div id="item-reviews-div">
+                    
+                    {{#if canReview}}
                     <div id="review-form">
                         <form id="item-review-form" action="/item-details-reviews/{{item.id}}" method="post">
                             <div class="disp-name-and-badge">
@@ -121,15 +143,15 @@
                             <button class="post-form-btn" id="submit-request-btn" type="submit">Post Review</button>
                         </form>
                     </div>
+                    {{/if}}
 
                     {{#each reviews}}
                         <div class="renter-review">
                             <div class="disp-name-and-badge">
                                 <p class="reviewer-name">{{reviewerName}}</p>
                                 {{#if verified}}<span class="iconOrange" id="icon-verified"></span>{{/if}}
-                                    <p>&middot;</p>
-                                    <p class="review-date">{{timeAgo}}</p>
                             </div>
+                            <p class="review-date">{{timeAgo}}</p>
                             <div class="star-rating">
                                 {{#each stars}}
                                     {{#if filled}}
@@ -142,7 +164,7 @@
                             <p class="review-comment">{{reviewText}}</p>
                         </div>
                     {{else}}
-                        <p class="empty-reviews">No reviews yet. Post the first one above.</p>
+                        <p class="empty-reviews">No reviews yet. Post the first one once you've rented out the item, and its status is "complete" on your renter dashboard or profile rent history.</p>
                     {{/each}}
                 </div>
             </div>
@@ -172,16 +194,6 @@
                     {{/if}}
                 </div>
             </div>
-            {{#if isOwner}}
-            <div id="item-edit-delete">
-                <div id="edit-btn">
-                    <a href="/profile/listings/{{item.id}}/edit">Edit Listing</a>
-                </div>
-                <form action="/profile/listings/{{item.id}}/delete" method="POST">
-                    <button id="delete-btn" type="submit">Delete Listing</button>
-                </form>
-            </div>
-            {{/if}}
     </main>
 
    

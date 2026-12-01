@@ -115,15 +115,12 @@
                             <span class="history-count">{{rentals.length}} Items Rented</span>
                         </h2>
                         <div class="history-search-bar">
-                            <div class="history-search-input-wrapper">
-                                <input class="history-search-input" type="search" placeholder="Search your Rental History">
+                            <form class="history-search-input-wrapper" action="/profile/history/{{user._id}}" method="get" role="search">
+                                <input class="history-search-input" name="search" value="{{historySearch}}" type="search" placeholder="Search your Rental History">
                                 <button class="history-search-btn" type="submit">
                                     <span class="iconWhite" id="icon-search-btn"></span>
                                 </button>
-                            </div>
-                            <button class="filter-btn" type="button">
-                                <span class="iconOrange" id="icon-filter"></span>
-                            </button>
+                            </form>
                         </div>
                     </div>
 

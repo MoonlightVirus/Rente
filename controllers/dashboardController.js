@@ -301,10 +301,12 @@ const dashboardController = {
                 user: user,
                 currentRented: currentRented,
                 requests: requests.map((request) => ({
+                    id: request._id,
                     title: request.title,
                     description: request.description,
                     offersCount: request.offersCount,
-                    timeAgo: timeAgo(request.createdAt)
+                    timeAgo: timeAgo(request.createdAt),
+                    isClosed: request.status === `closed`
                 })),
                 spend: {
                     total: peso(spendThisMonth),

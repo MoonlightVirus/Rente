@@ -72,7 +72,7 @@
             <div class="settings-section">
                 <h3 class="section-subtitle">Item Photos</h3>
                 <div class="image-upload-box">
-                    <p class="upload-hint">Upload up to 5 clear photos of your actual item. First photo will be the cover image.</p>
+                    <p class="upload-hint">Upload up to 5 clear photos of your actual item. First photo will be the cover image. NOTE: Photos only up to 2 MB size will be accepted.</p>
                     <label class="upload-id-btn" for="item-pic-input">
                         <span id="photo-upload-label">Choose Photos</span>
                         <input type="file" id="item-pic-input" name="imageFile" accept="image/*" multiple>
@@ -136,6 +136,16 @@
                         </div>
                     </div>
                 </div>
+
+                <div hidden class="location-container" id="tbb-location-container" >
+                    <div class="input-group">
+                        <label class="input-label" for="tbb-price">Try-Before-Buy Price (PHP)</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="tbb-price" name="tbbPrice" type="number" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
             <div class="settings-section">
@@ -160,7 +170,7 @@
             </div>
 
             <div class="form-actions">
-                <button class="cancel-btn" id="cancel-btn" type="button" >Cancel</button>
+                <a class="cancel-btn" id="cancel-btn" href="/dashboard">Cancel</a>
                 <button class="save-btn" id="publish-item-btn" type="submit">Publish Listing</button>
             </div>
         </form>

@@ -153,11 +153,11 @@
     align-items: center;
 }
 
-#item-rent {
+#item-rent:not(#item-edit-delete, #item-rent-now) {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
     justify-content: flex-start;
+    align-items: stretch;
     width: 100%;
     padding: 2rem 2.2rem;
     gap: 1.25rem;
@@ -213,7 +213,7 @@
     width: 100%;
 }
 
-.price-div > p:not(#rent-price, #tbb-price) {
+.price-div > p:not(#rent-price, #tbb-price, .other-price) {
     color: var(--muted);
     font-size: var(--capt);
 }
@@ -232,7 +232,12 @@
 #tbb-price {
     font-size: 1.1rem;
     font-weight: 600;
-    color: var(--primary);
+    color: var(--text);
+}
+
+.other-price{
+    color: var(--text);
+    font-size: var(--capt);
 }
 
 #item-rent > button{
@@ -406,8 +411,7 @@
 
 
 
-#review-date{
-    margin-left: -2.5em;
+.review-date{
     font-size: small;
     color: var(--muted);
 }
@@ -536,19 +540,29 @@
     cursor: pointer;
 }
 
+#rent-form{
+    display: flex;
+    flex-wrap: nowrap;
+    width: 90%;
+}
 
 
 /* --- item edit/delete buttons --- */
-#item-details-main > #item-edit-delete {
+#item-edit-delete, #item-rent-now {
     display: flex;
-    gap: 1em;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: space-evenly;
+    align-items: flex-end;
+    padding: 0;
+    margin-top: auto;
     background-color: none;
     border: none;
     box-shadow: none;
-    padding: 0px;
+}
+
+#item-edit-delete form {
+    width: 25%;
+    min-width: 200px;
 }
 
 
@@ -557,8 +571,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30%;
-    min-width: 240px;
+    width: 25%;
+    min-width: 200px;
     height: 3em;
     padding: 0 1em;
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
@@ -592,7 +606,6 @@
 }
 
 #rent-btn {
-    min-width: 80%;
     width: 100%;
     padding: 0.9rem 1.5rem;
     margin-top: 0.5rem;

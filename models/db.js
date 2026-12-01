@@ -1,12 +1,19 @@
-
+const dotenv = require(`dotenv`);
 // import module `mongoose`
 const mongoose = require('mongoose');
 
 // import module `User` from `../models/UserModel.js`
 const User = require('./UserModel.js');
 
+dotenv.config()
+var user = process.env.DB_USER
+var pw = process.env.DB_PW
+var cluster = process.env.DB_CLUSTER
+var name = process.env.DB_NAME
+
+
 // RenteDatabase is the name of the database
-const url = 'mongodb://localhost:27017/RenteDatabase';
+const url = 'mongodb+srv://' + user + ':' + pw + '@' + cluster + '.lc8hukp.mongodb.net/';
 
 // additional connection options
 const options = {};
