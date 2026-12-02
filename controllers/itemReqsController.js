@@ -121,7 +121,11 @@ const itemReqsController = {
                 { status: 'closed' }
             );
 
-            res.redirect('/item-requests/' + req.params.id);
+            if (req.headers['x-requested-with']==='XMLHttpRequest') { 
+                res.json({ success:true }); 
+            } else { 
+                res.redirect('/item-requests/' + req.params.id); 
+            }
         } catch (err) {
             console.error('closeRequest:', err);
             res.status(500).render('error', { errorMessage: 'Error closing request' });
