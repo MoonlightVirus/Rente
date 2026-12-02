@@ -68,6 +68,7 @@
     isolation: isolate;
     overflow: hidden;
     background-color: var(--primary);
+    min-height: 300px;
 }
 .payment-header-content{
     position: relative;
