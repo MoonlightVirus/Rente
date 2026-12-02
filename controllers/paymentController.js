@@ -88,6 +88,7 @@ const paymentController = {
                 lister: listerTemp,
                 tbbPrice: itemTBBPrice,
                 isTryBeforeBuyAvailable: is_tbb_available,
+                validDates,
                 isListerVerified: Boolean(
                     item && item.owner &&
                     item.owner.verificationDetails &&

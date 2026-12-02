@@ -33,6 +33,9 @@ $(document).ready(function () {
     }
     function _updateView(targetModel){
         displayModel.validity = targetModel.validity;
+        $('#submit-btn').prop('disabled', !targetModel.validity); 
+
+
         function paint(){
             if(displayModel.validity && displayModel.selectedDays > 0){
                 $('#selected-days').text(Math.round(displayModel.selectedDays));
@@ -88,7 +91,7 @@ $(document).ready(function () {
     estimateModel.selectedDays = days;
     estimateModel.rentalFee = days * estimateModel.dailyRate;
     estimateModel.estimatedFee = estimateModel.rentalFee + estimateModel.deposit;
-    estimateModel.validity = true;
+    estimateModel.validity = days >= estimateModel.minDays && days <= estimateModel.maxDays;
     }
 
     async function updateEstimate(){
