@@ -35,8 +35,4 @@ $(document).ready(function(){
         $('#submit-request-btn').text('Posting...').prop('disabled', true);
     });
 
-    $(document).on('submit', '#offer-form', function(){
-        $(this).find('.submit-offer-btn').text('Posting...').prop('disabled', true);
-    });
-
 });

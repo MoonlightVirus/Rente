@@ -9,6 +9,7 @@
         <link rel="stylesheet" type="text/css" href="../../css/profile.css">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script src="../../javascript/global-javascript.js" type="text/javascript"></script>
+        <script src="../../javascript/ajax.js" type="text/javascript"></script>
     </head>
     <body>
     {{> header}}
@@ -126,7 +127,7 @@
 
                     <!-- Rental History Item Cards -->
                     {{#each rentals}}
-                    <div class="history-card">
+                    <div class="history-card" id="lister-card" data-item-id="{{this.item._id}}" style="cursor: pointer;">
                         <div class="history-card-header">
                             <h3 class="lister-name">{{#if this.lister}}{{this.lister.firstName}} {{this.lister.lastName}}{{else}}Unknown{{/if}}</h3>
                             <span class="status-badge">{{this.status}}</span>
@@ -140,7 +141,7 @@
                             </div>
 
                             <div class="history-item-right">
-                                <h3 class="history-item-title">{{#if this.item}}{{this.item.title}}{{else}}Item{{/if}}</h3>
+                                <h3 class="history-item-title"><a href="/item-details/{{this.item._id}}" class="listing-title-link">{{this.item.title}}</a></h3>
                                 <p class="history-item-description">
                                     {{#if this.item}}{{this.item.description}}{{/if}}
                                 </p>
@@ -168,7 +169,7 @@
             </div>
         </div>
 
-
+        <script src="/javascript/profile.js" type="text/javascript"></script>
 
         {{> footer}}
 
