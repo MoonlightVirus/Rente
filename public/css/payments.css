@@ -85,18 +85,13 @@
     z-index: 1;
 }
 .payment-header-photo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    position: relative;
+    width: 240px;
+    height: 260px;
+    flex: 0 0 240px;
     object-fit: cover;
-    z-index: 0;
-    pointer-events: none;
-
-    /* keep the current "photo blended into the orange" look */
-    mask-image: linear-gradient(to left, transparent 0%, black 100%);
-    mix-blend-mode: multiply;
-    opacity: 0.55;
+    border-radius: 12px;
+    mask-image: linear-gradient(to right, #000 70%, transparent 100%);
 }
 .payment-header-info {
     display: flex;
