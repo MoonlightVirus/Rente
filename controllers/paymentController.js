@@ -69,12 +69,9 @@ const paymentController = {
 
                 let minDays = 1;
 
-                if (item && item.minDays) {
-                    minDays = item.minDays;
-                } else {
-                    startDate = minDate;
-                    returnDate = addDays(startDate, (item.minDays||1)-1);
-                }
+                startDate = minDate;
+                returnDate = addDays(startDate, (item.minDays||1)-1);
+            
 
                 returnDate = addDays(startDate, minDays);
             }
@@ -158,7 +155,7 @@ const paymentController = {
                     dailyRate: item.dailyRate || 0,
                     deposit: item.deposit || 0,
                     minDays: item.minDays || 1,
-                    maxDays: item.maxDays || 31
+                    maxDays: item.maxDays || 30
                 }
             );
         },
