@@ -1,5 +1,6 @@
 
 const PLACEHOLDER_AVATAR = `/assets/images/profile-picture-placeholder.jpg`;
+const PLACEHOLDER_ITEM = `/assets/images/items/notfound.png`;
 
 function displayName(user) {
     if (!user) return `Unknown`;
@@ -43,11 +44,18 @@ function fallbackLogin(req, res) {
     return null;
 }
 
+function coverImage(value) {
+    if (Array.isArray(value)) return value[0] || PLACEHOLDER_ITEM;
+    return value || PLACEHOLDER_ITEM;
+}
+
 module.exports = {
     PLACEHOLDER_AVATAR,
+    PLACEHOLDER_ITEM,
     displayName,
     avatar,
     formatDate,
     timeAgo,
-    fallbackLogin
+    fallbackLogin,
+    coverImage
 };

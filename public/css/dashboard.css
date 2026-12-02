@@ -848,3 +848,52 @@ td:first-child {
 .rental-action-btn:active {
     transform: translateY(0);
 }
+
+/* Accountability Section */
+.accountability-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.badge.conduct-good {
+    background: var(--statgreen);
+}
+
+.badge.conduct-warning {
+    background: var(--statyellow);
+    color: var(--text);
+}
+
+.badge.conduct-banned {
+    background: var(--statred);
+}
+
+.accountability-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.accountability-summary .num-card {
+    padding: 16px;
+}
+
+.accountability-note {
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: var(--capts);
+    font-weight: 600;
+}
+
+.status.resolved { background: var(--statgreen); }
+.status.locked   { background: var(--statred); }
+.status.review   { background: var(--statblue); }
+
+@media (max-width: 900px) {
+    .accountability-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

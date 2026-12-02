@@ -2,6 +2,7 @@ const User = require(`../models/UserModel.js`);
 const Item = require(`../models/ItemModel.js`);
 const Rental = require(`../models/RentalModel.js`);
 const Review = require("../models/ReviewModel.js");
+const { coverImage } = require(`./viewHelpers.js`);
 
 // helper function to return converted image bytes to data URI for mongodb
 function imageDataUri(file) {
@@ -145,6 +146,7 @@ const profileController = {
             const latest = latestRentalByItem[String(item._id)];
             const returned = returnedRentalByItem[String(item._id)];
             return Object.assign({}, item, {
+                image: coverImage(item.image),
                 rentalStatus: latest ? latest.status : null,
                 returnedRentalId: returned ? returned._id : null,
                 renterName: returned && returned.renter
@@ -193,9 +195,17 @@ const profileController = {
                 .sort({ createdAt: -1 })
                 .lean()
             : [];
+        const rentalsWithCover = rentals.map(function (rental) {
+            if (!rental.item) return rental;
+            return Object.assign({}, rental, {
+                item: Object.assign({}, rental.item, {
+                    image: coverImage(rental.item.image)
+                })
+            });
+        });
         res.render(`profile/history-profile`, { 
             user: user, 
-            rentals: rentals,
+            rentals: rentalsWithCover,
             renterStars: drawStars(user.renterScore),
             listerStars: drawStars(user.listerScore),
             historySearch: req.query.search || ``

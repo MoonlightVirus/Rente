@@ -4,21 +4,19 @@ const Rental = require(`../models/RentalModel.js`);
 const ItemRequest = require(`../models/ItemRequestModel.js`);
 
 // Rentals that still count as "the item is out right now".
-const OUT_STATUSES = [`pending`, `approved`, `active`, `overdue`, `returned`, `completed`];
+const OUT_STATUSES = [`pending`, `approved`, `active`, `overdue`, `returned`, `completed`, `damaged`, `not_returned`];
 
 // Rentals that have earned (or will earn) the lister money.
-const EARNING_STATUSES = [`active`, `overdue`, `returned`, `completed`];
+const EARNING_STATUSES = [`active`, `overdue`, `returned`, `completed`, `damaged`];
 
 const MONTH_LABELS = [`JAN`, `FEB`, `MAR`, `APR`, `MAY`, `JUN`, `JUL`, `AUG`, `SEP`, `OCT`, `NOV`, `DEC`];
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-const BORROW_LIMITS = {
-    1: 5000,
-    2: 10000,
-    3: 15000,
-    4: 25000,
-    5: 50000
-};
+const TIER_RULES = [
+    { tier: 1, label: `Tier 1`, borrowLimit: 500, minCompleted: 0, nextAt: 3 },
+    { tier: 2, label: `Tier 2`, borrowLimit: 15000, minCompleted: 3, nextAt: 10 },
+    { tier: 3, label: `Tier 3`, borrowLimit: Infinity, minCompleted: 10, nextAt: null }
+];
 
 async function getCurrentUser(req) {
     if (req.session && req.session.userId) {
@@ -73,6 +71,11 @@ function timeAgo(value) {
     return formatDate(value);
 }
 
+function coverImage(value) {
+    if (Array.isArray(value)) return value[0] || `/assets/images/items/notfound.png`;
+    return value || `/assets/images/items/notfound.png`;
+}
+
 // Table badge colors come from .status.rented / .status.overdue / .status.pending.
 function statusMeta(status) {
     switch (status) {
@@ -88,6 +91,10 @@ function statusMeta(status) {
             return { label: `APPROVED`, className: `rented`, badge: `APPROVED` };
         case `cancelled`:
             return { label: `CANCELLED`, className: `overdue`, badge: `CANCELLED` };
+        case `damaged`:
+            return { label: `DAMAGED`, className: `overdue`, badge: `DAMAGED` };
+        case `not_returned`:
+            return { label: `NOT RETURNED`, className: `overdue`, badge: `NOT RETURNED` };
         default:
             return { label: `RENTED`, className: `rented`, badge: `ACTIVE` };
     }
@@ -254,35 +261,35 @@ const dashboardController = {
             const currentRented = rentals
                 .filter((rental) => OUT_STATUSES.includes(rental.status))
                 .map((rental) => {
-            const meta = statusMeta(rental.status);
+                    const meta = statusMeta(rental.status);
 
-            let image;
-            let title;
-            if (rental.item) {
-                image = rental.item.image;
-                title = rental.item.title;
-            } else {
-                image = `/assets/images/items/notfound.png`;
-                title = `Deleted item`;
-            }
+                    let image;
+                    let title;
+                    if (rental.item) {
+                        image = coverImage(rental.item.image);
+                        title = rental.item.title;
+                    } else {
+                        image = `/assets/images/items/notfound.png`;
+                        title = `Deleted item`;
+                    }
 
-            let listerName;
-            if (rental.lister) {
-                listerName = `${rental.lister.firstName} ${rental.lister.lastName}`;
-            } else {
-                listerName = `Unknown`;
-            }
+                    let listerName;
+                    if (rental.lister) {
+                        listerName = `${rental.lister.firstName} ${rental.lister.lastName}`;
+                    } else {
+                        listerName = `Unknown`;
+                    }
 
-            return {
-                image: image,
-                title: title,
-                listerName: listerName,
-                dueDate: formatDate(rental.dueDate),
-                daysLeft: daysLeftText(rental.dueDate),
-                rentTotal: peso(rental.rentalFee),
-                badge: meta.badge
-            };
-        });
+                    return {
+                        image: image,
+                        title: title,
+                        listerName: listerName,
+                        dueDate: formatDate(rental.dueDate),
+                        daysLeft: daysLeftText(rental.dueDate),
+                        rentTotal: peso(rental.rentalFee),
+                        badge: meta.badge
+                    };
+                });
 
             const now = new Date();
             const spendThisMonth = rentals
@@ -301,16 +308,18 @@ const dashboardController = {
                 user: user,
                 currentRented: currentRented,
                 requests: requests.map((request) => ({
+                    id: String(request._id),
                     title: request.title,
                     description: request.description,
-                    offersCount: request.offersCount,
+                    offersCount: Array.isArray(request.comments) ? request.comments.length : 0,
                     timeAgo: timeAgo(request.createdAt)
                 })),
                 spend: {
                     total: peso(spendThisMonth),
                     deposit: peso(depositHeld)
                 },
-                metrics: buildMetrics(user, rentals)
+                metrics: buildMetrics(user, rentals),
+                accountability: buildAccountability(user, rentals)
             });
         } catch (err) {
             console.error(`getDashboardRenter:`, err);
@@ -318,6 +327,12 @@ const dashboardController = {
         }
     }
 };
+
+function tierForCompleted(completedCount) {
+    if (completedCount >= 10) return TIER_RULES[2];
+    if (completedCount >= 3) return TIER_RULES[1];
+    return TIER_RULES[0];
+}
 
 function buildMetrics(user, rentals) {
     const completed = rentals.filter((rental) => rental.status === `completed`);
@@ -327,8 +342,12 @@ function buildMetrics(user, rentals) {
     const onTimeRate = completed.length ? Math.round((onTime / completed.length) * 100) : 0;
     const itemCareRate = completed.length ? Math.round((refunded / completed.length) * 100) : 0;
 
-    const tier = user.renterRank || 1;
-    const progress = completed.length % 5;
+    const completedCount = completed.length;
+    const tierRule = tierForCompleted(completedCount);
+    const nextRule = TIER_RULES[tierRule.tier] || null; // tier is 1-based, next is at index = tier
+    const progressTarget = tierRule.nextAt;
+    const progressValue = progressTarget ? Math.min(completedCount, progressTarget) : completedCount;
+    const progressPercent = progressTarget ? Math.round((progressValue / progressTarget) * 100) : 100;
 
     return {
         trustScore: Number(user.renterScore || 0).toFixed(1),
@@ -338,13 +357,76 @@ function buildMetrics(user, rentals) {
             : `Not verified`,
         onTimeRate: onTimeRate,
         itemCareRate: itemCareRate,
-        completedBorrows: completed.length,
+        completedRentals: completedCount,
         depositRefundRate: itemCareRate,
-        tierLabel: `Tier ${tier} Verified`,
-        borrowLimit: peso(BORROW_LIMITS[tier] || BORROW_LIMITS[1]),
-        tierProgress: `${progress} / 5 Rentals`,
-        tierProgressPercent: Math.round((progress / 5) * 100),
-        nextRank: tier < 5 ? `Tier ${tier + 1} Renter` : `Top Tier`
+        tierLabel: `${tierRule.label} Verified`,
+        borrowLimit: tierRule.borrowLimit === Infinity ? `Unlimited` : peso(tierRule.borrowLimit),
+        tierProgress: progressTarget ? `${progressValue} / ${progressTarget} Rentals` : `Max tier reached`,
+        tierProgressPercent: progressPercent,
+        nextTier: nextRule ? `${nextRule.label} Renter` : `Top Tier`
+    };
+}
+
+function buildAccountability(user, rentals) {
+    const lateRentals = rentals.filter((rental) =>
+        rental.status === `not_returned`
+        || rental.returnedOnTime === false
+        || (rental.status === `overdue` && rental.dueDate && new Date(rental.dueDate) < new Date())
+    );
+    const damageRentals = rentals.filter((rental) =>
+        rental.status === `damaged` || rental.depositRefunded === false
+    );
+
+    // a rental can be both late and damaged
+    // function will count it once per type but track records separately
+    const records = [];
+    lateRentals.forEach((rental) => {
+        const itemTitle = rental.item && rental.item.title ? rental.item.title : `Deleted item`;
+        const isNotReturned = rental.status === `not_returned`;
+        records.push({
+            itemTitle: itemTitle,
+            type: isNotReturned ? `Not Returned` : `Late Return`,
+            date: formatDate(rental.dueDate || rental.updatedAt || rental.createdAt),
+            penalty: `Warning & Deposit Lock`,
+            statusClass: isNotReturned ? `locked` : `review`,
+            statusLabel: isNotReturned ? `NOT RETURNED` : `LATE`
+        });
+    });
+    damageRentals.forEach((rental) => {
+        const itemTitle = rental.item && rental.item.title ? rental.item.title : `Deleted item`;
+        records.push({
+            itemTitle: itemTitle,
+            type: `Damage Report`,
+            date: formatDate(rental.updatedAt || rental.endDate || rental.createdAt),
+            penalty: `Deposit Lock`,
+            statusClass: `locked`,
+            statusLabel: `DAMAGED`
+        });
+    });
+
+    records.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    const lateReturns = lateRentals.length;
+    const damages = damageRentals.length;
+    const totalViolations = lateReturns + damages;
+
+    let standingClass = `good`;
+    let standingLabel = `Good Standing`;
+    if (user.accountStatus === `banned` || totalViolations >= 3) {
+        standingClass = `banned`;
+        standingLabel = `Banned`;
+    } else if (user.accountStatus === `suspended` || totalViolations >= 1) {
+        standingClass = `warning`;
+        standingLabel = `Warning`;
+    }
+
+    return {
+        standingClass,
+        standingLabel,
+        lateReturns,
+        damages,
+        totalViolations,
+        records
     };
 }
 

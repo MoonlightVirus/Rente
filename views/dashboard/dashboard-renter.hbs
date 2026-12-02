@@ -172,6 +172,61 @@
             </div>
         </section>
 
+        <section id="accountability-section">
+            <div class="accountability-header">
+                <h3>Accountability &amp; Rental Conduct</h3>
+                <span class="badge conduct-{{accountability.standingClass}}">{{accountability.standingLabel}}</span>
+            </div>
+
+            <div class="accountability-summary">
+                <div class="num-card">
+                    <p class="big-num">{{accountability.lateReturns}}</p>
+                    <p class="num-label">LATE / NON-RETURNS</p>
+                </div>
+                <div class="num-card">
+                    <p class="big-num">{{accountability.damages}}</p>
+                    <p class="num-label">DAMAGE REPORTS</p>
+                </div>
+                <div class="num-card">
+                    <p class="big-num">{{accountability.totalViolations}} / 3</p>
+                    <p class="num-label">VIOLATIONS</p>
+                </div>
+            </div>
+
+            <p class="accountability-note">
+                1st violation: Warning &amp; Deposit Lock &bull; 2nd violation: -1 Tier Demotion &amp; Deposit Lock &bull; 3rd violation: Account Ban &amp; Deposit Forfeiture
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ITEM / RENTAL</th>
+                            <th>VIOLATION TYPE</th>
+                            <th>DATE</th>
+                            <th>PENALTY</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each accountability.records}}
+                        <tr>
+                            <td>{{itemTitle}}</td>
+                            <td>{{type}}</td>
+                            <td>{{date}}</td>
+                            <td>{{penalty}}</td>
+                            <td><span class="status {{statusClass}}">{{statusLabel}}</span></td>
+                        </tr>
+                        {{else}}
+                        <tr>
+                            <td colspan="5">No violations, late returns, or penalties on record. Keep up the good rental conduct!</td>
+                        </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
         </main>
 
         {{> footer}}

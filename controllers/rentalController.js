@@ -54,8 +54,12 @@ const rentalController = {
             }
 
             rental.status = `returned`;
+            if (rental.returnedOnTime == null) {
+                const due = rental.dueDate ? new Date(rental.dueDate) : null;
+                rental.returnedOnTime = due ? new Date() <= due : true;
+            }
             await rental.save();
-            await Item.updateOne({_id: rental.item}, {status:`Returned`}, {runValidators: true});
+            await Item.updateOne({ _id: rental.item }, { status: `Returned` }, { runValidators: true });
 
             res.redirect(`/dashboard`);
         } catch (err) {
@@ -84,9 +88,13 @@ const rentalController = {
             }
 
             rental.status = `completed`;
+            if (rental.returnedOnTime == null) {
+                const due = rental.dueDate ? new Date(rental.dueDate) : null;
+                rental.returnedOnTime = due ? new Date() <= due : true;
+            }
             await rental.save();
 
-            await Item.updateOne({_id: rental.item},{status: `Available`},{runValidators: true});
+            await Item.updateOne({ _id: rental.item }, { status: `Available` }, { runValidators: true });
 
             res.redirect(`/dashboard`);
         } catch (err) {

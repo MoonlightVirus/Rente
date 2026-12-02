@@ -7,7 +7,7 @@ const Item = require(`../models/ItemModel.js`);
 const ItemRequest = require(`../models/ItemRequestModel.js`);
 const Review = require(`../models/ReviewModel.js`);
 const Rental = require(`../models/RentalModel.js`); 
-const { displayName, avatar, timeAgo, formatDate } = require(`./viewHelpers.js`);
+const { displayName, avatar, timeAgo, formatDate, coverImage } = require(`./viewHelpers.js`);
 
 async function getCurrentUser(req) {
     if (req.session && req.session.userId) {
@@ -166,7 +166,7 @@ const marketplaceController = {
                 listings: items.map((item) => ({
                     id: String(item._id),
                     title: item.title,
-                    image: item.image,
+                    image: coverImage(item.image),
                     location: item.location || `—`,
                     dailyRate: Number(item.dailyRate || 0).toLocaleString(`en-PH`),
                     listingType: item.listingType,
@@ -513,7 +513,7 @@ const marketplaceController = {
                     id: String(item._id),
                     title: item.title,
                     description: item.description || `No description provided.`,
-                    image: item.image,
+                    image: coverImage(item.image),
                     category: item.category,
                     condition: item.condition,
                     listingType: item.listingType,
