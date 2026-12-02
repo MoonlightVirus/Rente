@@ -25,8 +25,8 @@ function addDays(targetDate, days){
 function isValidRange(startDate, returnDate, item){
     const start = new Date(startDate + 'T00:00:00');
     const end = new Date(returnDate+'T00:00:00');
-    const days = Math.ceil((end-start)/ 86400000); //subtracting two dates together returns milliseconds
-    return start >= new Date(dateInputValue(0)+'T00:00:00')&& (days>= (item.minDays || 1 )) && (days <=(item.maxDays|| 31));
+    const days = Math.ceil((end-start)/ 86400000) + 1; //subtracting two dates together returns milliseconds
+    return start >= new Date(dateInputValue(0)+'T00:00:00')&& (days>= (item.minDays || 1 )) && (days <=(item.maxDays|| 30));
 }
 
 
@@ -48,7 +48,7 @@ const tryCatch = function (tryFunc, catchFunc) {
 const paymentController = {
     getPaymentOptions: tryCatch(
         async function (req, res) {
-            const itemId = req.params.itemId || req.query.itemId || '';
+            const itemId = req.params.itemId;
             let item = null;
 
             if (itemId) {
@@ -56,7 +56,8 @@ const paymentController = {
                     .populate('owner')
                     .lean();
             }
-
+            if(!item)
+                return res.status(404).send('Item not found');
             const checkout = req.session.checkout;
             const hasMatchingCheckout = checkout && String(checkout.itemId) === String(itemId);
             const minDate = dateInputValue(0);
@@ -71,18 +72,25 @@ const paymentController = {
 
                 let minDays = 1;
 
-                if (item && item.minDays) {
-                    minDays = item.minDays;
-                }
+                startDate = minDate;
+                returnDate = addDays(startDate, (item.minDays||1)-1);
+            
 
                 returnDate = addDays(startDate, minDays);
             }
             let listerTemp = null;
-            if (item) listerTemp = item.owner;
+
+            listerTemp = item.owner;
+            let itemTBBPrice = Number(item.tbbPrice) || 0;
+            const is_tbb_available = item.listingType === `Try-Before-Buy` && itemTBBPrice > 0;
+            
+            
             res.render('payment/payment-page-options', {
                 item,
                 itemId,
                 lister: listerTemp,
+                tbbPrice: itemTBBPrice,
+                isTryBeforeBuyAvailable: is_tbb_available,
                 isListerVerified: Boolean(
                     item && item.owner &&
                     item.owner.verificationDetails &&
@@ -107,26 +115,59 @@ const paymentController = {
             if (!item) return res.status(404).send('Item not found');
 
             const startDate = req.body.startDate || dateInputValue(0);
-            const returnDate = req.body.returnDate || addDays(startDate, item.minDays || 1);
+            const returnDate = req.body.returnDate || addDays(startDate, (item.minDays || 1)-1);
 
             if (!isValidRange(startDate, returnDate, item)) {
                 return res.status(400).send('Invalid rental dates');
             }
+            const wantedTBB = req.body.tryBeforeBuy === `Try-Before-Buy`;
 
+            if(wantedTBB && (item.listingType !== `Try-Before-Buy` || Number(item.tbbPrice) <= 0)){
+                return res.status(400).send('Invalid rental type');
+            }
+            let tempPlan;
+            if(wantedTBB){
+                tempPlan = `Try-Before-Buy`;
+            }else{
+                tempPlan = `Rent Only`;
+            }
             req.session.checkout = {
                 itemId,
                 startDate,
                 returnDate,
-                plan: req.body.plan || ''
+                plan: tempPlan
             };
 
-            res.redirect(303, `/payment/payment/${itemId}`);
+            res.redirect(303, `/payment/payment/${itemId}`); //redirects you to the final payment page after you submit the form
         },
         function (err, req, res) {
             res.status(500).send('Error saving checkout details');
         }
     ),
+    getItemPricing: tryCatch(
+        async function (req, res){
+            const item = await Item.findById(req.params.itemId).lean(); //locate where the item is thru url params
+            if(!item){
+                return res.status(404).json(
+                    {error: 'Error, item is not found'}
+                )
+            }
 
+            res.json(
+                {
+                    dailyRate: item.dailyRate || 0,
+                    deposit: item.deposit || 0,
+                    minDays: item.minDays || 1,
+                    maxDays: item.maxDays || 30
+                }
+            );
+        },
+        function(error, req, res){
+            res.status(500).json(
+                {error: 'Error, cannot load price'}
+            )
+        }
+    ),
     getPaymentPayment: tryCatch(
         async function (req, res) {
             const itemId = req.params.itemId;
@@ -168,9 +209,7 @@ const paymentController = {
 
     submitPaymentRequest: tryCatch(
         async function (req, res) {
-            const renterId = req.session && req.session.userId;
-            if (!renterId) return res.redirect('/login');
-
+            const renterId = req.userId;
             const itemId = req.params.itemId;
             const checkout = req.session.checkout;
 
@@ -199,10 +238,10 @@ const paymentController = {
 
             const startDate = new Date(checkout.startDate + 'T00:00:00');
             const endDate = new Date(checkout.returnDate + 'T00:00:00');
-            const rentalDays = Math.max(1, Math.ceil((endDate - startDate) / 86400000));
+            const rawRentalDays = Math.ceil((endDate - startDate) / 86400000);
+            const rentalDays = Math.max(1, rawRentalDays + 1);
             const rentalFeeTemp = rentalDays * (item.dailyRate || 0) ;
             const totalFeeTemp = rentalFeeTemp+(item.deposit || 0);
-
             // Atomically claim the item so two concurrent payments cannot book it.
             const claimedItem = await Item.findOneAndUpdate(
                 { _id: item._id, status: 'Available' },
@@ -211,6 +250,11 @@ const paymentController = {
             );
             if (!claimedItem) {
                 return res.status(409).send('Item is no longer available');
+            }
+
+            let tbbPriceTemp = 0;
+            if (checkout.plan === `Try-Before-Buy` && Number(item.tbbPrice) > 0) {
+                tbbPriceTemp = item.tbbPrice || 0;
             }
 
             let newRental;
@@ -225,7 +269,9 @@ const paymentController = {
                     rentalFee: rentalFeeTemp,
                     deposit: item.deposit || 0,
                     totalFee: totalFeeTemp, //added total fee
-                    status: 'approved'
+                    status: 'approved',
+                    listingType: checkout.plan || 'Rent Only',
+                    tbbPrice: tbbPriceTemp
                 });
             } catch (err) {
                 // Compensation because standalone MongoDB has no cross-collection transaction.

@@ -1,10 +1,11 @@
-//this is where we connect controller functions to HTTP requests
+// This is where we connect controller functions to HTTP requests
 /**
  * example: app.get('/', getIndex);
  */
 
 // import module `express`
 const express = require('express');
+// import module `multer` for handling file uploads
 const multer = require('multer');
 const app = express();
 
@@ -21,97 +22,140 @@ const upload = multer({
     }
 });
 
-// import controllers
+// import middleware for checking user sessions for each controller routes  
+const checkSession = require('../middlewares/sessionCheck.js');
+
+// import controllers from ('../controllers/*.js')
 const controller = require('../controllers/controller.js');
 const signupController = require('../controllers/signupController.js');
+const loginController = require('../controllers/loginController.js');
+const logoutController = require('../controllers/logoutController.js');
 const dashboardController = require('../controllers/dashboardController.js');
 const marketplaceController = require('../controllers/marketplaceController.js');
+const itemDeetsController = require('../controllers/itemDeetsController.js');
+const itemReqsController = require('../controllers/itemReqsController.js');
 const paymentController = require('../controllers/paymentController.js');
 const profileController = require('../controllers/profileController.js');
 const rentalController = require('../controllers/rentalController.js');
 const settingsController = require('../controllers/settingsController.js');
 const pageController = require('../controllers/pageController.js');
 
-// Index
+
+
+// ====================== INDEX ROUTES ====================== //
 app.get('/', controller.getIndex);
-app.get('/login', controller.getLogin);
+app.get('/login', loginController.getLogin);
 app.get('/signup', signupController.getSignUp);
 
-// User auth
+
+
+// ====================== AUTHENTICATION ROUTES ====================== //
 app.post('/signup', signupController.registerUser);
-app.post('/login', signupController.loginUser);
-app.get('/logout', signupController.logoutUser);
+app.post('/login', loginController.postLogin);
+app.get('/logout', logoutController.getLogout);
 
-// Dashboard
-app.get('/dashboard', dashboardController.getDashboardLister);
-app.get('/dashboard/renter', dashboardController.getDashboardRenter);
 
-// Marketplace
-app.get('/marketplace', marketplaceController.getMarketplace);
-app.get('/item-requests', marketplaceController.getItemRequests);
-app.post('/item-requests', upload.single('imageFile'), marketplaceController.postItemRequest);
-app.get('/item-requests/:id', marketplaceController.getRequestPost);
-app.get('/item-requests/:id/edit', marketplaceController.getEditRequest);
-app.post('/item-requests/:id/edit', marketplaceController.updateRequest);
-app.post('/item-requests/:id/comments', marketplaceController.postRequestComment);
-app.post('/item-requests/:id/close', marketplaceController.closeRequest);
 
-app.get('/list-items', marketplaceController.getListItems);
-app.post('/list-items', upload.array('imageFile', 5), marketplaceController.postListItem);
+// ====================== DASHBOARD ROUTES ====================== //
+app.get('/dashboard', checkSession, dashboardController.getDashboardLister);
+app.get('/dashboard/renter', checkSession, dashboardController.getDashboardRenter);
 
-app.get('/item-details/:id', marketplaceController.getItemDetails);
-app.get('/item-details', marketplaceController.getItemDetails);
-app.get('/item-details/:id', marketplaceController.getItemDetails);
-app.get('/sample-expanded-post', marketplaceController.getSampleExpandedPost);
-app.get('/item-details-reviews/:id', marketplaceController.getItemDetailsReviews);
-app.post('/item-details-reviews/:id', marketplaceController.postItemReview);
-app.get('/item-details-rentalterms/:id', marketplaceController.getItemDetailsRentalTerms);
 
-// Profile
-app.get('/profile/edit/:id', profileController.getProfileEdit);
-app.post('/profile/edit/:id', upload.single('profilePic'), profileController.updateProfile);
-app.get('/profile/edit', profileController.getProfileEdit);
-app.post('/profile/edit', upload.single('profilePic'), profileController.updateProfile);
-app.get('/profile', profileController.getProfileEdit);
 
-app.get('/profile/listings/:id', profileController.getProfileListings);
-app.get('/profile/listings/:id/edit', profileController.getEditListing);
-app.post('/profile/listings/:id/edit', profileController.updateListing);
-app.post('/profile/listings/:id/delete', profileController.deleteListing);
+// ====================== MARKETPLACE ROUTES ====================== //
+app.get('/marketplace', checkSession, marketplaceController.getMarketplace);
 
-app.get('/rentals/:id/rate-renter', profileController.getRateRenter);
-app.post('/rentals/:id/rate-renter', profileController.submitRenterRating);
+// ---------------------- ITEM REQUESTS ROUTES ---------------------- //
+app.get('/item-requests', checkSession, itemReqsController.getItemRequests);
+app.post('/item-requests', checkSession, upload.single('imageFile'), itemReqsController.postItemRequest);
+app.get('/item-requests/:id', checkSession, itemReqsController.getRequestPost);
+app.get('/item-requests/:id/edit', checkSession, itemReqsController.getEditRequest);
+app.post('/item-requests/:id/edit', checkSession, itemReqsController.updateRequest);
+app.post('/item-requests/:id/comments', checkSession, itemReqsController.postRequestComment);
+app.post('/item-requests/:id/close', checkSession, itemReqsController.closeRequest);
 
-app.get('/profile/listings', profileController.getProfileListings);
-app.get('/profile/history/:id', profileController.getProfileHistory);
-app.get('/profile/history', profileController.getProfileHistory);
+// ---------------------- LIST ITEMS ROUTES ---------------------- //
+app.get('/list-items', checkSession, marketplaceController.getListItems);
+app.post('/list-items', checkSession, upload.array('imageFile', 5), marketplaceController.postListItem);
+app.get('/sample-expanded-post', checkSession, itemReqsController.getSampleExpandedPost);
 
-app.get('/lister/:id', profileController.getListerProfile);
+// ---------------------- ITEM DETAILS ROUTES ---------------------- //
+app.get('/item-details', checkSession, itemDeetsController.getItemDetails);
+app.get('/item-details/:id', checkSession, itemDeetsController.getItemDetails);
+app.get('/item-details-reviews/:id', checkSession, itemDeetsController.getItemDetailsReviews);
+app.post('/item-details-reviews/:id', checkSession, itemDeetsController.postItemReview);
+app.get('/item-details-rentalterms/:id', checkSession, itemDeetsController.getItemDetailsRentalTerms);
 
-// Settings
-app.get('/settings/account', settingsController.getAccountSettings);
-app.post('/settings/account/password', settingsController.changePassword);
-app.post('/settings/account/verify', upload.single('idFile'), settingsController.uploadId);
 
-// Static pages (footer pages)
+
+// ====================== PROFILE ROUTES ====================== //
+app.get('/profile', checkSession, profileController.getProfileEdit);
+
+// ---------------------- PROFILE EDIT ROUTES ---------------------- //
+app.get('/profile/edit/:id', checkSession, profileController.getProfileEdit);
+app.post('/profile/edit/:id', checkSession, upload.single('profilePic'), profileController.updateProfile);
+app.get('/profile/edit', checkSession, profileController.getProfileEdit);
+app.post('/profile/edit', checkSession, upload.single('profilePic'), profileController.updateProfile);
+
+// ---------------------- PROFILE LISTINGS ROUTES ---------------------- //
+app.get('/profile/listings', checkSession, profileController.getProfileListings);
+app.get('/profile/listings/:id', checkSession, profileController.getProfileListings);
+app.get('/profile/listings/:id/edit', checkSession, profileController.getEditListing);
+app.post('/profile/listings/:id/edit', checkSession, profileController.updateListing);
+app.post('/profile/listings/:id/delete', checkSession, profileController.deleteListing);
+
+// ---------------------- RATE RENTER ROUTES ---------------------- //
+app.get('/rentals/:id/rate-renter', checkSession, profileController.getRateRenter);
+app.post('/rentals/:id/rate-renter', checkSession, profileController.submitRenterRating);
+
+// ---------------------- PROFILE HISTORY ROUTES ---------------------- //
+app.get('/profile/history/:id', checkSession, profileController.getProfileHistory);
+app.get('/profile/history', checkSession, profileController.getProfileHistory);
+
+// ---------------------- LISTER PROFILE ROUTE ---------------------- //
+app.get('/lister/:id', checkSession, profileController.getListerProfile);
+
+
+
+// ====================== SETTINGS ROUTES ====================== //
+app.get('/settings/account', checkSession, settingsController.getAccountSettings);
+app.post('/settings/account/password', checkSession, settingsController.changePassword);
+app.post('/settings/account/verify', checkSession, upload.single('idFile'), settingsController.uploadId);
+
+
+
+// ====================== STATIC / FOOTER PAGES ROUTES ====================== //
 app.get('/about', pageController.getAboutUs);
 app.get('/faq', pageController.getFaq);
 app.get('/terms', pageController.getTermsOfService);
 app.get('/privacy-policy', pageController.getPrivacyPolicy);
 app.get('/rental-terms', pageController.getRentalTerms);
 
-// Payment
-//redundant
-app.get('/payment/payment/:itemId', paymentController.getPaymentPayment);
-app.post('/payment/payment/:itemId', paymentController.submitPaymentRequest);
 
 
-app.get('/payment/options/:itemId', paymentController.getPaymentOptions);
-app.post('/payment/options/:itemId', paymentController.postPaymentOptions);
-app.get('/payment/terms', paymentController.getPaymentTerms);
+// ====================== PAYMENT ROUTES ====================== //
+app.get('/payment/pricing/:itemId', checkSession, paymentController.getItemPricing);
+app.get('/payment/payment/:itemId', checkSession, paymentController.getPaymentPayment);
+app.post('/payment/payment/:itemId', checkSession, paymentController.submitPaymentRequest);
 
-// Rental actions
-app.post('/rentals/:id/mark-returned', rentalController.markReturned);
-app.post('/rentals/:id/complete', rentalController.completeRental);
+// ---------------------- PAYMENT OPTIONS ROUTES ---------------------- //
+app.get('/payment/options/:itemId', checkSession, paymentController.getPaymentOptions);
+app.post('/payment/options/:itemId', checkSession, paymentController.postPaymentOptions);
 
+// ---------------------- PAYMENT TERMS ROUTE ---------------------- //
+app.get('/payment/terms', checkSession, paymentController.getPaymentTerms);
+
+
+
+// ====================== RENTALS ROUTES ====================== //
+app.post('/rentals/:id/mark-returned', checkSession, rentalController.markReturned);
+app.post('/rentals/:id/complete', checkSession, rentalController.completeRental);
+
+// ====================== ERROR ROUTES ====================== //
+app.get('/error', controller.getError);
+
+/*
+    exports the object `app` (defined above)
+    when another script exports from this file
+*/
 module.exports = app;

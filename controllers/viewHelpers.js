@@ -37,13 +37,6 @@ function timeAgo(value) {
     return formatDate(value);
 }
 
-function fallbackLogin(req, res) {
-    if (!req.session || !req.session.userId) {
-        return res.redirect('/login?error=Unauthorized Access! Please Login First!');
-    }
-    return null;
-}
-
 function coverImage(value) {
     if (Array.isArray(value)) return value[0] || PLACEHOLDER_ITEM;
     return value || PLACEHOLDER_ITEM;
@@ -56,6 +49,5 @@ module.exports = {
     avatar,
     formatDate,
     timeAgo,
-    fallbackLogin,
     coverImage
 };

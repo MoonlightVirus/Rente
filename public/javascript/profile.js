@@ -1,7 +1,7 @@
 // Profile pages (listings/history) scripts
 
 $(document).ready(function () {
-    // Make listing cards clickable without breaking buttons inside them
+    // Make listing cards clickable
     $(document).on('click', '.history-card[data-item-id]', function (event) {
         if ($(event.target).closest('button, a, .rate-modal, form').length) {
             return;

@@ -1,11 +1,26 @@
-const User = require(`../models/UserModel.js`);
+const User = require('../models/UserModel.js');
 
 const signupController = {
+
+    /**
+     * Renders the sign-up page.
+     * GET /signup
+     */
     getSignUp: function (req, res) {
+
+        if(req.session && req.session.userId) {
+            return res.redirect('/dashboard');
+        }
+
         res.render('landing/sign-up');
     },
 
-    registerUser: async function (req, res) {
+    /**
+     * Registers a new user.
+     * POST /signup
+     */
+    registerUser: async function (req, res) {                                  // ERINNNNNNNNNNNNNNNNN EDIT THIS FOR VALIDATION AND STUFF 
+                                                                                // + RENEEEEEEEEEEEEEEEE ADD bcrypt for password hashing
         try {
             const newUser = new User({
                 firstName: req.body.firstName,
@@ -18,33 +33,11 @@ const signupController = {
             });
 
             await newUser.save();
-            res.redirect(`/login`);
+            res.redirect('/login');
         } catch (err) {
             console.error(err);
-            res.status(500).send(`Error registering user`);
+            res.status(500).render('error', { errorMessage: 'Error registering user' });
         }
-    },
-
-    loginUser: async function (req, res) {
-        try {
-            const user = await User.findOne({ email: req.body.email });
-
-            if (!user || user.password !== req.body.password) {
-                return res.render(`landing/index`, { error: `Invalid email or password. Please try again.` });
-            }
-
-            req.session.userId = user._id;
-            res.redirect(`/dashboard`);
-        } catch (err) {
-            console.error(err);
-            res.status(500).send(`Error logging in`);
-        }
-    },
-
-    logoutUser: function (req, res) {
-        req.session.destroy(function () {
-            res.redirect(`/login`);
-        });
     }
 };
 

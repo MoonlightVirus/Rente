@@ -81,13 +81,18 @@
                     <div class="request-wrapper" data-request-id="{{id}}">
                         <div class="request-header">
                             <h4>{{title}}</h4>
-                            <button class="reusable-btn delete-post-btn" type="button" data-id="{{id}}" aria-label="Delete request {{title}}">Delete Request</button>
+                            {{#unless isClosed}}
+                            <button class="reusable-btn delete-post-btn" type="button" data-id="{{id}}" aria-label="Delete request {{title}}">Close Request</button>
+                            {{/unless}}
                         </div>
                         <p class="request-date">{{timeAgo}}</p>
                         <p class="request-details">{{description}}</p>
 
                         <div class="request-footer">
                             <p class="offers-count">Offers: <span>{{offersCount}}</span></p>
+                            {{#if isClosed}}
+                            <a class="reusable-btn open-post-btn" id="requestClosed">This request is closed</a>
+                            {{/if}}
                             <a class="reusable-btn open-post-btn" href="/item-requests/{{id}}">Open Post</a>
                         </div>
                     </div>

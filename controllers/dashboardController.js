@@ -305,7 +305,8 @@ const dashboardController = {
                     title: request.title,
                     description: request.description,
                     offersCount: Array.isArray(request.comments) ? request.comments.length : 0,
-                    timeAgo: timeAgo(request.createdAt)
+                    timeAgo: timeAgo(request.createdAt),
+                    isClosed: request.status === 'closed'
                 })),
                 spend: {
                     total: peso(spendThisMonth),

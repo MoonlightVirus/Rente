@@ -1,0 +1,26 @@
+<div class="paymentHeader">
+<img class="payment-header-photo"
+
+     src="{{#if item.image.[0]}}{{item.image.[0]}}{{else}}/assets/images/items/notfound.png{{/if}}"
+     alt="{{item.title}}">
+    <div class="payment-header-content">
+        <h1 class="headsupHeader">
+            You're about to rent: {{#if item}}{{item.title}}{{else}}Item{{/if}}
+        </h1>
+        <span class="withsomecolor subtitle">
+            {{#if lister}}{{lister.firstName}} {{lister.lastName}}{{else}}Lister{{/if}}
+        </span>
+        {{#if isListerVerified}}
+        <span class="iconWhite icon-verified"></span>
+        {{/if}}
+
+
+        <div class="page">
+            <div class="payment-description-card">
+                <p id="payment-description">This item will be requested upon booking. When approved, acquire the item on <span id="acquisition-date-description"></span>. Please return this on <span id="return-date-description"></span>.</p>
+            </div>
+        </div>
+    </div>
+
+
+</div>

@@ -1,4 +1,7 @@
-
+.estimate-error {
+    color: #d32f2f;
+    font-weight: bold;
+}
 
 .page-buttons {
     display: flex;
@@ -60,44 +63,45 @@
 
 
 .paymentHeader {
-    position:sticky;
+    margin-top: 4rem;
+    position: relative;
     isolation: isolate;
-    min-height: 20vh;
-    height: 300px;
-    width: 100%;
-    box-sizing: border-box;
- 
-    padding:20px;
-    background-color: var(--primary);
     overflow: hidden;
-    box-shadow:inset 0 0 30px rgba(0, 0, 0, 0.35);
+    background-color: var(--primary);
+    min-height: 300px;
 }
-
-.paymentHeader::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-
-    background-image: url("../../assets/images/items/pressurewasher.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    mask-image: linear-gradient(
-        to left,
-        transparent 0%,
-        black 100%
-    );
-    mix-blend-mode: multiply;
-  
-}
-
-
-.paymentHeader > * {
+.payment-header-content{
     position: relative;
     z-index: 1;
+    padding: 20px;
 }
+.payment-header-photo{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.45;
+    mask-image: linear-gradient(to right, #000 0%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 100%);
+}
+.payment-header-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.payment-header-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.75);
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+}
+
 
 .headsupHeader{
     min-inline-size: 10vw;
@@ -127,7 +131,12 @@ h3{
 }
 
 
-
+.generic-card{
+    background: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
 
 
 

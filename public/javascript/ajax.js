@@ -1,0 +1,204 @@
+$(document).ready(function () {
+
+// Delete Listing AJAX
+
+    var activeForm = null;
+
+    $(document).on('submit', 'form.delete-listing-form', function (event) {
+        event.preventDefault();              
+        activeForm = this;
+        $('#delete-confirm').addClass('show'); 
+    });
+
+    $(document).on('click', '#delete-cancel', function () {
+        $('#delete-confirm').removeClass('show');
+        activeForm = null;
+    });
+
+    $(document).on('click', '#delete-ok', function () {
+        $('#delete-confirm').removeClass('show');
+        
+        var $form = $(activeForm);
+        activeForm = null;
+
+        if (!$form.length) {
+            return;
+        }
+
+        var actionStuff = $form.attr('action');
+        var $card = $form.closest('.history-card');
+        var $btn = $form.find('button[type="submit"], button').first();
+
+        $btn.prop('disabled', true);
+
+        $.post(actionStuff, function (response) {
+            var fine = true;
+            if (response && response.success === false) {
+                fine = false;
+            }
+
+            if (!fine) {
+                $btn.prop('disabled', false);
+                return;
+            }
+
+            if ($card.length) {
+                $card.fadeOut(300, function () {
+                    $(this).remove();
+                    var remainingCards = $('.history-card[data-item-id]').length;
+                    $('.history-count').text(remainingCards + ' Items Listed');
+                    if (remainingCards === 0) {
+                        $('.history-container').html('<p class="no-listings">No listings yet.</p>');
+                    } 
+                });
+            } else {
+                window.location.href = '/profile/listings';
+            }
+        })
+        .fail(function () {
+            $btn.prop('disabled', false);
+        });
+    });
+
+// End of Delete Listing AJAX
+
+
+// Post Review AJAX
+
+    $(document).on('submit', 'form#item-review-form', function (event) {  
+        event.preventDefault();
+
+        var $form = $(this);
+        var actionStuff = $form.attr('action');
+        var $btn = $form.find('button[type="submit"], button').first();
+
+        var rating = Number($form.find('[name="rating"]').val());
+        if (!rating || rating < 1 || rating > 5) { 
+            return; 
+        }
+
+        $btn.prop('disabled', true);
+
+        $.post(actionStuff, $form.serialize(), function (response) {
+            var fine = true;
+            if (response && response.success === false) { 
+                fine = false; 
+            }
+
+            if (!fine) { 
+                $btn.prop('disabled', false); 
+                return; 
+            }
+
+            var url = window.location.pathname;
+
+            $('#item-reviews-div').load(url + ' #item-reviews-div', function () {
+                $('.empty-reviews').remove();
+                $('#review-form').remove();                 
+                $('.nav-button[data-tab="reviews"]').trigger('click');  
+            });
+
+            $('#item-rating').load(url + ' #item-rating');  
+        })
+        .fail(function () { $btn.prop('disabled', false); });
+    });
+
+// End of Post Review AJAX
+
+// Post comment / offer AJAX
+
+    $(document).on('submit', 'form#offer-form', function (event) {
+        event.preventDefault();
+
+        var $form = $(this);
+        var actionStuff = $form.attr('action');
+        var $btn = $form.find('button[type="submit"], button').first();
+
+        var body = $form.find('[name="body"]').val().trim();
+        if (!body) { 
+            return; 
+        }                
+
+        var restoreText = $btn.text();
+        $btn.prop('disabled', true);
+        $btn.text('Posting...');         
+        
+        function restore() { 
+            $btn.prop('disabled', false); 
+            $btn.text(restoreText)
+        }
+
+        $.post(actionStuff, $form.serialize(), function (response) {
+            var fine = true;
+            if (response && response.success === false) { 
+                fine = false; 
+            }
+
+            if (!fine) { 
+                restore(); return; 
+            }
+
+            var url = window.location.pathname;
+
+            // reload the comments list from server HTML
+            $('#comments-feed-list').load(url + ' #comments-feed-list', function () {
+                $('.empty-comments').remove();
+                $('#comments-count-num').text($('#comments-feed-list .comment-card').length);
+            });
+
+            $('#comments-count-num').text('');  
+
+            $form[0].reset();                   
+            restore();
+        })
+        .fail(function () { 
+            restore(); 
+        });
+
+    });
+
+// End of Post comment / offer AJAX
+
+// Rate Renter AJAX
+
+    $(document).on('submit', 'form[action$="/rate-renter"]', function (event) {
+        event.preventDefault();
+
+        var $form = $(this);
+        var actionStuff = $form.attr('action');
+        var $btn = $form.find('button[type="submit"], button').first();
+
+        var score = Number($form.find('[name="score"]').val());
+        if (!score || score < 1 || score > 5) { 
+            return; 
+        }   
+
+        $btn.prop('disabled', true);
+
+        $.post(actionStuff  , $form.serialize(), function (response) {
+            var fine = true;
+            if (response && response.success === false) { 
+                fine = false; 
+            }
+
+            if (!fine) { 
+                $btn.prop('disabled', false); 
+                return;
+            }
+
+            var $modal = $form.closest('.rate-modal');
+            if ($modal.length) {
+                $modal.hide();
+                $modal.siblings('.history-card-footer').remove();
+            }
+
+            window.location.reload();
+        })
+        .fail(function () { 
+            $btn.prop('disabled', false); 
+        });
+    });
+
+// End of Rate Renter AJAX
+
+});
