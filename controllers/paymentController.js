@@ -23,7 +23,7 @@ function isValidRange(startDate, returnDate, item){
     const start = new Date(startDate + 'T00:00:00');
     const end = new Date(returnDate+'T00:00:00');
     const days = Math.ceil((end-start)/ 86400000) + 1; //subtracting two dates together returns milliseconds
-    return start >= new Date(dateInputValue(0)+'T00:00:00')&& (days>= (item.minDays || 1 )) && (days <=(item.maxDays|| 31));
+    return start >= new Date(dateInputValue(0)+'T00:00:00')&& (days>= (item.minDays || 1 )) && (days <=(item.maxDays|| 30));
 }
 
 
@@ -71,6 +71,9 @@ const paymentController = {
 
                 if (item && item.minDays) {
                     minDays = item.minDays;
+                } else {
+                    startDate = minDate;
+                    returnDate = addDays(startDate, (item.minDays||1)-1);
                 }
 
                 returnDate = addDays(startDate, minDays);
@@ -88,7 +91,6 @@ const paymentController = {
                 lister: listerTemp,
                 tbbPrice: itemTBBPrice,
                 isTryBeforeBuyAvailable: is_tbb_available,
-                validDates,
                 isListerVerified: Boolean(
                     item && item.owner &&
                     item.owner.verificationDetails &&
@@ -113,7 +115,7 @@ const paymentController = {
             if (!item) return res.status(404).send('Item not found');
 
             const startDate = req.body.startDate || dateInputValue(0);
-            const returnDate = req.body.returnDate || addDays(startDate, item.minDays || 1);
+            const returnDate = req.body.returnDate || addDays(startDate, (item.minDays || 1)-1);
 
             if (!isValidRange(startDate, returnDate, item)) {
                 return res.status(400).send('Invalid rental dates');
