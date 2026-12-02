@@ -171,7 +171,10 @@
             <div class="info-tab-panel" id="panel-rentalterms" data-panel="rentalterms" hidden>
                 <div id="item-more-info-content-terms">
                     {{#if item.rules}}
-                        <p style="white-space: pre-wrap;">{{item.rules}}</p>
+                        <p>Minimum Rental Period: {{item.minDays}} days</p>
+                        <p>Maximum Rental Period: {{item.maxDays}} days</p>
+                        <h3 id="item-rules-header">Other Rental Terms:</h3>
+                        <p id="item-rules">{{item.rules}}</p>
                     {{else}}
                         <p>No specific rental terms for this item.</p>
                     {{/if}}

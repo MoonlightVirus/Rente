@@ -620,3 +620,10 @@
     cursor: pointer;
     transition: all 0.15s ease;
 }
+
+#item-rules-header{
+    color: var(--primary);
+}
+#item-rules{
+    white-space: pre-wrap;
+}
