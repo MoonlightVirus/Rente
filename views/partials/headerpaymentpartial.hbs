@@ -16,16 +16,8 @@
 
 
         <div class="page">
-            <div class="page-buttons">
-                <button type="button" class="small-button" onclick="window.history.back()">
-                    <span class="iconWhite icon-arrow-up" id="left"></span>
-                    <span>Prev</span>
-                </button>
-                <button type="button" class="small-button">
-                    <span class="iconWhite icon-arrow-down" id="right"></span>
-                    <span>Next</span>
-                </button>
-                <span class="withsomecolor subtitle">{{#if step}}{{step}}{{else}}1-2{{/if}}</span>
+            <div class="payment-description-card">
+                <p id="payment-description">This item will be requested upon booking. When approved, acquire the item on <span id="acquisition-date-description"></span>. Please return this on <span id="return-date-description"></span>.</p>
             </div>
         </div>
     </div>
