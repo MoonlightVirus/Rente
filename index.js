@@ -60,9 +60,7 @@ database.connect()
             store: MongoStore.create({client: mongoose.connection.getClient()}),
             cookie: {
                 httpOnly: true,
-                secure: process.env.NODE_ENV === 'production',      
-                sameSite: 'lax',
-                maxAge: 1000 * 60 * 60 * 24 * 7                                 // 7 days session expiration
+                maxAge: 1000 * 60 * 60 * 24                                  // 1 day session expiration
             }
         }));
 
