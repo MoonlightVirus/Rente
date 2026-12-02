@@ -130,6 +130,41 @@ $(document).ready(function(){
     else{
         $('#tbb-location-container').prop('hidden', true);
     }
-  
+
+    // Edit listing form AJAZ
+
+    $(document).on('submit', 'form#edit-item-form', function (event) {
+        event.preventDefault();
+
+        var $form = $(this);
+        var actionStuff = $form.attr('action');
+
+        var minDays = parseInt($form.find('[name="minDays"]').val(), 10);
+        var maxDays = parseInt($form.find('[name="maxDays"]').val(), 10);
+        if (minDays > maxDays) { 
+            alert('Minimum rental period cannot be greater than maximum rental period.'); 
+            return; 
+        }
+
+        var $submitBtn = $('#publish-item-btn');
+        var originalText = $submitBtn.text();
+        $submitBtn.prop('disabled', true).text('Saving...');
+
+        function restore() { 
+            $submitBtn.prop('disabled', false).text(originalText); 
+        }   
+
+        $.post(actionStuff, $form.serialize(), function (response) {         
+            var fine = !(response && response.success === false);
+            if (!fine) { 
+                restore(); 
+                return; 
+            }
+
+            restore();
+        })
+        .fail(function () { restore(); });
+    });
+    
 
 });

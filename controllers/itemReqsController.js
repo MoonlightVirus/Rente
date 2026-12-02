@@ -211,7 +211,9 @@ const itemReqsController = {
             const requestId = req.params.id;
 
             if (!body) {
-                if (req.headers['x-requested-with'] === 'XMLHttpRequest') { return res.status(400).json({ success: false, message: 'Comment required' }); }
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') { 
+                    return res.status(400).json({ success: false, message: 'Comment required' }); 
+                }
                 return res.redirect('/item-requests/' + requestId);
             }
 

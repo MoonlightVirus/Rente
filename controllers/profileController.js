@@ -357,6 +357,9 @@ const profileController = {
         try {
             const item = await Item.findById(req.params.id);
             if (!item || String(item.owner) !== String(req.userId)) {
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') { 
+                    return res.status(403).json({ success: false, message: 'Unauthorized' }); 
+                }
                 return res.redirect('/profile/listings');
             }
 
@@ -364,7 +367,7 @@ const profileController = {
 
             if (req.body.listingType === 'Rent Only') {
                 itemTBBPrice = 0;
-            }
+            } 
 
             item.title = req.body.title;
             item.description = req.body.description;
@@ -380,10 +383,16 @@ const profileController = {
             item.rules = req.body.rules || '';
 
             await item.save();
-            res.redirect('/item-details/' + item._id);
+            if (req.headers['x-requested-with'] === 'XMLHttpRequest') { 
+                res.json({ success: true, itemId: String(item._id) }); 
+            } else { 
+                res.redirect('/item-details/' + item._id); 
+            }
         } catch (err) {
             console.error(err);
-            res.status(500).render('error', { errorMessage: 'Error updating Listing' });
+            res.status(500).render('error', { 
+                errorMessage: 'Error updating Listing' 
+            });
         }
     },
 

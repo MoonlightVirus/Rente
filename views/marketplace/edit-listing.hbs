@@ -18,7 +18,7 @@
     {{> header}}
 
     <div class="list-item-container">
-        <form class="list-item-card" id="list-item-form" action="/profile/listings/{{item._id}}/edit" method="post">
+        <form class="list-item-card" id="edit-item-form" action="/profile/listings/{{item._id}}/edit" method="post">
             <div class="form-header">
                 <h2 class="settings-title">Update Item for Rent</h2>
                 <p class="section-description">Edit in details about your item to publish on the RENTE marketplace.</p>
@@ -134,7 +134,7 @@
                     </div>
                 </div>
             </div>
-
+ 
             <div class="settings-section">
                 <h3 class="section-subtitle">Location & Fulfillment</h3>
 
@@ -157,7 +157,7 @@
             </div>
 
             <div class="form-actions">
-                <a class="cancel-btn" id="cancel-btn" href="/item-details/{{id}}">Cancel</a>
+                <a class="cancel-btn" id="cancel-btn" href="/item-details/{{item._id}}">Cancel</a>
                 <button class="save-btn" id="publish-item-btn" type="submit">Update Listing</button>
             </div>
         </form>
