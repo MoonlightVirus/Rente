@@ -3,11 +3,20 @@ const Item = require(`../models/ItemModel.js`);
 const Rental = require(`../models/RentalModel.js`);
 const ItemRequest = require(`../models/ItemRequestModel.js`);
 
-// Rentals that still count as "the item is out right now".
-const OUT_STATUSES = [`approved`, `active`, `overdue`, `returned`, `completed`, `not_returned`];
+// Rentals where the item is still with the renter.
+const OUT_STATUSES = [`approved`, `active`, `overdue`, `not_returned`];
 
-// Rentals that have earned (or will earn) the lister money.
-const EARNING_STATUSES = [`active`, `overdue`, `returned`, `completed`];
+// Rentals whose deposit has not been resolved yet: still out, plus returned
+// rentals that are waiting for the lister to complete them.
+const DEPOSIT_HOLD_STATUSES = [`approved`, `active`, `overdue`, `returned`, `not_returned`];
+
+// The lister table needs the in-flight rentals and the returned ones awaiting
+// completion, so both sets of action buttons remain available.
+const TABLE_STATUSES = DEPOSIT_HOLD_STATUSES;
+
+// Payment charges the renter when the rental is created, so every lifecycle
+// status represents money that has already been collected.
+const EARNING_STATUSES = [`approved`, `active`, `overdue`, `returned`, `completed`, `not_returned`];
 
 const MONTH_LABELS = [`JAN`, `FEB`, `MAR`, `APR`, `MAY`, `JUN`, `JUL`, `AUG`, `SEP`, `OCT`, `NOV`, `DEC`];
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -19,10 +28,8 @@ const TIER_RULES = [
 ];
 
 async function getCurrentUser(req) {
-    if (req.session && req.session.userId) {
-        return await User.findById(req.session.userId);
-    }
-    return null;
+    if (!req.userId) return null;
+    return await User.findById(req.userId);
 }
 
 function money(value) {
@@ -172,11 +179,12 @@ const dashboardController = {
             ]);
 
             const outRentals = rentals.filter((rental) => OUT_STATUSES.includes(rental.status));
+            const tableRentals = rentals.filter((rental) => TABLE_STATUSES.includes(rental.status));
             const totalProfit = rentals
                 .filter((rental) => EARNING_STATUSES.includes(rental.status))
                 .reduce((sum, rental) => sum + rental.rentalFee, 0);
 
-            const tableRows = outRentals.map((rental) => {
+            const tableRows = tableRentals.map((rental) => {
             const meta = statusMeta(rental.status);
 
             let itemTitle;
@@ -294,7 +302,7 @@ const dashboardController = {
                 .reduce((sum, rental) => sum + rental.rentalFee, 0);
 
             const depositHeld = rentals
-                .filter((rental) => OUT_STATUSES.includes(rental.status))
+                .filter((rental) => DEPOSIT_HOLD_STATUSES.includes(rental.status))
                 .reduce((sum, rental) => sum + rental.deposit, 0);
 
             res.render(`dashboard/dashboard-renter`, {
