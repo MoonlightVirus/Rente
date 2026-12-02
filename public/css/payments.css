@@ -112,27 +112,6 @@
     box-shadow: var(--shadow);
     flex-shrink: 0;
 }
-.paymentHeader::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-
-    background-image: url("../../assets/images/items/pressurewasher.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    mask-image: linear-gradient(
-        to left,
-        transparent 0%,
-        black 100%
-    );
-    mix-blend-mode: multiply;
-  
-}
-
-
 .paymentHeader > * {
     position: relative;
     z-index: 1;
