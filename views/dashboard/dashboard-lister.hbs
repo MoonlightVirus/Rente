@@ -21,7 +21,7 @@
         <div class="welcome-dash">
             <div id="welcome-dash-left">
                 <h1 id="welcome-title">Welcome back, {{#if user}}{{user.firstName}}{{else}}Renter{{/if}}!</h1>
-                <p>You currently have {{summary.activeItems}} active items listed. Remember to maintain the items to keep your {{#if user}}{{toFixed user.renterScore 1}}{{/if}} trust rating</p>
+                <p>You currently have {{summary.activeItems}} active items listed. Remember to maintain the items to keep your {{#if user}}{{toFixed user.listerScore 1}}{{/if}} trust rating</p>
             </div>
             <div class="list-items">
                 <button class="list-btn" type="button">List Items</button>
@@ -49,10 +49,6 @@
                     <div class="num-card">
                         <p class="big-num">{{summary.totalProfit}}</p>
                         <p class="num-label">TOTAL PROFIT</p>
-                    </div>
-                    <div class="num-card">
-                        <p class="big-num">{{summary.pendingRequests}}</p>
-                        <p class="num-label">PENDING REQUESTS</p>
                     </div>
                 </div>
                 <div class="chart-container">
@@ -110,18 +106,21 @@
                             <td>{{period}}</td>
                             <td>
                                 <span class="status {{statusClass}}">{{statusLabel}}</span>
-                                {{#if isPending}}
-                                <form action="/rentals/{{rentalId}}/approve" method="post" style="display:inline;">
-                                    <button class="rental-action-btn" type="submit">Approve</button>
-                                </form>
-                                {{/if}}
                                 {{#if isActive}}
-                                <form action="/rentals/{{rentalId}}/mark-returned" method="post" style="display:inline;">
+                                <form action="/rentals/{{rentalId}}/mark-returned" method="post" style="display:inline-flex; align-items:center; gap:6px;">
+                                    <select name="item_condition" aria-label="Item condition when returned">
+                                        <option value="not_damaged">No damage</option>
+                                        <option value="damaged">Damaged</option>
+                                    </select>
                                     <button class="rental-action-btn" type="submit">Mark Returned</button>
                                 </form>
                                 {{/if}}
                                 {{#if isReturned}}
-                                <form action="/rentals/{{rentalId}}/complete" method="post" style="display:inline;">
+                                <form action="/rentals/{{rentalId}}/complete" method="post" style="display:inline-flex; align-items:center; gap:6px;">
+                                    <select name="deposit_refunded" aria-label="Deposit refund decision" required>
+                                        <option value="false" {{#if depositWithholdDefault}}selected{{/if}}>Withhold deposit</option>
+                                        <option value="true" {{#unless depositWithholdDefault}}selected{{/unless}}>Refund deposit</option>
+                                    </select>
                                     <button class="rental-action-btn" type="submit">Complete</button>
                                 </form>
                                 {{/if}}

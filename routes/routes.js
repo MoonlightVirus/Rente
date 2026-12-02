@@ -111,7 +111,6 @@ app.post('/payment/options/:itemId', paymentController.postPaymentOptions);
 app.get('/payment/terms', paymentController.getPaymentTerms);
 
 // Rental actions
-app.post('/rentals/:id/approve', rentalController.approveRental);
 app.post('/rentals/:id/mark-returned', rentalController.markReturned);
 app.post('/rentals/:id/complete', rentalController.completeRental);
 

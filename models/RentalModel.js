@@ -48,9 +48,13 @@ const rentalSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: [`pending`, `approved`, `active`, `overdue`, `returned`, `completed`, `cancelled`, `damaged`, `not_returned`],
-        default: `pending`,
+        enum: [`approved`, `active`, `overdue`, `returned`, `completed`, `not_returned`],
+        default: `approved`,
         index: true
+    },
+    item_condition: {
+        type: String,
+        enum: [`damaged`, `not_damaged`]
     },
     returnedOnTime: {
         type: Boolean,

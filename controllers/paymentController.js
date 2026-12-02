@@ -2,6 +2,9 @@ const Item = require('../models/ItemModel.js');
 const Rental = require('../models/RentalModel.js');
 const User = require('../models/UserModel.js');
 
+// Any of these means the item is already committed to another rental.
+const ACTIVE_RENTAL_STATUSES = ['approved', 'active', 'overdue', 'returned', 'not_returned'];
+
 function dateInputValue(daysFromNow){
     const curDate = new Date();
     curDate.setDate(curDate.getDate() + daysFromNow); //get the current date, add days from now to it
@@ -178,6 +181,18 @@ const paymentController = {
             const item = await Item.findById(itemId);
             if (!item) return res.status(404).send('Item not found');
 
+            if (item.status !== 'Available') {
+                return res.status(409).send('Item is no longer available');
+            }
+
+            const activeRental = await Rental.exists({
+                item: item._id,
+                status: { $in: ACTIVE_RENTAL_STATUSES }
+            });
+            if (activeRental) {
+                return res.status(409).send('Item already has an active rental');
+            }
+
             if (!isValidRange(checkout.startDate, checkout.returnDate, item)) {
                 return res.status(400).send('Invalid rental dates');
             }
@@ -188,18 +203,39 @@ const paymentController = {
             const rentalFeeTemp = rentalDays * (item.dailyRate || 0) ;
             const totalFeeTemp = rentalFeeTemp+(item.deposit || 0);
 
-            const newRental = await Rental.create({
-                item: item._id,
-                lister: item.owner,
-                renter: renterId,
-                startDate,
-                endDate,
-                dueDate: endDate,
-                rentalFee: rentalFeeTemp,
-                deposit: item.deposit || 0,
-                totalFee: totalFeeTemp, //added total fee
-                status: 'pending'
-            });
+            // Atomically claim the item so two concurrent payments cannot book it.
+            const claimedItem = await Item.findOneAndUpdate(
+                { _id: item._id, status: 'Available' },
+                { $set: { status: 'Rented' } },
+                { returnDocument: 'after', runValidators: true }
+            );
+            if (!claimedItem) {
+                return res.status(409).send('Item is no longer available');
+            }
+
+            let newRental;
+            try {
+                newRental = await Rental.create({
+                    item: item._id,
+                    lister: item.owner,
+                    renter: renterId,
+                    startDate,
+                    endDate,
+                    dueDate: endDate,
+                    rentalFee: rentalFeeTemp,
+                    deposit: item.deposit || 0,
+                    totalFee: totalFeeTemp, //added total fee
+                    status: 'approved'
+                });
+            } catch (err) {
+                // Compensation because standalone MongoDB has no cross-collection transaction.
+                await Item.updateOne(
+                    { _id: item._id, status: 'Rented' },
+                    { $set: { status: 'Available' } },
+                    { runValidators: true }
+                );
+                throw err;
+            }
 
             await User.findByIdAndUpdate(renterId, {
                 $push: { history: newRental._id }

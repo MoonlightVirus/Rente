@@ -70,7 +70,8 @@ Fields:
 - `item`, `lister`, `renter` → ObjectIds
 - `startDate`, `endDate`, `dueDate`
 - `rentalFee`, `deposit`
-- `status` (pending, approved, active, overdue, returned, completed, cancelled)
+- `status` (approved, active, overdue, returned, completed, not_returned)
+- `item_condition` (damaged / not_damaged, recorded when returned)
 - `returnedOnTime`, `depositRefunded`
 - `renterRating`, `renterReview`
 
@@ -171,9 +172,10 @@ Forms use `method="POST"` and `enctype="multipart/form-data"` when uploading fil
 - Lister name links to their profile.
 
 ### Rental lifecycle
-Statuses: `pending → approved → active → returned → completed`
-- Lister dashboard has action buttons (Approve, Mark Returned, Complete).
-- Item status syncs (rented on approve, back to active on complete).
+Statuses: `approved → active/overdue → returned → completed` (with `not_returned` as a violation state)
+- Payment immediately creates an `approved` rental; there is no separate pending/approve step.
+- Lister dashboard has action buttons (Mark Returned, Complete) and records `item_condition` on return.
+- Item status syncs (rented on payment approval, returned as a hidden checkpoint, available on complete).
 - Rating becomes available after return.
 
 ### Rental requests

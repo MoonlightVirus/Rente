@@ -4,10 +4,10 @@ const Rental = require(`../models/RentalModel.js`);
 const ItemRequest = require(`../models/ItemRequestModel.js`);
 
 // Rentals that still count as "the item is out right now".
-const OUT_STATUSES = [`pending`, `approved`, `active`, `overdue`, `returned`, `completed`, `damaged`, `not_returned`];
+const OUT_STATUSES = [`approved`, `active`, `overdue`, `returned`, `completed`, `not_returned`];
 
 // Rentals that have earned (or will earn) the lister money.
-const EARNING_STATUSES = [`active`, `overdue`, `returned`, `completed`, `damaged`];
+const EARNING_STATUSES = [`active`, `overdue`, `returned`, `completed`];
 
 const MONTH_LABELS = [`JAN`, `FEB`, `MAR`, `APR`, `MAY`, `JUN`, `JUL`, `AUG`, `SEP`, `OCT`, `NOV`, `DEC`];
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -76,7 +76,7 @@ function coverImage(value) {
     return value || `/assets/images/items/notfound.png`;
 }
 
-// Table badge colors come from .status.rented / .status.overdue / .status.pending.
+// Table badge colors come from .status.rented / .status.overdue.
 function statusMeta(status) {
     switch (status) {
         case `overdue`:
@@ -85,14 +85,8 @@ function statusMeta(status) {
             return { label: `RETURNED`, className: `rented`, badge: `RETURNED` };
         case `completed`:
             return { label: `COMPLETED`, className: `rented`, badge: `COMPLETED` };
-        case `pending`:
-            return { label: `PENDING`, className: `pending`, badge: `PENDING` };
         case `approved`:
             return { label: `APPROVED`, className: `rented`, badge: `APPROVED` };
-        case `cancelled`:
-            return { label: `CANCELLED`, className: `overdue`, badge: `CANCELLED` };
-        case `damaged`:
-            return { label: `DAMAGED`, className: `overdue`, badge: `DAMAGED` };
         case `not_returned`:
             return { label: `NOT RETURNED`, className: `overdue`, badge: `NOT RETURNED` };
         default:
@@ -209,9 +203,9 @@ const dashboardController = {
                 period: `${formatDate(rental.startDate)} - ${formatDate(rental.endDate)}`,
                 statusLabel: meta.label,
                 statusClass: meta.className,
-                isPending: rental.status === `pending`,
                 isActive: rental.status === `active` || rental.status === `approved`,
-                isReturned: rental.status === `returned`
+                isReturned: rental.status === `returned`,
+                depositWithholdDefault: rental.returnedOnTime === false || rental.item_condition === `damaged`
             };
         });
 
@@ -228,8 +222,7 @@ const dashboardController = {
                 summary: {
                     activeItems: items.filter((item) => item.status === `Available`).length,
                     itemsOut: outRentals.length,
-                    totalProfit: money(totalProfit),
-                    pendingRequests: rentals.filter((rental) => rental.status === `pending`).length
+                    totalProfit: money(totalProfit)
                 },
                 rentals: tableRows,
                 chartData: JSON.stringify(chartData)
@@ -336,11 +329,8 @@ function tierForCompleted(completedCount) {
 
 function buildMetrics(user, rentals) {
     const completed = rentals.filter((rental) => rental.status === `completed`);
-    const onTime = completed.filter((rental) => rental.returnedOnTime === true).length;
     const refunded = completed.filter((rental) => rental.depositRefunded === true).length;
-
-    const onTimeRate = completed.length ? Math.round((onTime / completed.length) * 100) : 0;
-    const itemCareRate = completed.length ? Math.round((refunded / completed.length) * 100) : 0;
+    const depositRefundRate = completed.length ? Math.round((refunded / completed.length) * 100) : 0;
 
     const completedCount = completed.length;
     const tierRule = tierForCompleted(completedCount);
@@ -355,10 +345,8 @@ function buildMetrics(user, rentals) {
         verificationLabel: user.verificationDetails && user.verificationDetails.status === `verified`
             ? `PH Govt ID Verified`
             : `Not verified`,
-        onTimeRate: onTimeRate,
-        itemCareRate: itemCareRate,
         completedRentals: completedCount,
-        depositRefundRate: itemCareRate,
+        depositRefundRate: depositRefundRate,
         tierLabel: `${tierRule.label} Verified`,
         borrowLimit: tierRule.borrowLimit === Infinity ? `Unlimited` : peso(tierRule.borrowLimit),
         tierProgress: progressTarget ? `${progressValue} / ${progressTarget} Rentals` : `Max tier reached`,
@@ -367,14 +355,19 @@ function buildMetrics(user, rentals) {
     };
 }
 
+function depositPenalty(rental, lockedLabel, releasedLabel) {
+    return rental.depositRefunded === true ? releasedLabel : lockedLabel;
+}
+
 function buildAccountability(user, rentals) {
+    // Damage is physical condition; deposit refund is tracked separately.
     const lateRentals = rentals.filter((rental) =>
         rental.status === `not_returned`
         || rental.returnedOnTime === false
         || (rental.status === `overdue` && rental.dueDate && new Date(rental.dueDate) < new Date())
     );
     const damageRentals = rentals.filter((rental) =>
-        rental.status === `damaged` || rental.depositRefunded === false
+        rental.item_condition === `damaged`
     );
 
     // a rental can be both late and damaged
@@ -387,7 +380,7 @@ function buildAccountability(user, rentals) {
             itemTitle: itemTitle,
             type: isNotReturned ? `Not Returned` : `Late Return`,
             date: formatDate(rental.dueDate || rental.updatedAt || rental.createdAt),
-            penalty: `Warning & Deposit Lock`,
+            penalty: depositPenalty(rental, `Warning & Deposit Lock`, `Warning (Deposit Released)`),
             statusClass: isNotReturned ? `locked` : `review`,
             statusLabel: isNotReturned ? `NOT RETURNED` : `LATE`
         });
@@ -398,7 +391,7 @@ function buildAccountability(user, rentals) {
             itemTitle: itemTitle,
             type: `Damage Report`,
             date: formatDate(rental.updatedAt || rental.endDate || rental.createdAt),
-            penalty: `Deposit Lock`,
+            penalty: depositPenalty(rental, `Deposit Lock`, `Damage Report (Deposit Released)`),
             statusClass: `locked`,
             statusLabel: `DAMAGED`
         });
