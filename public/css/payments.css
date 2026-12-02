@@ -131,7 +131,12 @@ h3{
 }
 
 
-
+.generic-card{
+    background: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
 
 
 

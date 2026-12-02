@@ -136,6 +136,11 @@ button, input, textarea, select {
     transform: scale(0.9); 
 
 }
+#icon-calendar{
+    background-position: -98px -98px;
+    margin: -35px -40px -40px -35px;
+    transform: scale(1.5);
+}
 
 #icon-cross {
     background-position: -490px -196px;
