@@ -66,8 +66,14 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    background-color: var(--primary);
 }
-.paymentHeader > .payment-header-photo{
+.payment-header-content{
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+}
+.payment-header-photo{
     position: absolute;
     inset: 0;
     width: 100%;
@@ -77,21 +83,6 @@
     pointer-events: none;
     opacity: 0.45;
     mask-image: linear-gradient(to right, transparent 0%, black 100%);
-}
-
-.paymentHeader > :not(.payment-header-photo) {
-    position: relative;
-    z-index: 1;
-}
-
-.payment-header-photo {
-    position: relative;
-    width: 240px;
-    height: 260px;
-    flex: 0 0 240px;
-    object-fit: cover;
-    border-radius: 12px;
-    mask-image: linear-gradient(to right, #000 70%, transparent 100%);
 }
 .payment-header-info {
     display: flex;
@@ -107,10 +98,7 @@
     box-shadow: var(--shadow);
     flex-shrink: 0;
 }
-.paymentHeader > * {
-    position: relative;
-    z-index: 1;
-}
+
 
 .headsupHeader{
     min-inline-size: 10vw;
