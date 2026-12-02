@@ -25,7 +25,7 @@ const itemReqsController = {
                     { description: regex }
                 ];
             }
-
+ 
             const requests = await ItemRequest.find(filter)
                 .populate('requester')
                 .sort({ createdAt: -1 })
@@ -207,6 +207,7 @@ const itemReqsController = {
             const requestId = req.params.id;
 
             if (!body) {
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') { return res.status(400).json({ success: false, message: 'Comment required' }); }
                 return res.redirect('/item-requests/' + requestId);
             }
 
@@ -217,7 +218,11 @@ const itemReqsController = {
                 { $push: { comments: { author: user._id, body: body, listingUrl: listingUrl } } }
             );
 
-            res.redirect('/item-requests/' + requestId);
+            if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
+                res.json({ success: true });
+            } else {
+                res.redirect('/item-requests/' + requestId);
+            }
         } catch (err) {
             console.error('postRequestComment:', err);
             res.status(500).render('error', { errorMessage: 'Error posting comment' });

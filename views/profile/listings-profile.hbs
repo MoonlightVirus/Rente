@@ -9,6 +9,7 @@
         <link rel="stylesheet" type="text/css" href="../../css/profile.css">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script src="../../javascript/global-javascript.js" type="text/javascript"></script>
+        <script src="../../javascript/ajax.js" type="text/javascript"></script>
     </head>
     <body>
     {{> header}}
@@ -122,7 +123,7 @@
                                 </button>
                             </form>
                         </div>
-                    </div>
+                    </div> 
 
                     <!-- Rental History Item Cards -->
                     {{#each listings}}
@@ -164,8 +165,8 @@
                                         <span class="iconOrange" id="icon-edit2"></span>
                                     </a>
                             </div>
-                            <form action="/profile/listings/{{this._id}}/delete" method="POST">
-                                <button id="delete-btn" type="submit"><span class="iconWhite" id="icon-delete"></span></button>
+                            <form class="delete-listing-form" action="/profile/listings/{{this._id}}/delete" method="POST">
+                                <button class="delete-btn" type="submit"><span class="iconWhite" id="icon-delete"></span></button>
                             </form>
                         </div>
                         {{#if returnedRentalId}}
@@ -220,6 +221,7 @@
     <script src="/javascript/profile.js" type="text/javascript"></script>
 
     {{> footer}}
+    {{> deleteconfirm}}
 
     </body>
 </html>

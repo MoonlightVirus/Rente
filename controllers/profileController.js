@@ -188,24 +188,29 @@ const profileController = {
      * Renders the rate-renter page for a completed rental.
      * GET /rentals/:id/rate-renter
      */
-    getRateRenter: async function (req, res) {
-        const user = await User.findById(req.userId);
+    getRateRenter: async function (req, res) { 
+        try {
+            const user = await User.findById(req.userId);
 
-        const rental = await Rental.findById(req.params.id)
-            .populate('renter')
-            .populate('lister')
-            .populate('item')
-            .lean();
+            const rental = await Rental.findById(req.params.id)
+                .populate('renter')
+                .populate('lister')
+                .populate('item')
+                .lean();
 
-        if (!rental || String(rental.lister._id || rental.lister) !== String(user._id)) {
-            return res.redirect('/profile/listings');
+            if (!rental || String(rental.lister._id || rental.lister) !== String(user._id)) {
+                return res.redirect('/profile/listings');
+            }
+
+            if (rental.renterRating) {
+                return res.redirect('/profile/listings');
+            }
+
+            res.render('profile/rate-renter', { user: user, rental: rental });
+        } catch (err) {
+            console.error(err);
+            res.status(500).render('error', { errorMessage: 'Error getting rate renter page' });
         }
-
-        if (rental.renterRating) {
-            return res.redirect('/profile/listings');
-        }
-
-        res.render('profile/rate-renter', { user: user, rental: rental });
     },
 
     /**
@@ -227,8 +232,8 @@ const profileController = {
             }
 
             const score = Number(req.body.score);
-            if (score < 1 || score > 5) {
-                return res.redirect('/rentals/' + req.params.id + '/rate-renter');
+            if (!Number.isInteger(score) || score < 1 || score > 5) {
+                return res.status(400).send('Invalid score');
             }
 
             rental.renterRating = score;
@@ -242,13 +247,34 @@ const profileController = {
             // Updates renter's average score
             const renter = await User.findById(rental.renter);
             if (renter) {
-                renter.renterScore = score;
-                let reviewCount = renter.reviewCount || 0;
-                renter.reviewCount = reviewCount + 1;
+                const RentalswithRatings = await Rental.find({
+                    renter: renter._id,
+                    renterRating: { $gte: 1 }
+                }).lean();
+
+                const reviewCount = RentalswithRatings.length;
+
+                let renterScore = 0;
+
+                if (reviewCount > 0) {
+                    let totalScore = 0;
+                    for (let i = 0; i < RentalswithRatings.length; i++) {
+                        totalScore += RentalswithRatings[i].renterRating;
+                    }
+                    renterScore = totalScore / reviewCount;
+                    
+                }
+
+                renter.renterScore = renterScore;
+                renter.reviewCount = reviewCount;     
                 await renter.save();
             }
 
-            res.redirect('/profile/listings');
+            if (req.headers['x-requested-with'] === 'XMLHttpRequest') { 
+                res.json({ success: true }); 
+            } else { 
+                res.redirect('/profile/listings'); 
+            }
         } catch (err) {
             console.error(err);
             res.status(500).render('error', { errorMessage: 'Error saving rating' });
@@ -262,43 +288,48 @@ const profileController = {
      * GET /lister/:id
      */
     getListerProfile: async function (req, res) {
-        let userId = null;
-        if (req.params && req.params.id) {
-            userId = req.params.id;
+        try {
+            let userId = null;
+            if (req.params && req.params.id) {
+                userId = req.params.id;
+            }
+
+            let user = null;
+            if (userId) {
+                user = await User.findById(userId);
+            }
+
+            if (!user) {
+                return res.status(404).send('Lister not found');
+            }
+
+            const filter = { owner: user._id, status: { $in: ['active', 'Available'] } };
+
+            if (req.query.search) {
+                const regex = new RegExp(req.query.search, 'i');
+                filter.$or = [
+                    { title: regex },
+                    { description: regex }
+                ];
+            }
+
+            const listings = await Item.find(filter)
+                .sort({ createdAt: -1 })
+                .lean();
+
+            res.render('profile/lister-profile', {
+                user: user,
+                userFN: user.firstName,
+                userLN: user.lastName,
+                listings: listings,
+                renterStars: drawStars(user.renterScore),
+                listerStars: drawStars(user.listerScore),
+                listingsSearch: req.query.search || ''
+            });
+        } catch (err) {
+            console.error(err);
+            res.status(404).render('error', { errorMessage: 'Error getting Lister Profile' });
         }
-
-        let user = null;
-        if (userId) {
-            user = await User.findById(userId);
-        }
-
-        if (!user) {
-            return res.status(404).send('Lister not found');
-        }
-
-        const filter = { owner: user._id, status: { $in: ['active', 'Available'] } };
-
-        if (req.query.search) {
-            const regex = new RegExp(req.query.search, 'i');
-            filter.$or = [
-                { title: regex },
-                { description: regex }
-            ];
-        }
-
-        const listings = await Item.find(filter)
-            .sort({ createdAt: -1 })
-            .lean();
-
-        res.render('profile/lister-profile', {
-            user: user,
-            userFN: user.firstName,
-            userLN: user.lastName,
-            listings: listings,
-            renterStars: drawStars(user.renterScore),
-            listerStars: drawStars(user.listerScore),
-            listingsSearch: req.query.search || ''
-        });
     },
 
     /**
@@ -306,11 +337,16 @@ const profileController = {
      * GET /profile/listings/:id/edit
      */
     getEditListing: async function (req, res) {
-        const item = await Item.findById(req.params.id).lean();
-        if (!item || String(item.owner) !== String(req.userId)) {
-            return res.redirect('/profile/listings');
+        try {
+            const item = await Item.findById(req.params.id).lean();
+            if (!item || String(item.owner) !== String(req.userId)) {
+                return res.redirect('/profile/listings');
+            }
+            res.render('marketplace/edit-listing', { item: item });
+        } catch (err) {
+            console.error(err);
+            res.status(404).render('error', { errorMessage: 'Error getting Edit Listing' });
         }
-        res.render('marketplace/edit-listing', { item: item });
     },
 
     /**
@@ -318,32 +354,37 @@ const profileController = {
      * POST /profile/listings/:id/edit
      */
     updateListing: async function (req, res) {
-        const item = await Item.findById(req.params.id);
-        if (!item || String(item.owner) !== String(req.userId)) {
-            return res.redirect('/profile/listings');
+        try {
+            const item = await Item.findById(req.params.id);
+            if (!item || String(item.owner) !== String(req.userId)) {
+                return res.redirect('/profile/listings');
+            }
+
+            var itemTBBPrice = Number(req.body.tbbPrice);
+
+            if (req.body.listingType === 'Rent Only') {
+                itemTBBPrice = 0;
+            }
+
+            item.title = req.body.title;
+            item.description = req.body.description;
+            item.category = req.body.category;
+            item.condition = req.body.condition;
+            item.listingType = req.body.listingType;
+            item.dailyRate = Number(req.body.dailyRate);
+            item.tbbPrice = itemTBBPrice;
+            item.deposit = Number(req.body.deposit) || 0;
+            item.minDays = Number(req.body.minDays) || 1;
+            item.maxDays = Number(req.body.maxDays) || 30;
+            item.location = req.body.location;
+            item.rules = req.body.rules || '';
+
+            await item.save();
+            res.redirect('/item-details/' + item._id);
+        } catch (err) {
+            console.error(err);
+            res.status(500).render('error', { errorMessage: 'Error updating Listing' });
         }
-
-        var itemTBBPrice = Number(req.body.tbbPrice);
-
-        if (req.body.listingType === 'Rent Only') {
-            itemTBBPrice = 0;
-        }
-
-        item.title = req.body.title;
-        item.description = req.body.description;
-        item.category = req.body.category;
-        item.condition = req.body.condition;
-        item.listingType = req.body.listingType;
-        item.dailyRate = Number(req.body.dailyRate);
-        item.tbbPrice = itemTBBPrice;
-        item.deposit = Number(req.body.deposit) || 0;
-        item.minDays = Number(req.body.minDays) || 1;
-        item.maxDays = Number(req.body.maxDays) || 30;
-        item.location = req.body.location;
-        item.rules = req.body.rules || '';
-
-        await item.save();
-        res.redirect('/item-details/' + item._id);
     },
 
     /**
@@ -351,21 +392,30 @@ const profileController = {
      * POST /profile/listings/:id/delete
      */
     deleteListing: async function (req, res) {
-        const item = await Item.findById(req.params.id);
-        if (!item || String(item.owner) !== String(req.userId)) {
-            return res.redirect('/profile/listings');
+        try {
+            const item = await Item.findById(req.params.id);
+            if (!item || String(item.owner) !== String(req.userId)) {
+                return res.redirect('/profile/listings');
+            }
+
+            await Item.deleteOne({ _id: item._id });
+
+            await Review.deleteMany({ item: item._id });
+
+            await User.updateOne(
+                { _id: req.userId },
+                { $pull: { listedItems: item._id } }
+            );
+
+            if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
+                res.json({ success: true });
+            } else {
+                res.redirect('/profile/listings');
+            }
+        } catch (err) {
+            console.error(err);
+            res.status(500).render('error', { errorMessage: 'Error deleting Listing' });
         }
-
-        await Item.deleteOne({ _id: item._id });
-
-        await Review.deleteMany({ item: item._id });
-
-        await User.updateOne(
-            { _id: req.userId },
-            { $pull: { listedItems: item._id } }
-        );
-
-        res.redirect('/profile/listings');
     }
 };
 
