@@ -1,12 +1,8 @@
-
-<img class="payment-header-photo" src="{{item.image.[0]}}" alt="">
-
-<img class="payment-header-avatar"
-        src="{{lister.profilePic}}"
-        alt="">
-
 <div class="paymentHeader">
-    <div>
+
+    <img class="paymentHeaderImage" src="/assets/images/items/{{item.image.[0]}}" alt="{{item.title}}">
+
+    <div class="payment-header-content">
         <h1 class="headsupHeader">
             You're about to rent: {{#if item}}{{item.title}}{{else}}Item{{/if}}
         </h1>
@@ -14,21 +10,24 @@
             {{#if lister}}{{lister.firstName}} {{lister.lastName}}{{else}}Lister{{/if}}
         </span>
         {{#if isListerVerified}}
-            <span class="iconWhite icon-verified"></span>
+        <span class="iconWhite icon-verified"></span>
         {{/if}}
-    </div>
 
-    <div class="page">
-        <div class="page-buttons">
-            <button type="button" class="small-button" onclick="window.history.back()">
-                <span class="iconWhite icon-arrow-up" id="left"></span>
-                <span>Prev</span>
-            </button>
-            <button type="button" class="small-button">
-                <span class="iconWhite icon-arrow-down" id="right"></span>
-                <span>Next</span>
-            </button>
-            <span class="withsomecolor subtitle">{{#if step}}{{step}}{{else}}1-2{{/if}}</span>
+
+        <div class="page">
+            <div class="page-buttons">
+                <button type="button" class="small-button" onclick="window.history.back()">
+                    <span class="iconWhite icon-arrow-up" id="left"></span>
+                    <span>Prev</span>
+                </button>
+                <button type="button" class="small-button">
+                    <span class="iconWhite icon-arrow-down" id="right"></span>
+                    <span>Next</span>
+                </button>
+                <span class="withsomecolor subtitle">{{#if step}}{{step}}{{else}}1-2{{/if}}</span>
+            </div>
         </div>
     </div>
+
+
 </div>
