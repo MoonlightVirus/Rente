@@ -45,7 +45,7 @@ const tryCatch = function (tryFunc, catchFunc) {
 const paymentController = {
     getPaymentOptions: tryCatch(
         async function (req, res) {
-            const itemId = req.params.itemId || req.query.itemId || '';
+            const itemId = req.params.itemId;
             let item = null;
 
             if (itemId) {
