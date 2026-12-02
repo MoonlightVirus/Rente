@@ -1,7 +1,8 @@
 <div class="paymentHeader">
+<img class="payment-header-photo"
 
-    <img class="payment-header-photo" src="/assets/images/items/{{item.image.[0]}}" alt="{{item.title}}">
-
+     src="{{#if item.image.[0]}}{{item.image.[0]}}{{else}}/assets/images/items/notfound.png{{/if}}"
+     alt="{{item.title}}">
     <div class="payment-header-content">
         <h1 class="headsupHeader">
             You're about to rent: {{#if item}}{{item.title}}{{else}}Item{{/if}}
