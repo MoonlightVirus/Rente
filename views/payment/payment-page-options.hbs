@@ -14,7 +14,7 @@
 </head>
 
 <body>
-
+    {{> header}}
     {{> headerpaymentpartial}}
     <div id="estimate-card" class="full-card payment-wrapper">
         <div id="estimate-group">
@@ -78,7 +78,7 @@
             </label>
             <input type="checkbox" id="try-before-buy" name="tryBeforeBuy" value="Try-Before-Buy"
             {{#unless isTryBeforeBuyAvailable}}disabled{{/unless}}> <!-- equivalent to if not isTryBeforeBuyAvailable -->
-            
+
         </div>
 
 
