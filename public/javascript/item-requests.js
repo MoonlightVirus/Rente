@@ -137,4 +137,31 @@ $(document).ready(function(){
 
 // End of Edit Request AJAX
 
+// Search Request AJAXXX
+
+    var itemReqTimer = null;
+
+    $(document).on('input', 'form.request-search-form input[name="item_query"]', function() {
+        var que = $(this).val().trim();
+
+        if (que === '') {
+            $('#posts-list').hide().empty();
+            return;
+        }
+
+        clearTimeout(itemReqTimer);
+        itemReqTimer = setTimeout(function() {
+            var url = '/item-requests?item_query=' + encodeURIComponent(que);
+            $('#posts-list').load(url + ' #posts-list', function () {});
+        }, 200);
+    });
+
+    $(document).on('click', function(event) {
+        if (!$(event.target).closest('form.request-search-form').length){
+            $('#posts-list').hide();    
+        }
+    });
+
+// End of Search Request AAJAX
+
 });
