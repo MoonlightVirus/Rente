@@ -53,7 +53,8 @@ app.get('/signup', signupController.getSignUp);
 app.post('/signup', signupController.registerUser);
 app.post('/login', loginController.postLogin);
 app.get('/logout', logoutController.getLogout);
-
+app.get('/getCheckUsername', signupController.getCheckUsername);
+app.get('/getCheckEmail', signupController.getCheckEmail);
 
 
 // ====================== DASHBOARD ROUTES ====================== //

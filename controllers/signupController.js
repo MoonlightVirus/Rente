@@ -39,6 +39,22 @@ const signupController = {
             console.error(err);
             res.status(500).render('error', { errorMessage: 'Error registering user' });
         }
+    },
+
+    getCheckUsername: async function (req, res) {
+
+        var username = req.query.username;
+
+        var result = await User.find({username: username});
+        res.send(result);
+    },
+
+    getCheckEmail: async function (req, res) {
+
+        var email = req.query.email;
+
+        var result = await User.find({email: email});
+        res.send(result);
     }
 };
 
