@@ -69,47 +69,90 @@ const marketplaceController = {
                 avgRating.map((a) => [String(a._id), a.average])
             );
 
+            let mappedListings = items.map((item) => {
+                let ownerId = null;
+                if (item.owner) {
+                    ownerId = String(item.owner._id || item.owner);
+                }
+                let avgRatingValue = 0;
+                if (avgRatingByItem.get(String(item._id))) {
+                    avgRatingValue = avgRatingByItem.get(String(item._id));
+                }
+                let reviewCountValue = 0;
+                if (reviewCountByItem.get(String(item._id))) {
+                    reviewCountValue = reviewCountByItem.get(String(item._id));
+                }
+                return {
+                    id: String(item._id),
+                    title: item.title,
+                    image: item.image,
+                    location: item.location || '\u2014',
+                    dailyRate: Number(item.dailyRate || 0).toLocaleString('en-PH'),
+                    listingType: item.listingType,
+                    category: item.category,
+                    ownerName: displayName(item.owner),
+                    ownerId: ownerId,
+                    verified: Boolean(item.owner
+                        && item.owner.verificationDetails
+                        && item.owner.verificationDetails.status === 'verified'),
+                    avgRating: Math.round((getItemAvgRating(avgRatingValue) + Number.EPSILON) * 100) / 100,
+                    avgRatingStars: [1, 2, 3, 4, 5].map((n) => ({
+                        full: avgRatingValue >= n,
+                        half: avgRatingValue >= n - 0.5 && avgRatingValue < n,
+                        empty: avgRatingValue < n - 0.5
+                    })),
+                    reviewCount: reviewCountValue
+                };
+            });
+
+            if (req.query.rating) {
+                const ratingMin = parseInt(req.query.rating, 10);
+                if (!isNaN(ratingMin) && ratingMin > 0) {
+                    mappedListings = mappedListings.filter((item) => item.avgRating >= ratingMin);
+                }
+            }
+
             res.render('marketplace/marketplace', {
-                listings: items.map((item) => {
-                    let ownerId = null;
-                    if (item.owner) {
-                        ownerId = String(item.owner._id || item.owner);
-                    }
-                    let avgRatingValue = 0;
-                    if (avgRatingByItem.get(String(item._id))) {
-                        avgRatingValue = avgRatingByItem.get(String(item._id));
-                    }
-                    let reviewCountValue = 0;
-                    if (reviewCountByItem.get(String(item._id))) {
-                        reviewCountValue = reviewCountByItem.get(String(item._id));
-                    }
-                    return {
-                        id: String(item._id),
-                        title: item.title,
-                        image: item.image,
-                        location: item.location || '\u2014',
-                        dailyRate: Number(item.dailyRate || 0).toLocaleString('en-PH'),
-                        listingType: item.listingType,
-                        category: item.category,
-                        ownerName: displayName(item.owner),
-                        ownerId: ownerId,
-                        verified: Boolean(item.owner
-                            && item.owner.verificationDetails
-                            && item.owner.verificationDetails.status === 'verified'),
-                        avgRating: Math.round((getItemAvgRating(avgRatingValue) + Number.EPSILON) * 100) / 100,
-                        avgRatingStars: [1, 2, 3, 4, 5].map((n) => ({
-                            full: avgRatingValue >= n,
-                            half: avgRatingValue >= n - 0.5 && avgRatingValue < n,
-                            empty: avgRatingValue < n - 0.5
-                        })),
-                        reviewCount: reviewCountValue
-                    };
-                }),
+                listings: mappedListings,
                 searchQuery: req.query.search || ''
             });
         } catch (err) {
             console.error('getMarketplace:', err);
             res.status(500).render('error', { errorMessage: 'Error loading marketplace' });
+        }
+    },
+
+    /**
+     * Renders search dropdown for marketplace items.
+     * GET /marketplace/search
+     */
+    getMarketplaceSearch: async function (req, res) {
+        try {
+            var que = req.query.search || '';
+            var filter = { 
+                status: 'Available' 
+            };
+
+            if (que !== '') {
+                var regex = new RegExp(que, 'i');
+                filter.$or = [
+                    { title: regex },
+                    { description: regex }
+                ];
+            }
+
+            var listings = await Item.find(filter)
+                .sort({ createdAt: -1 })
+                .limit(8)
+                .lean();
+
+            res.render('partials/search', {
+                listings: listings,
+                searchQuery: que
+            });
+        } catch (err) {
+            console.error('getMarketplaceSearch:', err);
+            res.status(500).send('Error searching');
         }
     },
 

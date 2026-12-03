@@ -64,6 +64,7 @@ app.get('/dashboard/renter', checkSession, dashboardController.getDashboardRente
 
 // ====================== MARKETPLACE ROUTES ====================== //
 app.get('/marketplace', checkSession, marketplaceController.getMarketplace);
+app.get('/marketplace/search', checkSession, marketplaceController.getMarketplaceSearch);
 
 // ---------------------- ITEM REQUESTS ROUTES ---------------------- //
 app.get('/item-requests', checkSession, itemReqsController.getItemRequests);
