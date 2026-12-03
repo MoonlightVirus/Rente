@@ -7,15 +7,20 @@
         <h1 class="headsupHeader">
             You're about to rent: {{#if item}}{{item.title}}{{else}}Item{{/if}}
         </h1>
-        <span class="withsomecolor subtitle">
+        <h2 class="white-alert">
+        Renter <span class="withsomecolor subtitle">
+            {{#if renter}}{{renter.firstName}} {{renter.lastName}}{{else}}Renter{{/if}}
+        is requesting to rent this item from
+        Lister: <span class="withsomecolor subtitle">
             {{#if lister}}{{lister.firstName}} {{lister.lastName}}{{else}}Lister{{/if}}
         </span>
+        </h2>
         {{#if isListerVerified}}
         <span class="iconWhite icon-verified"></span>
         {{/if}}
 
 
-        <div class="page">
+        <div class="page withsomecolor subtitle">
             <div class="payment-description-card">
                 <p id="payment-description">This item will be requested upon booking. When approved, acquire the item on <span id="acquisition-date-description"></span>. Please return this on <span id="return-date-description"></span>.</p>
             </div>
