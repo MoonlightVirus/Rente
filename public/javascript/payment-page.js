@@ -146,7 +146,7 @@ $(document).ready(function () {
             _updateView(estimateModel);
         }catch(error){
             gsap.killTweensOf(displayModel);
-            $('#estimated-fee').text('(Couldn\'t load fee)').addClass('estimate-error');
+            $('.estimated-fee').text('(Couldn\'t load fee)').addClass('estimate-error');
 
         }finally{
             pricingRequest = false;
