@@ -683,12 +683,17 @@ footer li img {
     width: auto;
     margin-right: 20px;
     font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+    pointer-events: none;
     animation: slideIn 0.3s ease-out;
 }
 
 #successNotif.show {
     display: flex;
     flex-direction: row;
+    opacity: 1;
+    pointer-events: auto;
     justify-content: space-between;
 }
 
