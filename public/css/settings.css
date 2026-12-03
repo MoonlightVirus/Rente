@@ -439,7 +439,7 @@ input:checked + .slider:before {
 .delete-btn-settings {
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
     background-color: var(--statred);
-    width: 6em;
+    width: 12em;
     border: none;
     color: #FEFEFE;
     padding: 0.75em 1.2em;
