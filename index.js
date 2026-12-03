@@ -1,10 +1,10 @@
-const dotenv = require(`dotenv`);
-const express = require(`express`);
-const bodyParser = require(`body-parser`);
-const fs = require(`fs`);
-const hbs = require(`hbs`);
-const session = require(`express-session`);
-const mongoose = require(`mongoose`);
+const dotenv = require('dotenv');
+const express = require('express');
+const bodyParser = require('body-parser');
+const fs = require('fs');
+const hbs = require('hbs');
+const session = require('express-session');
+const mongoose = require('mongoose');
 const { MongoStore } = require('connect-mongo');
 
 const database = require('./models/db.js');
@@ -17,9 +17,9 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-app.use(express.static(`public`));
+app.use(express.static('public'));
 
-app.set(`view engine`, `hbs`);
+app.set('view engine', 'hbs');
 
 // Register all partials 
 hbs.registerPartials(__dirname + '/views/partials');
@@ -49,7 +49,7 @@ port = process.env.PORT;
 // If the connection is successful, the Express server will start listening for requests. If not, an error will be logged.
 database.connect()
     .then(function () {
-        console.log(`MongoDB connected`);
+        console.log('MongoDB connected');
 
         // If mongoose connection is successful, starts express server and sessions
         app.use(session({
@@ -79,9 +79,9 @@ database.connect()
 
         //connection
         app.listen(port, function() {
-            console.log(`Server running at: http://:` + port);
+            console.log('Server running at: http://:' + port);
         });
     })
     .catch(function (err) {
-        console.error(`MongoDB connection error:`, err);
+        console.error('MongoDB connection error:', err);
     });

@@ -16,7 +16,7 @@ var name = process.env.DB_NAME
 const url = 'mongodb+srv://' + user + ':' + pw + '@' + cluster + '.lc8hukp.mongodb.net/' + name;
 
 // additional connection options
-const options = {};
+const options = {}; 
 
 // defines an object which contains necessary database functions
 const database = {
