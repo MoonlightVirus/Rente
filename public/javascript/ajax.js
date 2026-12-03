@@ -285,7 +285,7 @@ $(document).ready(function () {
                 return;
             }
 
-            $('#successNotif').addClass('show');
+            showSuccessMessage('Account created successfully.');
             setTimeout(function () {
                 window.location.href = response.redirect || '/login';
             }, 1500);

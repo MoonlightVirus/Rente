@@ -47,4 +47,10 @@ $(document).ready(function() {
         }, 3000);
     }
 
+    if ($('#successNotif').hasClass('show')) {
+        setTimeout(function () {
+            $('#successNotif').removeClass('show');
+        }, 3000);
+    }
+
 });
