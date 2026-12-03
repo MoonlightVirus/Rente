@@ -8,31 +8,6 @@ const ITEM_CONDITIONS = [`damaged`, `not_damaged`];
 const rentalController = {
 
     /**
-     * Approves a rental request.
-     * POST /rentals/:id/approve
-     */
-    approveRental: async function (req, res) {
-        try {
-            const user = await User.findById(req.userId);
-
-            const rental = await Rental.findById(req.params.id);
-            if (!rental || String(rental.lister) !== String(user._id)) {
-                return res.status(403).send('Not allowed');
-            }
-
-            rental.status = 'approved';
-            await rental.save();
-            req.session.successMessage = 'Rental approved successfully.';
-            await Item.updateOne({ _id: rental.item }, { status: 'Rented' }, { runValidators: true });
-            
-            res.redirect('/dashboard');
-        } catch (err) {
-            console.error(err);
-            res.status(500).render('error', { errorMessage: 'Error approving rental' });
-        }
-    },
-
-    /**
      * Marks a rental as returned.
      * POST /rentals/:id/mark-returned
      */
@@ -41,19 +16,13 @@ const rentalController = {
             const user = await User.findById(req.userId);
 
             const rental = await Rental.findById(req.params.id);
-            if (!rental||String(rental.lister) !== String(user._id)) {
+            if (!rental || String(rental.lister) !== String(user._id)) {
                 return res.status(403).send(`Not allowed`);
             }
 
-            // Check if the rental is in a status that allows marking as returned
             if (!RETURNABLE_STATUSES.includes(rental.status)) {
                 return res.status(409).send(`Rental is not awaiting return`);
             }
-
-            rental.status = 'returned';
-            await rental.save();
-            req.session.successMessage = 'Rental marked as returned.';
-            await Item.updateOne({ _id: rental.item }, { status: 'Returned' }, { runValidators: true });
 
             const itemCondition = req.body.item_condition;
             if (!ITEM_CONDITIONS.includes(itemCondition)) {
@@ -69,6 +38,7 @@ const rentalController = {
             await rental.save();
             await Item.updateOne({ _id: rental.item }, { status: `Returned` }, { runValidators: true });
 
+            req.session.successMessage = 'Rental marked as returned.';
             res.redirect(`/dashboard`);
         } catch (err) {
             console.error(err);
