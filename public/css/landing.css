@@ -107,6 +107,11 @@ a, p {
 
 }
 
+.login-btn:disabled {
+    cursor: not-allowed;
+    opacity: 35%;
+}
+
 #google-login {
     background-color: transparent;
     color: var(--primary);
@@ -165,4 +170,9 @@ a, p {
 
 .toggle-password-btn:hover {
     color: var(--text);
+}
+
+.field-error-msg{
+    margin-left: 0.5em;
+    color: red;
 }
