@@ -168,5 +168,6 @@ a, p {
 }
 
 .signupError{
+    margin-left: 0.5em;
     color: var(--primary);
 }
