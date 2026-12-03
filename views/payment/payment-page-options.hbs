@@ -20,28 +20,28 @@
         <div id="estimate-group">
             <h2>
                 Days: 
-                <span id="selected-days" class="priority">
+                <span class="selected-days" class="priority">
                     0
                 </span>
             </h2>
 
             <h2>
                 Rental Fee: Php 
-                <span id="rental-fee" class="priority">
+                <span class="rental-fee" class="priority">
                     0
                 </span>
             </h2>  
 
             <h2>
                 Deposit Fee: Php 
-                <span id="deposit-fee" class="priority">
+                <span class="deposit-fee" class="priority">
                     0
                 </span>
             </h2>  
 
             <h2>
                 Estimated Total: Php 
-                <span id="estimated-fee" class="priority">
+                <span class="estimated-fee" class="priority">
                     0
                 </span>
             </h2>      
@@ -62,12 +62,11 @@
             <h3></h3>      
 
         </div>
-
         <div id="estimate-footer">
             <h2>Price Breakdown</h2>
-            <p>Rental Fee: Php  {{item.dailyRate}} per day × <span id="selected-days">0</span> Php = <span id="rental-fee"></span></p>
+            <p>Rental Fee: Php  {{item.dailyRate}} per day × <span class="selected-days">0</span> Php = <span class="rental-fee"></span></p>
             <p>Deposite Fee: Php {{item.deposit}}</p>
-            <p>Total: Php <span id="estimated-fee"></span></p>
+            <p>Total: Php <span class="estimated-fee"></span></p>
         
         </div>
     </div>

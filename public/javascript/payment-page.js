@@ -64,14 +64,14 @@ $(document).ready(function () {
 
         function paint(){
             if(displayModel.validity && displayModel.selectedDays > 0){
-                $('#selected-days').text(Math.round(displayModel.selectedDays));
+                $('.selected-days').text(Math.round(displayModel.selectedDays));
             }else{
-                $('#selected-days').text("Invalid");
+                $('.selected-days').text("Invalid");
             }
-            $('#rental-fee').text(_displayMoney(displayModel.rentalFee));
-            $('#estimated-fee').text(_displayMoney(displayModel.estimatedFee));
-            $('#deposit-fee').text(_displayMoney(estimateModel.deposit));
-            $('#estimated-fee').removeClass('estimate-error');
+            $('.rental-fee').text(_displayMoney(displayModel.rentalFee));
+            $('.estimated-fee').text(_displayMoney(displayModel.estimatedFee));
+            $('.deposit-fee').text(_displayMoney(estimateModel.deposit));
+            $('.estimated-fee').removeClass('estimate-error');
 
         }
         gsap.to(displayModel, {
