@@ -16,7 +16,7 @@ const validation = {
 
             check('email', 'Email should not be empty.').notEmpty(),
 
-            check('password', 'Passwords should contain at least 8 characters.')
+            check('password', 'Password should contain at least 8 characters.')
             .isLength({min: 8}),
 
         ];
@@ -30,7 +30,7 @@ const validation = {
 
             check('email', 'Email should not be empty.').notEmpty(),
 
-            check('password', 'Passwords should contain at least 8 characters.')
+            check('password', 'Password should contain at least 8 characters.')
             .isLength({min: 8}),
 
         ];
