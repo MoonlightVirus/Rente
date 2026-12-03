@@ -1,6 +1,7 @@
 const fs = require('fs');
 const mongoose = require('mongoose');
 const db = require('../models/db.js');
+const bcrypt = require('bcrypt');
 
 const User = require('../models/UserModel.js');
 const Item = require('../models/ItemModel.js');
@@ -30,7 +31,13 @@ const Review = require('../models/ReviewModel.js');
 
         // The order is users first, then items, then rentals/reviews 
         // The order matters in JSON ha
-        if (data.users) await User.insertMany(data.users);         
+        if (data.users) {
+            const users = data.users;
+            for (let i = 0; i < users.length; i++) {
+                users[i].password = await bcrypt.hash(String(users[i].password), saltRounds);       // Hashes every user's password
+            }
+            await User.insertMany(data.users);          
+        }
         if (data.items) await Item.insertMany(data.items);
         if (data.requests) await ItemRequest.insertMany(data.requests);
         if (data.rentals) await Rental.insertMany(data.rentals);

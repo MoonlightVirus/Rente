@@ -36,7 +36,13 @@ async function seedDatabase() {
                 Review.deleteMany({})
             ]);
         }
-        if (data.users) await User.insertMany(data.users);         
+        if (data.users) {
+            const users = data.users;
+            for (let i = 0; i < users.length; i++) {
+                users[i].password = await bcrypt.hash(String(users[i].password), saltRounds);      
+            }
+            await User.insertMany(data.users);          
+        }      
         if (data.items) await Item.insertMany(data.items);
         if (data.requests) await ItemRequest.insertMany(data.requests);
         if (data.rentals) await Rental.insertMany(data.rentals);

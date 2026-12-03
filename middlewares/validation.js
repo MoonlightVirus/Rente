@@ -37,6 +37,17 @@ const validation = {
 
         return validation;
 
+    },
+
+    changePassValidation: function() {
+
+        var validation = [
+            check('currentPassword', 'Current password should not be empty').notEmpty(),
+
+            check('newPassword', 'New password should contain atleast 8 characters.').isLength({min: 8})
+
+        ];
+        return validation;
     }
 }
 
