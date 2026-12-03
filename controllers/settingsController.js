@@ -1,5 +1,8 @@
 const User = require('../models/UserModel.js');
 const { imageDataUri } = require('./profileHelpers.js');
+const { validationResult } = require('express-validator');
+const bcrypt = require('bcrypt');
+const saltRounds = 10;
 
 const settingsController = {
 
@@ -19,25 +22,56 @@ const settingsController = {
      */
     changePassword: async function (req, res) {
         try {
+            var errors = validationResult(req);
+            if (!errors.isEmpty()) {
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
+                    return res.status(400).json({ success: false, errors: {} });
+                }
+                return res.redirect('/settings/account');
+            }
+
             const user = await User.findById(req.userId);
 
-            if (user.password !== req.body.currentPassword) {
+            const equal = bcrypt.compare(req.body.currentPassword, user.password);
+
+            if (!equal) {
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
+                    return res.status(400).json({ success: false, errors: { currentPassword: 'Current password is incorrect.' } });
+                }
                 return res.redirect('/settings/account');
             }
 
             let newPassword = req.body.newPassword;
-            let confirmPassword = req.body.confirmPassword;
-            if (!newPassword || newPassword !== confirmPassword) {
+
+            if (!newPassword || newPassword.length < 8) { 
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
+                    return res.status(400).json({ success: false, errors: { newPassword: 'New password should contain at least 8 characters.' } });
+                }
+                return res.redirect('/settings/account'); 
+            }
+
+            const check = bcrypt.compare(user.password, newPassword);
+
+            if (!check) {
+                user.password = await bcrypt.hash(newPassword, saltRounds);
+            } else {
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
+                    return res.status(400).json({ success: false, errors: { newPassword: 'New Password should not be the same as Old Password.' } });
+                }
                 return res.redirect('/settings/account');
             }
 
-            user.password = newPassword;
             await user.save();
             req.session.successMessage = 'Password changed successfully.';
-            res.redirect('/settings/account');
+            if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
+                return res.json({ success: true });
+            }
+            return res.redirect('/settings/account');
         } catch (err) {
-            console.error(err);
-            res.status(500).render('error', { errorMessage: 'Error changing password' });
+            if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
+                return res.status(500).json({ success: false, message: 'Error changing password' });
+            }
+            return res.status(500).render('error', { errorMessage: 'Error changing password' });
         }
     },
 

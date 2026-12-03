@@ -1,6 +1,7 @@
 const User = require('../models/UserModel.js');
-
 const { validationResult } = require('express-validator');
+const bcrypt = require('bcrypt');
+const saltRounds = 10;
 
 const signupController = {
 
@@ -18,11 +19,11 @@ const signupController = {
     },
 
     /**
-     * Registers a new user.
+     * Registers a new user. 
      * POST /signup
      */
     registerUser: async function (req, res) {                                 
-                                                                                // + RENEEEEEEEEEEEEEEEE ADD bcrypt for password hashing
+                                                                                // + RENEEEEEEEEEEEEEEEE ADD bcrypt for password hashing    ---------- LOUIS WILL TAKE OVER NOWWW NWAHAHHAH
 
         var errors = validationResult(req);
         console.log(errors.array())
@@ -34,28 +35,37 @@ const signupController = {
             for(i = 0; i < errors.length; i++)
                 details[errors[i].path + 'Error'] = errors[i].msg;
 
-            res.render('landing/sign-up', details);
-        }
-        else{
+            return res.render('landing/sign-up', details);
+        } 
 
-            try {
+        try {
+            var firstName = req.body.firstName;
+            var lastName = req.body.lastName;
+            var username = req.body.username;
+            var email = req.body.email;
+            var password = req.body.password;
+            var bio = req.body.bio;
+            var phoneNumber = req.body.phoneNumber;
+
+            var hash = await bcrypt.hash(password, saltRounds);
+
             const newUser = new User({
-                firstName: req.body.firstName,
-                lastName: req.body.lastName,
-                username: req.body.username,
-                email: req.body.email,
-                password: req.body.password,
-                bio: req.body.bio,
-                phoneNumber: req.body.phoneNumber
+                firstName: firstName,
+                lastName: lastName,
+                username: username,
+                email: email,
+                password: hash,
+                bio: bio,
+                phoneNumber: phoneNumber
             });
-
+            
             await newUser.save();
             req.session.successMessage = 'Account created successfully.';
             res.redirect('/login');
-            } catch (err) {
-                console.error(err);
-                res.status(500).render('error', { errorMessage: 'Error registering user' });
-            }
+                
+        } catch (err) {
+            console.error(err);
+            res.status(500).render('error', { errorMessage: 'Error registering user' });
         }
 
     },

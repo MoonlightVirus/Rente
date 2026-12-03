@@ -58,20 +58,22 @@
 
                 <form action="/settings/account/password" method="POST">
                     <div class="input-group" id="group-input">
-                        <label class="input-label" for="current-password">Current Password</label>
+                        <label class="input-label" for="currentPassword">Current Password</label>
                         <div class="input-wrapper">
-                            <input class="username-input" id="current-password" name="currentPassword" type="password" placeholder="Enter current password" required>
+                            <input class="username-input" id="currentPassword" name="currentPassword" type="password" placeholder="Enter current password" required>
                             <button class="toggle-password-btn" type="button">Show</button>
                         </div>
+                         <p class="field-error-msg" id="currentPasswordError">{{currentPasswordError}}</p>
                     </div>
 
                     
                     <div class="input-group">
-                        <label class="input-label" for="new-password">New Password</label>
+                        <label class="input-label" for="newPassword">New Password</label>
                         <div class="input-wrapper">
-                            <input class="username-input" id="new-password" name="newPassword" type="password" placeholder="Enter new password" required>
+                            <input class="username-input" id="newPassword" name="newPassword" type="password" placeholder="Enter new password" required>
                             <button class="toggle-password-btn" type="button">Show</button>
                         </div>
+                        <p class="field-error-msg" id="newPasswordError">{{newPasswordError}}</p>
                     </div>
 
                     <div class="form-actions">

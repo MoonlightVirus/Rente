@@ -1,6 +1,4 @@
-{{#if successMessage}}
-    <div id="successNotif" class="successNotif show">
-        <span class="iconOrange" id="icon-success"></span>
-        <span class="successMessage">{{successMessage}}</span>
-    </div>
-{{/if}}
+<div id="successNotif" class="successNotif {{#if successMessage}} show{{/if}}">
+    <span class="iconOrange" id="icon-success"></span>
+    <span class="successMessage">{{#if successMessage}}{{successMessage}}{{/if}}</span>
+</div>

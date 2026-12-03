@@ -1,21 +1,21 @@
-const mongoose = require(`mongoose`);
+const mongoose = require('mongoose');
 
 const rentalSchema = new mongoose.Schema({
     item: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: `Item`,
+        ref: 'Item',
         required: true,
         index: true
     },
     lister: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: `User`,
+        ref: 'User',
         required: true,
         index: true
     },
     renter: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: `User`,
+        ref: 'User',
         required: true,
         index: true
     },
@@ -75,8 +75,8 @@ const rentalSchema = new mongoose.Schema({
     },
     listingType: {
         type: String,
-        enum: [`Rent Only`, `Try-Before-Buy`],
-        default: `Rent Only`,
+        enum: ['Rent Only', 'Try-Before-Buy'],
+        default: 'Rent Only',
         index: true
     },
     tbbPrice: {
@@ -88,4 +88,4 @@ const rentalSchema = new mongoose.Schema({
     timestamps: true
 });
 
-module.exports = mongoose.model(`Rental`, rentalSchema);
+module.exports = mongoose.model('Rental', rentalSchema);

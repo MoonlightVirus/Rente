@@ -52,7 +52,6 @@ app.get('/signup', signupController.getSignUp);
 
 // ====================== AUTHENTICATION ROUTES ====================== //
 app.post('/signup', validation.signupValidation(), signupController.registerUser);
-
 app.post('/login', validation.loginValidation(), loginController.postLogin);
 app.get('/logout', logoutController.getLogout);
 app.get('/getCheckUsername', signupController.getCheckUsername);
@@ -127,7 +126,7 @@ app.get('/lister/:id', checkSession, profileController.getListerProfile);
 
 // ====================== SETTINGS ROUTES ====================== //
 app.get('/settings/account', checkSession, settingsController.getAccountSettings);
-app.post('/settings/account/password', checkSession, settingsController.changePassword);
+app.post('/settings/account/password', checkSession, validation.changePassValidation(), settingsController.changePassword);
 app.post('/settings/account/verify', checkSession, upload.single('idFile'), settingsController.uploadId);
 app.post('/settings/account/delete', checkSession, settingsController.deleteAccount);
 

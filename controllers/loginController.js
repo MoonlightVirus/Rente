@@ -2,6 +2,8 @@ const User = require('../models/UserModel.js');
 
 const { validationResult } = require('express-validator');
 
+const bcrypt = require('bcrypt');
+
 const loginController = {
 
     /**
@@ -35,24 +37,29 @@ const loginController = {
     
                 res.render('landing/index', details);
             }
-            else{
 
-                try {
-                    const user = await User.findOne({ email: req.body.email });
+            try {
+                var password = req.body.password;
 
-                    if (!user || user.password !== req.body.password) {
-                        return res.render('landing/index', { error: 'Invalid email or password. Please try again.' });
-                    }
+                const user = await User.findOne({ email: req.body.email });
 
-                    req.session.userId = user._id;
-                    res.redirect('/dashboard');
-                } catch (err) {
-                    console.error(err);
-                    res.status(500).render('error', { errorMessage: 'Error logging in' });
+                if (!user) {
+                    return res.render('landing/index', { error: 'Email and/or Password is incorrect.' });
                 }
 
-            }
+                const equal = await bcrypt.compare(password, user.password);
 
+                if (equal) {
+                    req.session.userId = user._id;
+                    res.redirect('/dashboard');
+                } else {
+                    return res.render('landing/index', { error: 'Email and/or Password is incorrect.' });
+                }
+            
+            } catch (err) {
+                console.error(err);
+                res.status(500).render('error', { errorMessage: 'Email and/or Password is incorrect.' });
+            }
     },
 
     getCheckEmail_Login: async function (req, res) {
