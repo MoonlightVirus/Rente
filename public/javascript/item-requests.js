@@ -157,9 +157,15 @@ $(document).ready(function(){
     });
 
     $(document).on('click', function(event) {
-        if (!$(event.target).closest('form.request-search-form').length){
-            $('#posts-list').hide();    
+        
+        if ($('#search').is(':focus')) {
+        
+            if (!$(event.target).closest('form.request-search-form').length){
+                $('#posts-list').hide();    
+            }
+
         }
+        
     });
 
 // End of Search Request AAJAX
