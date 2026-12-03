@@ -7,16 +7,56 @@ $(document).ready(function () {
         var username = validator.trim($('#username').val());
         var email = validator.trim($('#email').val());
         var password = validator.trim($('#password').val());
-        var confirmPassword = validator.trim($('#confirmPassword').val());
 
         var firstNameEmpty = validator.isEmpty(firstName);
         var lastNameEmpty = validator.isEmpty(lastName);
         var usernameEmpty = validator.isEmpty(username);
         var emailEmpty = validator.isEmpty(email);
         var passwordEmpty = validator.isEmpty(password);
-        var confirmPasswordEmpty = validator.isEmpty(confirmPassword);
 
-        return !firstNameEmpty && !lastNameEmpty && !usernameEmpty && !emailEmpty && !passwordEmpty && !confirmPasswordEmpty;
+        return !firstNameEmpty && !lastNameEmpty && !usernameEmpty && !emailEmpty && !passwordEmpty;
+    }
+
+    function isValidUsername(field, callback) {
+
+        var username = validator.trim($('#username').val());
+
+        $.get('/getCheckUsername', {username: username}, function (result) {
+            if(result.username != username) {
+                if(field.is($('#username')))
+                    $('#usernameError').text('');
+
+                return callback(true);
+
+            }
+            else {
+                if(field.is($('#username')))
+                    $('#usernameError').text('Username already taken.');
+                    return callback(false);
+                }
+            });
+    
+    }
+
+    function isValidEmail(field, callback) {
+
+        var email = validator.trim($('#email').val());
+
+        $.get('/getCheckEmail', {email: email}, function (result) {
+            if(result.email != email) {
+                if(field.is($('#email')))
+                    $('#emailError').text('');
+
+                return callback(true);
+
+            }
+            else {
+                if(field.is($('#email')))
+                    $('#emailError').text('Email already registered.');
+                    return callback(false);
+                }
+            });
+    
     }
 
     function isValidPassword(field) {
@@ -43,29 +83,6 @@ $(document).ready(function () {
         return validPassword;
     }
 
-    function isValidConfirmPassword(field) {
-
-        var validPassword = false;
-
-        var confirmPassword = validator.trim($('#confirmPassword').val());
-        var isValidLength = validator.isLength(confirmPassword, {min: 8});
-
-        if(isValidLength) {
-
-            if(field.is($('#confirmPassword')))
-                $('#confirmPasswordError').text('');
-
-            validPassword = true;
-        }
-
-        else {
-
-            if(field.is($('#confirmPassword')))
-                $('#confirmPasswordError').text(`Passwords should contain at least 8
-                    characters.`);
-        }
-        return validPassword;
-    }
 
     function validateField(field, fieldName, error) {
 
@@ -73,15 +90,27 @@ $(document).ready(function () {
         var empty = validator.isEmpty(value);
 
         if(empty) {
-
             field.val('');
             error.text(fieldName + ' should not be empty.');
         }
         else
             error.text('');
 
-        
-        
+        var filled = isFilled();
+        var validPassword = isValidPassword(field);
+
+        isValidUsername(field, function (validUsername) {
+
+            isValidEmail(field, function(validEmail){
+
+            if(filled && validPassword && validUsername && validEmail)
+                $('#signup-btn').prop('disabled', false);
+
+            else
+                $('#signup-btn').prop('disabled', true);
+            })
+
+        });
     }
 
     $('#firstName').keyup(function () {
@@ -108,11 +137,6 @@ $(document).ready(function () {
     $('#password').keyup(function () {
 
         validateField($('#password'), 'Password', $('#passwordError'));
-    });
-
-    $('#confirmPassword').keyup(function () {
-
-        validateField($('#confirmPassword'), 'Confirm Password', $('#confirmPasswordError'));
     });
 
 });

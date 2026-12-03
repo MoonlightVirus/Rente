@@ -45,7 +45,7 @@ const signupController = {
 
         var username = req.query.username;
 
-        var result = await User.find({username: username});
+        var result = await User.findOne({username: username});
         res.send(result);
     },
 
@@ -53,7 +53,7 @@ const signupController = {
 
         var email = req.query.email;
 
-        var result = await User.find({email: email});
+        var result = await User.findOne({email: email});
         res.send(result);
     }
 };
