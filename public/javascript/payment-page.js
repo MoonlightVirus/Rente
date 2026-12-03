@@ -16,7 +16,12 @@ $(document).ready(function () {
         validity: true
     }; //setup a temporary model for the frontend js
 
-
+    const displayModel = {
+        selectedDays: 0,
+        rentalFee: 0,
+        estimatedFee: 0,
+        validity: true
+    }; //setup a temporary model for the frontend js
     let pricingLoaded = false; //has the frontend loaded the json to the model?
     let pricingRequest = false; //is the frontend fetching something
     function _displayMoney(targetValue){
@@ -25,13 +30,37 @@ $(document).ready(function () {
     function _loadPricing(){
         return $.getJSON(`/payment/pricing/${itemID}`);
     }
-    const displayModel = {
-        selectedDays: 0,
-        rentalFee: 0,
-        estimatedFee: 0,
-        validity: true
+    function _addDaysToDate(date, days){
+        const [year, month, day] = date.split('-').map(Number);
+        const newDate = new Date(year, month - 1, day + days);
+
+        return `${newDate.getFullYear()}-${String(newDate.getMonth() + 1).padStart(2, '0')}-${String(newDate.getDate()).padStart(2, '0')}`;
+    }
+
+
+    function _updateDateBounds(){
+        const startVal = $('#startDate').val();
+        if(!startVal)
+            return;
+        const minReturnDate = _addDaysToDate(startVal, estimateModel.minDays - 1);
+        const maxReturnDate = _addDaysToDate(startVal, estimateModel.maxDays - 1);
+        const returnDateInput = $('#returnDate');
+        returnDateInput.attr('min', minReturnDate);
+        returnDateInput.attr('max', maxReturnDate);
+
+
+        const selectedDate = returnDateInput.val();
+        if(!selectedDate || selectedDate < minReturnDate || selectedDate > maxReturnDate){
+            returnDateInput.val(minReturnDate);
+        }
+
+        $('#minDate').text(minReturnDate);
+        $('#maxDate').text(maxReturnDate);
     }
     function _updateView(targetModel){
+        displayModel.validity = targetModel.validity;
+        $('#submit-btn').prop('disabled', !targetModel.validity); 
+
 
         function paint(){
             if(displayModel.validity && displayModel.selectedDays > 0){
@@ -43,6 +72,7 @@ $(document).ready(function () {
             $('#estimated-fee').text(_displayMoney(displayModel.estimatedFee));
             $('#deposit-fee').text(_displayMoney(estimateModel.deposit));
             $('#estimated-fee').removeClass('estimate-error');
+
         }
         gsap.to(displayModel, {
             selectedDays: targetModel.selectedDays,
@@ -78,9 +108,9 @@ $(document).ready(function () {
 
             const start = new Date(startVal + 'T00:00:00'); //if it passed checks start parsing both dates at midnight
             const end = new Date(endVal + 'T00:00:00');
-            const days = Math.ceil((end - start) / MS_PER_DAY)+1; //convert the milliseconds to actual days
-
-        if(!Number.isFinite(days) || days < 0){
+            const rawDays = Math.ceil((end - start) / MS_PER_DAY); //convert the milliseconds to actual days
+            const days = rawDays + 1; //add 1 to include the start date as a day
+        if(!Number.isFinite(rawDays) || rawDays < 0){
             zero();
             return;
         }
@@ -88,11 +118,12 @@ $(document).ready(function () {
     estimateModel.selectedDays = days;
     estimateModel.rentalFee = days * estimateModel.dailyRate;
     estimateModel.estimatedFee = estimateModel.rentalFee + estimateModel.deposit;
-    estimateModel.validity = true;
+    estimateModel.validity = days >= estimateModel.minDays && days <= estimateModel.maxDays;
     }
 
     async function updateEstimate(){
         if(pricingLoaded){
+            _updateDateBounds();
             _calculateFees();
             _updateView(estimateModel);
             return;
@@ -110,6 +141,7 @@ $(document).ready(function () {
             estimateModel.minDays = tempPricing.minDays;
             estimateModel.maxDays = tempPricing.maxDays;
             pricingLoaded = true;
+            _updateDateBounds();
             _calculateFees();
             _updateView(estimateModel);
         }catch(error){

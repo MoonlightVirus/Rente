@@ -14,9 +14,9 @@
 </head>
 
 <body>
-
+    {{> header}}
     {{> headerpaymentpartial}}
-    <div id="estimate-card" class="full-card payment-wrapper">
+    <div id="estimate-card" class="full-card payment-wrapper generic-card">
         <div id="estimate-group">
             <h2>
                 Days: 
@@ -45,9 +45,30 @@
                     0
                 </span>
             </h2>      
-
+            <h2>
+                Minimum Rental Period:
+                <span class="priority">
+                    {{item.minDays}} day/s, the minimum rental period is 
+                    <span id="minDate"> </span>
+                </span>
+            </h2> 
+            <h2>
+                Maximum Rental Period:
+                <span class="priority">
+                    {{item.maxDays}} day/s, return this item on or before
+                    <span id="maxDate"> </span>
+                </span>
+            </h2>      
             <h3></h3>      
 
+        </div>
+
+        <div id="estimate-footer">
+            <h2>Price Breakdown</h2>
+            <p>Rental Fee: Php  {{item.dailyRate}} per day × <span id="selected-days">0</span> Php = <span id="rental-fee"></span></p>
+            <p>Deposite Fee: Php {{item.deposit}}</p>
+            <p>Total: Php <span id="estimated-fee"></span></p>
+        
         </div>
     </div>
     <form id="payment-options-form" action="/payment/options/{{itemId}}" method="POST">
@@ -59,42 +80,32 @@
         <label for="returnDate">Return date</label>
         <input type="date" id="returnDate" name="returnDate" value="{{returnDate}}" min="{{startDate}}" required>
 
-        <div class="full-wrapper"></div>
+        <div class="full-wrapper">
+            <label for="try-before-buy">
 
-        <template id="paymentTypeTemplate">
-            <div class="payment-wrapper">
-                <label class="labelcard">
-                    <div class="card-basic">
-                        <div class="full-card">
-                            <div class="card-header">
-                                <h2 class="type"></h2>
-                                <span class="fullprice">
-                                    <span class="currency"></span>
-                                    <span class="price"></span>
-                                </span>
-                            </div>
-                            <span class="subtitle"></span>
-                            <hr class="card-line">
+                {{#if isTryBeforeBuyAvailable}}
+                    <h3>Php {{tbbPrice}}</h3>
+                {{/if}}
+                <div>
+                    <h2>Try Before You Buy</h2>
+                    <span id="tbb-description">Check this option if you want to try the item before buying it.</span>
+                    {{#if isTryBeforeBuyAvailable}}
+                        <span id="tbb-availability">This option is available for this item.</span>
+                    {{else}}
+                        <span id="tbb-availability">This option is not available for this item.</span>
+                    {{/if}}
+                    <span id="tbb-status"></span>
+                </div>
+            </label>
+            <input type="checkbox" id="try-before-buy" name="tryBeforeBuy" value="Try-Before-Buy"
+            {{#unless isTryBeforeBuyAvailable}}disabled{{/unless}}> <!-- equivalent to if not isTryBeforeBuyAvailable -->
 
-                            <div class="description-list-div">
-                                <ul class="description-list">
-                                    <li>
-                                        <span class="list-line">
-                                            Access to all basic features
-                                            <span class="iconOrange" id="icon-check"></span>
-                                        </span>
-                                    </li>
-                                </ul>
-                            </div>
-                            <input type="radio" id="button" class="button-card" name="plan" required>
-                        </div>
-                    </div>
-                </label>
-            </div>
-        </template>
+        </div>
+
+
 
         <div class="midfooter">
-            <button type="submit" class="small-button submit-button" id="submit-btn">Submit</button>
+            <button type="submit" class="small-button submit-button" id="submit-btn" disabled>Submit</button>
         </div>
     </form>
 

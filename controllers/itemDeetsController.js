@@ -6,7 +6,7 @@ const { displayName, avatar, timeAgo, formatDate } = require('./viewHelpers.js')
 const { dateInputValue } = require('./marketplaceHelpers.js');
 
 const itemDeetsController = {
-
+ 
     /**
      * Renders item details page.
      * GET /item-details/:id
@@ -53,13 +53,20 @@ const itemDeetsController = {
             let canReview = false;
 
             if (user) {
-                const completedRental = await Rental.findOne({
+                const existingReview = await Review.findOne({
                     item: item._id,
-                    renter: user._id,
-                    status: 'completed'
+                    reviewer: user._id
                 }).lean();
 
-                canReview = Boolean(completedRental);
+                if (!existingReview) {
+                    const completedRental = await Rental.findOne({
+                        item: item._id,
+                        renter: user._id,
+                        status: 'completed'
+                    }).lean();
+
+                    canReview = Boolean(completedRental);
+                } 
             }
 
             let avgRatingValue = 0;
@@ -177,14 +184,30 @@ const itemDeetsController = {
                 return res.status(400).send('Invalid rating');
             }
 
+            const existingReview = await Review.findOne({ item: item._id, reviewer: user._id }).lean();
+            if (existingReview) {
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') { return res.status(403).json({ success: false, message: 'Already reviewed' }); }
+                return res.redirect('/item-details/' + item._id + '#reviews');
+            }
+
+            const completedRental = await Rental.findOne({ item: item._id, renter: user._id, status: 'completed' }).lean();
+            if (!completedRental) {
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') { return res.status(403).json({ success: false, message: 'Rental not completed' }); }
+                return res.redirect('/item-details/' + item._id + '#reviews');
+            }
+
             await Review.create({
                 item: item._id,
                 reviewer: user._id,
                 reviewText: req.body.reviewText,
                 rating: rating
             });
-
-            res.redirect('/item-details/' + item._id + '#reviews');
+            req.session.successMessage = 'Review posted successfully.';
+            if (req.headers['x-requested-with'] === 'XMLHttpRequest') { 
+                res.json({ success: true }); 
+            } else { 
+                res.redirect('/item-details/' + item._id + '#reviews'); 
+            }
         } catch (err) {
             console.error('postItemReview:', err);
             res.status(500).render('error', { errorMessage: 'Error publishing review' });

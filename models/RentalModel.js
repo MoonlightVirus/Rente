@@ -68,6 +68,17 @@ const rentalSchema = new mongoose.Schema({
     renterReview: {
         type: String,
         trim: true
+    },
+    listingType: {
+        type: String,
+        enum: [`Rent Only`, `Try-Before-Buy`],
+        default: `Rent Only`,
+        index: true
+    },
+    tbbPrice: {
+        type: Number,
+        min: 0,
+        default: 0
     }
 }, {
     timestamps: true

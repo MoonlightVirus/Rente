@@ -4,6 +4,11 @@ const controller = {
      * GET /
      */
     getIndex: function (req, res) {
+        
+        if(req.session && req.session.userId) {
+            return res.redirect('/dashboard');
+        }
+
         res.render('landing/index');
     },
 

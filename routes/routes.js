@@ -64,6 +64,7 @@ app.get('/dashboard/renter', checkSession, dashboardController.getDashboardRente
 
 // ====================== MARKETPLACE ROUTES ====================== //
 app.get('/marketplace', checkSession, marketplaceController.getMarketplace);
+app.get('/marketplace/search', checkSession, marketplaceController.getMarketplaceSearch);
 
 // ---------------------- ITEM REQUESTS ROUTES ---------------------- //
 app.get('/item-requests', checkSession, itemReqsController.getItemRequests);
@@ -121,6 +122,7 @@ app.get('/lister/:id', checkSession, profileController.getListerProfile);
 app.get('/settings/account', checkSession, settingsController.getAccountSettings);
 app.post('/settings/account/password', checkSession, settingsController.changePassword);
 app.post('/settings/account/verify', checkSession, upload.single('idFile'), settingsController.uploadId);
+app.post('/settings/account/delete', checkSession, settingsController.deleteAccount);
 
 
 
@@ -134,6 +136,7 @@ app.get('/rental-terms', pageController.getRentalTerms);
 
 
 // ====================== PAYMENT ROUTES ====================== //
+app.get('/payment/pricing/:itemId', checkSession, paymentController.getItemPricing);
 app.get('/payment/payment/:itemId', checkSession, paymentController.getPaymentPayment);
 app.post('/payment/payment/:itemId', checkSession, paymentController.submitPaymentRequest);
 

@@ -60,10 +60,17 @@ database.connect()
             store: MongoStore.create({client: mongoose.connection.getClient()}),
             cookie: {
                 httpOnly: true,
-                maxAge: 1000 * 60 * 60 * 24 * 7                                 // 7 days session expiration
+                maxAge: 1000 * 60 * 60 * 24                                  // 1 day session expiration
             }
         }));
 
+
+        app.use(function (req, res, next) {
+            res.locals.successMessage = req.session.successMessage;
+            delete req.session.successMessage;
+            next();
+        });
+        
         app.use('/', routes);
 
         app.use(function (req, res) {

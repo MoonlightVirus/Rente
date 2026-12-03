@@ -379,84 +379,6 @@ input:checked + .slider:before {
     display: none;
 }
 
-
-.device-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.8em;
-    width: 100%;
-}
-
-.device-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1em 1.2em;
-    border: 1px solid var(--stroke);
-    border-radius: var(--radius);
-}
-
-.device-name {
-    font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    font-size: var(--para);
-    font-weight: 700;
-    color: var(--text);
-}
-
-.device-metainfo {
-    font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    font-size: var(--capts);
-    color: var(--muted);
-}
-
-.active-now {
-    color: var(--statgreen);
-    font-weight: 700;
-}
-
-.device-badge {
-    font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    font-size: var(--capts);
-    font-weight: 700;
-    background-color: rgba(21, 158, 30, 0.12);
-    color: var(--statgreen);
-    padding: 0.3em 0.8em;
-    border-radius: 1em;
-}
-
-.remove-btn {
-    font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    background: transparent;
-    border: 1px solid var(--statred);
-    color: var(--statred);
-    padding: 0.4em 0.9em;
-    border-radius: var(--radius);
-    font-weight: 700;
-    font-size: var(--capts);
-    cursor: pointer;
-}
-
-.remove-btn:hover {
-    background-color: rgba(194, 48, 48, 0.1);
-}
-
-.logout-all-btn {
-    align-self: flex-start;
-    font-family: "HelveticaNowDisplay", Arial, sans-serif;
-    background: transparent;
-    border: 1px solid var(--stroke);
-    color: var(--text);
-    padding: 0.6em 1.2em;
-    border-radius: var(--radius);
-    font-weight: 700;
-    font-size: var(--para);
-    cursor: pointer;
-}
-
-.logout-all-btn:hover {
-    background-color: rgba(200, 200, 200, 0.2);
-}
-
 #dangerZone {
     border: 1.5px solid var(--statred);
     border-radius: var(--radius);
@@ -517,6 +439,7 @@ input:checked + .slider:before {
 .delete-btn {
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
     background-color: var(--statred);
+    width: auto;
     border: none;
     color: #FEFEFE;
     padding: 0.75em 1.2em;

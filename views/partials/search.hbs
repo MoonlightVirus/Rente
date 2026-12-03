@@ -1,0 +1,15 @@
+{{#if listings}}
+    {{#each listings}}
+    <a class="searchResults" href="/item-details/{{id}}">
+        <div class="searchResultsCard">
+            <img class="searchResultImg" src="{{#if image}}{{image.[0]}}{{else}}/assets/images/items/dji.jpg{{/if}}" alt="{{title}}">
+            <span class="searchResultsInfo">
+                <span class="searchResultsTitle">{{title}}</span>
+                <span class="searchResultsMeta">{{location}} · Php {{dailyRate}} /day</span>
+            </span>
+        </div>
+    </a>
+    {{/each}}
+{{else}}
+    <p class="noSearchResults">No results found.</p>
+{{/if}}

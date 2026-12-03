@@ -38,25 +38,19 @@ $(document).ready(function() {
         }
     });
 
+    function showSuccessMessage(message) {
+        var $notif = $('#successNotif');
+        $notif.find('.successMessage').text(message);
+        $notif.addClass('show');
+        setTimeout(function () {
+            $('#successNotif').removeClass('show');
+        }, 3000);
+    }
 
+    if ($('#successNotif').hasClass('show')) {
+        setTimeout(function () {
+            $('#successNotif').removeClass('show');
+        }, 3000);
+    }
 
 });
-
-    function loadFooter(){
-        $(".footer-placeholder").load("../footerPages/reusable-footer.html",
-        function (response, status, xhr) {
-            console.log("Footer loading status:", status);
-
-            if (status === "error") {
-                console.error(xhr.status, xhr.statusText);
-            }
-        });
-    }
-
-    function openRateModal(id) {
-        $('#rate-modal-' + id).css('display', 'flex');
-    }
-    
-    function closeRateModal(id) {
-        $('#rate-modal-' + id).hide();
-    }

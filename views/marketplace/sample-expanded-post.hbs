@@ -11,6 +11,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="/javascript/global-javascript.js" type="text/javascript"></script>
     <script src="/javascript/item-requests.js" type="text/javascript" defer></script>
+    <script src="../../javascript/ajax.js" type="text/javascript"></script>
 </head>
 <body>
 
@@ -60,7 +61,7 @@
                         </div>
                     </form>
 
-                    {{#if request.image}}
+                    {{#if request.image}} 
                     <img class="request-attached-image" src="{{request.image}}" alt="{{request.title}}">
                     {{/if}}
                 </div>
@@ -76,13 +77,15 @@
                 
                     {{#if canClose}}
                     {{#unless isClosed}}
-                    {{#if canEdit}}
-                    <button type="button" id="edit-post-btn" class="edit-post-btn">Edit Post</button>
-                    {{/if}}
 
-                    <form class="close-request-form" action="/item-requests/{{request.id}}/close" method="post">
-                        <button type="submit" class="close-request-btn">Close Request</button>
-                    </form>
+                        {{#if canEdit}}
+                        <button type="button" id="edit-post-btn" class="edit-post-btn">Edit Post</button>
+                        {{/if}}
+
+                        <form class="close-request-form" action="/item-requests/{{request.id}}/close" method="post">
+                            <button type="submit" class="close-request-btn">Close Request</button>
+                        </form>
+                        
                     {{/unless}}
                     {{/if}}
                 </div>

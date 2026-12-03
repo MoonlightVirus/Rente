@@ -16,3 +16,6 @@ This project was designed, architected, and written by the group members. Artifi
 1. If you are starting up the server for the first time, run "**npm ci**" in your terminal/cmd to get the "node_modules" folder and its content.
 2. Create a **.env** file with your desired hostname and port number.
 3. Run the command "**npx supervisor index.js**" to start the server and view the website locally.
+
+
+# December 2, 2026

@@ -11,7 +11,7 @@
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script src="../../javascript/global-javascript.js"></script>
         <script src="../../javascript/settings.js"></script>
-
+        <script src="../../javascript/ajax.js"></script>
     </head>
     <body>
 
@@ -138,17 +138,16 @@
                 </div>
             </div>
             
-            <h3 class="section-subtitle">Account Deactivation or Deletion</h3>
+            <h3 class="section-subtitle">Account Deletion</h3>
             <div class="settings-section" id="dangerZone">
                 <div class="danger-section-container">
                     <h3 class="section-subtitle" id="dangerTitle">Danger Zone</h3>
                     <span class="iconOrange" id="icon-danger"></span> 
                 </div>
-                <p class="danger-description">Once you deactivate or delete your account, you will lose access to your active rentals, listings, and stored preferences.</p>
+                <p class="danger-description">Once you delete your account, you will lose access to your active rentals, listings, and stored preferences.</p>
 
                 <div class="danger-actions">
-                    <button class="deactivate-btn" type="button">Deactivate Account</button>
-                    <button class="delete-btn" type="button">Delete Account</button>
+                    <button class="delete-btn delete-account-btn" type="button">Delete Account</button>
                 </div>
             </div>
 
@@ -160,22 +159,6 @@
     </div>
 
     {{> footer}}
-
-    <div class="warn-overlay" id="confirm-warn">
-        <div class="warn-card">
-            <div class="warn-header">
-                <h3 class="warn-title">Confirm Removal</h3>
-                <button class="warn-close-btn" type="button">&times;</button>
-            </div>
-            <div class="warn-body">
-                <p id="warn-message">Are you sure you want to remove this device session?</p>
-            </div>
-            <div class="warn-footer">
-                <button class="cancel-btn" id="warn-cancel-btn" type="button">Cancel</button>
-                <button class="delete-btn" id="warn-confirm-btn" type="button">Remove</button>
-            </div>
-        </div>
-    </div>
 
     </body>
 </html>
