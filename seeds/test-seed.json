@@ -8,15 +8,19 @@
       "email": "alice@example.com",
       "password": "password123",
       "profilePic": "/assets/images/profile-picture-placeholder.jpg",
-      "bio": "Renting and listing everything.",
+      "profileBanner": "/assets/images/profile-cover-placeholder.jpg",
+      "bio": "Renting everything.",
       "renterScore": 4.5,
       "renterRank": 2,
       "listerScore": 5,
       "reviewCount": 1,
       "listerReviewCount": 1,
-      "verificationDetails": { "status": "verified" },
+      "verificationDetails": { "status": "verified", "idType": "National ID" },
       "listedItems": ["661a0f5e8b1c2d3e4f5a6c01", "661a0f5e8b1c2d3e4f5a6c04"],
       "history": ["661a0f5e8b1c2d3e4f5a6d02"],
+      "paymentAccountDetails": [
+        { "paymentMethod": "GCash", "accountName": "Alice Reyes", "accountNumber": "09171234567" }
+      ],
       "phoneNumber": "09171234567",
       "location": { "address": "1 Main St", "city": "Biñan", "country": "Philippines" },
       "accountStatus": "active"
@@ -31,10 +35,11 @@
       "renterScore": 4,
       "renterRank": 1,
       "listerScore": 4.5,
-      "reviewCount": 0,
-      "listerReviewCount": 1,
       "listedItems": ["661a0f5e8b1c2d3e4f5a6c02"],
       "history": ["661a0f5e8b1c2d3e4f5a6d01"],
+      "paymentAccountDetails": [
+        { "paymentMethod": "Cash", "accountName": "Bob Cruz", "accountNumber": "09179876543" }
+      ],
       "phoneNumber": "09179876543",
       "location": { "address": "2 Oak St", "city": "Sta. Rosa", "country": "Philippines" },
       "accountStatus": "active"
@@ -47,22 +52,10 @@
       "email": "carol@example.com",
       "password": "password123",
       "renterScore": 3,
-      "renterRank": 1,
       "listerScore": 3.5,
       "listedItems": ["661a0f5e8b1c2d3e4f5a6c03"],
       "history": ["661a0f5e8b1c2d3e4f5a6d03"],
       "location": { "address": "3 Pine St", "city": "Biñan", "country": "Philippines" },
-      "accountStatus": "active"
-    },
-    {
-      "_id": "661a0f5e8b1c2d3e4f5a6b04",
-      "firstName": "Dave",
-      "lastName": "Lim",
-      "username": "dave",
-      "email": "dave@example.com",
-      "password": "password123",
-      "listedItems": [],
-      "history": ["661a0f5e8b1c2d3e4f5a6d03"],
       "accountStatus": "active"
     }
   ],
@@ -99,7 +92,6 @@
       "minDays": 1,
       "maxDays": 14,
       "location": "Sta. Rosa",
-      "rules": "Must return charged.",
       "image": ["/assets/images/items/drill.png"],
       "status": "Available",
       "rentalCount": 1
@@ -146,7 +138,7 @@
       "_id": "661a0f5e8b1c2d3e4f5a6e01",
       "requester": "661a0f5e8b1c2d3e4f5a6b02",
       "title": "Looking for a karaoke machine",
-      "description": "Need a karaoke setup for a weekend party.",
+      "description": "For a weekend party.",
       "category": "Digital Devices",
       "status": "open",
       "comments": [
@@ -157,15 +149,6 @@
           "createdAt": "2026-12-01T10:00:00.000Z"
         }
       ]
-    },
-    {
-      "_id": "661a0f5e8b1c2d3e4f5a6e02",
-      "requester": "661a0f5e8b1c2d3e4f5a6b04",
-      "title": "Need a hair dryer",
-      "description": "For a trip, just a day.",
-      "category": "Hair Care Tools",
-      "status": "open",
-      "comments": []
     }
   ],
 
@@ -225,9 +208,37 @@
       "rentalFee": 600,
       "deposit": 800,
       "totalFee": 1400,
-      "status": "pending",
+      "status": "approved",
       "listingType": "Try-Before-Buy",
       "tbbPrice": 5000
+    },
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6d05",
+      "item": "661a0f5e8b1c2d3e4f5a6c02",
+      "lister": "661a0f5e8b1c2d3e4f5a6b02",
+      "renter": "661a0f5e8b1c2d3e4f5a6b03",
+      "startDate": "2026-11-10T00:00:00.000Z",
+      "endDate": "2026-11-12T00:00:00.000Z",
+      "dueDate": "2026-11-12T00:00:00.000Z",
+      "rentalFee": 300,
+      "deposit": 500,
+      "totalFee": 800,
+      "status": "overdue",
+      "listingType": "Rent Only"
+    },
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6d06",
+      "item": "661a0f5e8b1c2d3e4f5a6c03",
+      "lister": "661a0f5e8b1c2d3e4f5a6b03",
+      "renter": "661a0f5e8b1c2d3e4f5a6b02",
+      "startDate": "2026-10-01T00:00:00.000Z",
+      "endDate": "2026-10-03T00:00:00.000Z",
+      "dueDate": "2026-10-03T00:00:00.000Z",
+      "rentalFee": 160,
+      "deposit": 300,
+      "totalFee": 460,
+      "status": "not_returned",
+      "listingType": "Rent Only"
     }
   ],
 
@@ -241,14 +252,8 @@
     {
       "item": "661a0f5e8b1c2d3e4f5a6c02",
       "reviewer": "661a0f5e8b1c2d3e4f5a6b01",
-      "reviewText": "Drill was charged and reliable.",
+      "reviewText": "Drill was charged.",
       "rating": 4
-    },
-    {
-      "item": "661a0f5e8b1c2d3e4f5a6c03",
-      "reviewer": "661a0f5e8b1c2d3e4f5a6b04",
-      "reviewText": "Bright lantern.",
-      "rating": 3
     }
   ]
 }

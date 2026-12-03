@@ -2,6 +2,7 @@ const fs = require('fs');
 const mongoose = require('mongoose');
 const db = require('../models/db.js');
 const bcrypt = require('bcrypt');
+const saltRounds = 10;
 
 const User = require('../models/UserModel.js');
 const Item = require('../models/ItemModel.js');
