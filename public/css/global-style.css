@@ -669,7 +669,7 @@ footer li img {
 #successNotif {
     position: fixed;
     bottom: 40px;
-    right: -10px;
+    left: 90%;
     transform: translateX(-50%);
     padding: 12px 20px;
     border-radius: 8px;
@@ -694,7 +694,10 @@ footer li img {
 }
 
 .successMessage {
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
     font-size: 14px;
+    font-weight: var(--fweight-para);
+    margin-left: 2px;
 }
 
 @keyframes slideIn {

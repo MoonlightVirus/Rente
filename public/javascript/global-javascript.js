@@ -38,6 +38,12 @@ $(document).ready(function() {
         }
     });
 
+    if ($('#successNotif').hasClass('show')) {
+        setTimeout(function () {
+            $('#successNotif').removeClass('show');
+        }, 3000);
+    }
+
 });
 
 function showSuccessMessage(message) {
@@ -49,8 +55,4 @@ function showSuccessMessage(message) {
         }, 3000);
     }
 
-    if ($('#successNotif').hasClass('show')) {
-        setTimeout(function () {
-            $('#successNotif').removeClass('show');
-        }, 3000);
-    }
+    
