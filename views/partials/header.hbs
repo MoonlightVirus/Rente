@@ -4,15 +4,15 @@
                     <img src="../../../assets/images/icons/RENTE-LOGO-WHITE.png" alt="Rente Logo">
                 </a>
                 
-                <div class="headerSearchContainer">
-                    <form class="headerSearch" action="/marketplace" method="get" role="search">
-                        <input class="headerSearchBar" name="search" value="{{searchQuery}}" type="search" placeholder="Search for an item" >
-                        <button class="searchButton" type="submit">
-                            <span class="iconWhite" id="icon-search"></span>
-                        </button>
-                    </form>
+
+                <form class="headerSearch" action="/marketplace" method="get" role="search">
+                    <input class="headerSearchBar" name="search" value="{{searchQuery}}" type="search" placeholder="Search for an item" >
+                    <button class="searchButton" type="submit">
+                        <span class="iconWhite" id="icon-search"></span>
+                    </button>
                     <div id="searchResultContainer" class="searchResultContainer" style="display: none;"></div>
-                </div>
+                </form>
+                
 
                 <div class="headerNav">
                     <a class="navButtons" href="/dashboard">
