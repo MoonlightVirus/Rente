@@ -436,7 +436,7 @@ input:checked + .slider:before {
     background-color: rgba(194, 48, 48, 0.1);
 }
 
-.delete-btn {
+.delete-btn-settings {
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
     background-color: var(--statred);
     width: 3em;
@@ -449,7 +449,8 @@ input:checked + .slider:before {
     cursor: pointer;
 }
 
-.delete-btn:hover {
+.delete-btn-settings:hover {
+    background-color: #B00020;
     opacity: 0.9;
 }
 
