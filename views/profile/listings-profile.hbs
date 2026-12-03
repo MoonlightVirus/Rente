@@ -126,92 +126,94 @@
                     </div> 
 
                     <!-- Rental History Item Cards -->
-                    {{#each listings}}
-                    <div class="history-card" id="lister-card" data-item-id="{{this._id}}" style="cursor: pointer;">
-                        <div class="history-card-header">
-                            <h3 class="lister-name">{{#if ../user}}{{../user.displayName}}{{else}}You{{/if}}</h3>
-                            <span class="status-badge">{{#if rentalStatus}}{{rentalStatus}}{{else}}{{this.status}}{{/if}}</span>
-                        </div>
-
-                        <div class="history-card-body"> 
-                            <div class="history-item-left">
-                                <div class="history-item-img-container">
-                                    <img src="{{#if this.image}}{{this.image.[0]}}{{else}}/assets/images/items/dji.jpg{{/if}}" alt="Item Image">
+                    <div class="listing-profile-list" id="listing-profile-list">
+                        {{#each listings}}
+                            <div class="history-card" id="lister-card" data-item-id="{{this._id}}" style="cursor: pointer;">
+                                <div class="history-card-header">
+                                    <h3 class="lister-name">{{#if ../user}}{{../user.displayName}}{{else}}You{{/if}}</h3>
+                                    <span class="status-badge">{{#if rentalStatus}}{{rentalStatus}}{{else}}{{this.status}}{{/if}}</span>
                                 </div>
-                            </div>
 
-                            <div class="history-item-right">
-                                <h3 class="history-item-title"><a href="/item-details/{{this._id}}" class="listing-title-link">{{this.title}}</a></h3>
-                                <p class="history-item-description">
-                                    {{this.description}}
-                                </p>
-                                <h4 class="duration-label">Daily Rate</h4>
-
-                                <div class="history-item-details">
-                                    <div class="details-container">
-                                        <span class="iconOrange" id="icon-calendar"></span>
-                                        <p class="date-text">{{this.dailyRate}} / day</p>
+                                <div class="history-card-body"> 
+                                    <div class="history-item-left">
+                                        <div class="history-item-img-container">
+                                            <img src="{{#if this.image}}{{this.image.[0]}}{{else}}/assets/images/items/dji.jpg{{/if}}" alt="Item Image">
+                                        </div>
                                     </div>
-                                    <div class="details-container">
-                                        <span class="iconOrange" id="icon-location"></span>
-                                        <p class="location-text">{{this.location}}</p>
+
+                                    <div class="history-item-right">
+                                        <h3 class="history-item-title"><a href="/item-details/{{this._id}}" class="listing-title-link">{{this.title}}</a></h3>
+                                        <p class="history-item-description">
+                                            {{this.description}}
+                                        </p>
+                                        <h4 class="duration-label">Daily Rate</h4>
+
+                                        <div class="history-item-details">
+                                            <div class="details-container">
+                                                <span class="iconOrange" id="icon-calendar"></span>
+                                                <p class="date-text">{{this.dailyRate}} / day</p>
+                                            </div>
+                                            <div class="details-container">
+                                                <span class="iconOrange" id="icon-location"></span>
+                                                <p class="location-text">{{this.location}}</p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
+                                <div id="item-edit-delete">
+                                    <div id="edit-btn">
+                                            <a href="/profile/listings/{{this._id}}/edit">
+                                                <span class="iconOrange" id="icon-edit2"></span>
+                                            </a>
+                                    </div>
+                                    <form class="delete-listing-form" action="/profile/listings/{{this._id}}/delete" method="POST">
+                                        <button class="delete-btn" type="submit"><span class="iconWhite" id="icon-delete"></span></button>
+                                    </form>
+                                </div>
+                                {{#if returnedRentalId}}
+                                <div class="history-card-footer">
+                                    <span class="renter-name">{{renterName}}</span>
+                                    <button type="button" class="rate-renter-btn" data-rental-id="{{returnedRentalId}}">Rate Renter</button>
+                                </div>
+                                {{/if}}
                             </div>
-                        </div>
-                        <div id="item-edit-delete">
-                            <div id="edit-btn">
-                                    <a href="/profile/listings/{{this._id}}/edit">
-                                        <span class="iconOrange" id="icon-edit2"></span>
-                                    </a>
+
+
+
+                            {{#if returnedRentalId}}
+                            <div class="rate-modal" id="rate-modal-{{returnedRentalId}}" style="display: none;">
+                                <div class="rate-modal-card">
+                                    <h3 class="rate-modal-title">Rate Renter</h3>
+                                    <form action="/rentals/{{returnedRentalId}}/rate-renter" method="POST">
+                                        <div class="input-group">
+                                            <label class="input-label" for="score-{{returnedRentalId}}">Score (1-5)</label>
+                                            <select class="username-input" id="score-{{returnedRentalId}}" name="score" required>
+                                                <option value="5">5 - Excellent</option>
+                                                <option value="4">4 - Good</option>
+                                                <option value="3">3 - Okay</option>
+                                                <option value="2">2 - Poor</option>
+                                                <option value="1">1 - Bad</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="input-group">
+                                            <label class="input-label" for="review-{{returnedRentalId}}">Review (optional)</label>
+                                            <textarea class="about-input" id="review-{{returnedRentalId}}" name="review" rows="4"></textarea>
+                                        </div>
+
+                                        <div class="form-actions">
+                                            <button type="button" class="cancel-btn" onclick="closeRateModal('{{returnedRentalId}}')">Cancel</button>
+                                            <button type="submit" class="save-btn">Submit Rating</button>
+                                        </div>
+                                    </form>
+                                </div>
                             </div>
-                            <form class="delete-listing-form" action="/profile/listings/{{this._id}}/delete" method="POST">
-                                <button class="delete-btn" type="submit"><span class="iconWhite" id="icon-delete"></span></button>
-                            </form>
-                        </div>
-                        {{#if returnedRentalId}}
-                        <div class="history-card-footer">
-                            <span class="renter-name">{{renterName}}</span>
-                            <button type="button" class="rate-renter-btn" data-rental-id="{{returnedRentalId}}">Rate Renter</button>
-                        </div>
-                        {{/if}}
+                            {{/if}}
+
+                            {{else}}
+                            <p>No listings yet.</p> 
+                        {{/each}}
                     </div>
-
-
-
-                    {{#if returnedRentalId}}
-                    <div class="rate-modal" id="rate-modal-{{returnedRentalId}}" style="display: none;">
-                        <div class="rate-modal-card">
-                            <h3 class="rate-modal-title">Rate Renter</h3>
-                            <form action="/rentals/{{returnedRentalId}}/rate-renter" method="POST">
-                                <div class="input-group">
-                                    <label class="input-label" for="score-{{returnedRentalId}}">Score (1-5)</label>
-                                    <select class="username-input" id="score-{{returnedRentalId}}" name="score" required>
-                                        <option value="5">5 - Excellent</option>
-                                        <option value="4">4 - Good</option>
-                                        <option value="3">3 - Okay</option>
-                                        <option value="2">2 - Poor</option>
-                                        <option value="1">1 - Bad</option>
-                                    </select>
-                                </div>
-
-                                <div class="input-group">
-                                    <label class="input-label" for="review-{{returnedRentalId}}">Review (optional)</label>
-                                    <textarea class="about-input" id="review-{{returnedRentalId}}" name="review" rows="4"></textarea>
-                                </div>
-
-                                <div class="form-actions">
-                                    <button type="button" class="cancel-btn" onclick="closeRateModal('{{returnedRentalId}}')">Cancel</button>
-                                    <button type="submit" class="save-btn">Submit Rating</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                    {{/if}}
-
-                    {{else}}
-                    <p>No listings yet.</p>
-                    {{/each}}
                 </div>
                 <!-- End of History Container -->
             </div>
@@ -221,7 +223,8 @@
     <script src="/javascript/profile.js" type="text/javascript"></script>
 
     {{> footer}}
-    {{> deleteconfirm}}
+    {{> deleteconfirm subject="listing"}}
+
 
     </body>
 </html>

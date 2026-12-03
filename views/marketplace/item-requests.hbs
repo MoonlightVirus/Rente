@@ -12,6 +12,7 @@
     <script src="/javascript/global-javascript.js" type="text/javascript"></script>
     <script src="/javascript/item-requests.js" type="text/javascript" defer></script>
     <script src="/javascript/marketplace.js" type="text/javascript"></script>
+    <script src="/javascript/ajax.js" type="text/javascript"></script>
 </head>
 <body>
 
@@ -88,34 +89,32 @@
                 <h3 class="request-form-header">Request Posts</h3>
 
                 <div class="posts-feed-list" id="posts-list">
-
                     {{#each requests}}
-                    <div class="request-wrapper">
-                        <div class="post-header">
-                            <img class="poster-avatar" src="{{posterAvatar}}" alt="{{posterName}}">
-                            <h3 class="poster-name">{{posterName}}</h3>
-                            <p class="request-date">{{timeAgo}}</p>
-                        </div>
+                        <div class="request-wrapper">
+                            <div class="post-header">
+                                <img class="poster-avatar" src="{{posterAvatar}}" alt="{{posterName}}">
+                                <h3 class="poster-name">{{posterName}}</h3>
+                                <p class="request-date">{{timeAgo}}</p>
+                            </div>
 
-                        <div class="post-body">
-                            <h4 class="request-title-text">{{title}}</h4>
-                            <p class="request-details">{{description}}</p>
-                            {{#if image}}
-                            <img class="request-attached-image" src="{{image}}" alt="{{title}}">
-                            {{/if}}
-                            <div class="post-category">{{category}}</div>
-                        </div>
+                            <div class="post-body">
+                                <h4 class="request-title-text">{{title}}</h4>
+                                <p class="request-details">{{description}}</p>
+                                {{#if image}}
+                                <img class="request-attached-image" src="{{image}}" alt="{{title}}">
+                                {{/if}}
+                                <div class="post-category">{{category}}</div>
+                            </div>
 
-                        <div class="post-footer">
-                            <p class="offers-count">Offers: <span>{{offersCount}}</span></p>
-                            <a class="reusable-btn open-post-btn" href="/item-requests/{{id}}">Open Post</a>
+                            <div class="post-footer">
+                                <p class="offers-count">Offers: <span>{{offersCount}}</span></p>
+                                <a class="reusable-btn open-post-btn" href="/item-requests/{{id}}">Open Post</a>
+                            </div>
                         </div>
-                    </div>
                     {{else}}
                     <p class="empty-requests">No requests yet. Post the first one above.</p>
                     {{/each}}
-
-                </div>
+                </div> 
 
             
             </div>

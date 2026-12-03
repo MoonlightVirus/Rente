@@ -56,6 +56,13 @@ const paymentController = {
                     .populate('owner')
                     .lean();
             }
+
+            const renterTemp = await User.findById(req.userId).lean();
+
+            if (!renterTemp) {
+                return res.status(404).send('Renter not found');
+            }
+
             if(!item)
                 return res.status(404).send('Item not found');
             const checkout = req.session.checkout;
@@ -88,7 +95,8 @@ const paymentController = {
             res.render('payment/payment-page-options', {
                 item,
                 itemId,
-                lister: listerTemp,
+                lister: listerTemp, //use this for the header file payment partial
+                renter: renterTemp, //and this
                 tbbPrice: itemTBBPrice,
                 isTryBeforeBuyAvailable: is_tbb_available,
                 isListerVerified: Boolean(
@@ -286,7 +294,7 @@ const paymentController = {
             await User.findByIdAndUpdate(renterId, {
                 $push: { history: newRental._id }
             });
-
+            req.session.successMessage = 'Payment was successful.';
             delete req.session.checkout;
             res.redirect('/dashboard/renter');
         },

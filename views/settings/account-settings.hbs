@@ -11,7 +11,7 @@
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script src="../../javascript/global-javascript.js"></script>
         <script src="../../javascript/settings.js"></script>
-
+        <script src="../../javascript/ajax.js"></script>
     </head>
     <body>
 
@@ -42,10 +42,10 @@
             </div>
 
             <div class="sidebar-footer">
-                <button class="sidebar-logout-btn" type="button">
+                <a class="sidebar-logout-btn" href="/logout">
                     <span>Log Out</span>
                     <span class="iconOrange" id="icon-logout-side"></span>
-                </button>
+                </a>
             </div>
         </div>
 
@@ -65,20 +65,12 @@
                         </div>
                     </div>
 
-                    <div class="location-container">
-                        <div class="input-group">
-                            <label class="input-label" for="new-password">New Password</label>
-                            <div class="input-wrapper">
-                                <input class="username-input" id="new-password" name="newPassword" type="password" placeholder="Enter new password" required>
-                                <button class="toggle-password-btn" type="button">Show</button>
-                            </div>
-                        </div>
-                        <div class="input-group">
-                            <label class="input-label" for="confirm-password">Confirm New Password</label>
-                            <div class="input-wrapper">
-                                <input class="username-input" id="confirm-password" name="confirmPassword" type="password" placeholder="Re-enter new password" required>
-                                <button class="toggle-password-btn" type="button">Show</button>
-                            </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label" for="new-password">New Password</label>
+                        <div class="input-wrapper">
+                            <input class="username-input" id="new-password" name="newPassword" type="password" placeholder="Enter new password" required>
+                            <button class="toggle-password-btn" type="button">Show</button>
                         </div>
                     </div>
 
@@ -115,7 +107,7 @@
                     {{#if user}}
                     <p class="verification-status">Status: {{user.verificationDetails.status}}</p>
                     {{/if}}
-
+                    <img id="id-preview" class="verified-id-img" alt="ID preview">
                     <form action="/settings/account/verify" method="POST" enctype="multipart/form-data">
                         <div class="input-group">
                             <label class="input-label" for="id-type">ID Type</label>
@@ -138,17 +130,16 @@
                 </div>
             </div>
             
-            <h3 class="section-subtitle">Account Deactivation or Deletion</h3>
+            <h3 class="section-subtitle">Account Deletion</h3>
             <div class="settings-section" id="dangerZone">
                 <div class="danger-section-container">
                     <h3 class="section-subtitle" id="dangerTitle">Danger Zone</h3>
                     <span class="iconOrange" id="icon-danger"></span> 
                 </div>
-                <p class="danger-description">Once you deactivate or delete your account, you will lose access to your active rentals, listings, and stored preferences.</p>
+                <p class="danger-description">Once you delete your account, you will lose access to your active rentals, listings, and stored preferences.</p>
 
                 <div class="danger-actions">
-                    <button class="deactivate-btn" type="button">Deactivate Account</button>
-                    <button class="delete-btn" type="button">Delete Account</button>
+                    <button class="delete-btn-settings delete-account-btn" type="button">Delete Account</button>
                 </div>
             </div>
 
@@ -161,21 +152,5 @@
 
     {{> footer}}
 
-    <div class="warn-overlay" id="confirm-warn">
-        <div class="warn-card">
-            <div class="warn-header">
-                <h3 class="warn-title">Confirm Removal</h3>
-                <button class="warn-close-btn" type="button">&times;</button>
-            </div>
-            <div class="warn-body">
-                <p id="warn-message">Are you sure you want to remove this device session?</p>
-            </div>
-            <div class="warn-footer">
-                <button class="cancel-btn" id="warn-cancel-btn" type="button">Cancel</button>
-                <button class="delete-btn" id="warn-confirm-btn" type="button">Remove</button>
-            </div>
-        </div>
-    </div>
-
-    </body>
+    </body> 
 </html>

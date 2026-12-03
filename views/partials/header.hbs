@@ -1,15 +1,21 @@
+    
+    
     <!--- Header Partials --->
         <header class="header">
+            {{> success}}
                 <a class="header-logo" href="/dashboard">
                     <img src="../../../assets/images/icons/RENTE-LOGO-WHITE.png" alt="Rente Logo">
                 </a>
+                
 
                 <form class="headerSearch" action="/marketplace" method="get" role="search">
                     <input class="headerSearchBar" name="search" value="{{searchQuery}}" type="search" placeholder="Search for an item" >
                     <button class="searchButton" type="submit">
                         <span class="iconWhite" id="icon-search"></span>
                     </button>
+                    <div id="searchResultContainer" class="searchResultContainer" style="display: none;"></div>
                 </form>
+                
 
                 <div class="headerNav">
                     <a class="navButtons" href="/dashboard">
@@ -30,7 +36,7 @@
                                 <ul class="popup-list">
                                     <li><a href="/settings/account">Accounts & Security</a></li>
                                     <li><a href="/profile/edit">Edit Profile</a></li>
-                                </ul>
+                                </ul> 
                             </div>
 
                             <hr class="settings-divider">
@@ -54,3 +60,5 @@
                     </a>
                 </div> 
         </header>
+
+        

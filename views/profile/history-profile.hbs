@@ -125,44 +125,46 @@
                         </div>
                     </div>
 
-                    <!-- Rental History Item Cards -->
-                    {{#each rentals}}
-                    <div class="history-card" id="lister-card" data-item-id="{{this.item._id}}" style="cursor: pointer;">
-                        <div class="history-card-header">
-                            <h3 class="lister-name">{{#if this.lister}}{{this.lister.firstName}} {{this.lister.lastName}}{{else}}Unknown{{/if}}</h3>
-                            <span class="status-badge">{{this.status}}</span>
-                        </div>
-
-                        <div class="history-card-body">
-                            <div class="history-item-left">
-                                <div class="history-item-img-container">
-                                    <img src="{{#if this.item.image}}{{this.item.image.[0]}}{{else}}../../../assets/images/items/Camera.jpg{{/if}}" alt="Item Image">
+                    <!-- Rental History Item Cards --> 
+                    <div class="history-profile-list" id="history-profile-list">
+                        {{#each rentals}}
+                            <div class="history-card" id="lister-card" data-item-id="{{this.item._id}}" style="cursor: pointer;">
+                                <div class="history-card-header">
+                                    <h3 class="lister-name">{{#if this.lister}}{{this.lister.firstName}} {{this.lister.lastName}}{{else}}Unknown{{/if}}</h3>
+                                    <span class="status-badge">{{this.status}}</span>
                                 </div>
-                            </div>
 
-                            <div class="history-item-right">
-                                <h3 class="history-item-title"><a href="/item-details/{{this.item._id}}" class="listing-title-link">{{this.item.title}}</a></h3>
-                                <p class="history-item-description">
-                                    {{#if this.item}}{{this.item.description}}{{/if}}
-                                </p>
-                                <h4 class="duration-label">Duration</h4>
-
-                                <div class="history-item-details">
-                                    <div class="details-container">
-                                        <span class="iconOrange" id="icon-calendar"></span>
-                                        <p class="date-text">{{this.startDate}} - {{this.endDate}}</p>
+                                <div class="history-card-body">
+                                    <div class="history-item-left">
+                                        <div class="history-item-img-container">
+                                            <img src="{{#if this.item.image}}{{this.item.image.[0]}}{{else}}../../../assets/images/items/Camera.jpg{{/if}}" alt="Item Image">
+                                        </div>
                                     </div>
-                                    <div class="details-container">
-                                        <span class="iconOrange" id="icon-location"></span>
-                                        <p class="location-text">{{#if this.item}}{{this.item.location}}{{/if}}</p>
+
+                                    <div class="history-item-right">
+                                        <h3 class="history-item-title"><a href="/item-details/{{this.item._id}}" class="listing-title-link">{{this.item.title}}</a></h3>
+                                        <p class="history-item-description">
+                                            {{#if this.item}}{{this.item.description}}{{/if}}
+                                        </p>
+                                        <h4 class="duration-label">Duration</h4>
+
+                                        <div class="history-item-details">
+                                            <div class="details-container">
+                                                <span class="iconOrange" id="icon-calendar"></span>
+                                                <p class="date-text">{{this.startDate}} - {{this.endDate}}</p>
+                                            </div>
+                                            <div class="details-container">
+                                                <span class="iconOrange" id="icon-location"></span>
+                                                <p class="location-text">{{#if this.item}}{{this.item.location}}{{/if}}</p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
+                            </div>                                                                              
+                        {{else}}
+                            <p>No rental history yet.</p>
+                        {{/each}}
                     </div>
-                    {{else}}
-                    <p>No rental history yet.</p>
-                    {{/each}}
                 </div>
                 <!-- End of History Container -->
                  
@@ -173,5 +175,5 @@
 
         {{> footer}}
 
-    </body>
+    </body> 
 </html>

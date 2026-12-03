@@ -201,4 +201,100 @@ $(document).ready(function () {
 
 // End of Rate Renter AJAX
 
+// History Profile Search Query AJAX
+
+    var historySearchTimer = null;
+
+    $(document).on('input', 'form.history-search-input-wrapper input[name="search"]', function() {
+        var que = $(this).val().trim();
+
+        if (que === '') {
+            $('#history-profile-list').hide().empty();
+            return;
+        }
+
+        clearTimeout(historySearchTimer);
+        historySearchTimer = setTimeout(function() {
+            var url = $(this).closest('form').attr('action');
+            $('#history-profile-list').load(url + ' #history-profile-list', function () {});
+        }, 200);
+    });
+
+// End of History Profile AJAX
+
+// Profile Listings Search Query AJAX
+
+    var listingsSearchTimer = null;
+
+    $(document).on('input', 'form.history-search-input-wrapper input[name="search"]', function() {
+        var que = $(this).val().trim();
+
+        if (que === '') {
+            $('#listings-profile-list').hide().empty();
+            return;
+        }
+
+        clearTimeout(listingsSearchTimer);
+        listingsSearchTimer = setTimeout(function() {
+            var url = $(this).closest('form').attr('action');
+            $('#listings-profile-list').load(url + ' #listings-profile-list', function () {});
+        }, 200);
+    });
+
+// End of Profile Listings AJAX
+
+// Lister Profile Search Query AJAX
+
+    var listerSearchTimer = null;
+
+    $(document).on('input', 'form.history-search-input-wrapper input[name="search"]', function() {
+        var que = $(this).val().trim();
+
+        if (que === '') {
+            $('#lister-profile-list').hide().empty();
+            return;
+        }
+
+        clearTimeout(listerSearchTimer);
+        listerSearchTimer = setTimeout(function() {
+            var url = $(this).closest('form').attr('action');
+            $('#lister-profile-list').load(url + ' #lister-profile-list', function () {});
+        }, 200);
+    });
+
+// End of Lister Profile AJAX
+
+// Account Deletion AJAX
+
+    $(document).on('click', '.delete-account-btn', function () {
+        if (!confirm('Are you sure you want to delete your account? This cannot be undone.')) {
+            return;
+        }
+
+        var $btn = $(this);
+        $btn.prop('disabled', true).text('Deleting...');
+
+        $.post('/settings/account/delete', function (response) {
+            var fine = true;
+            if (response && response.success === false) {
+                fine = false;
+            }
+
+            if (!fine) {
+                $btn.prop('disabled', false).text('Delete Account');
+                return;
+            }
+
+            showSuccessMessage('Account created successfully.');
+            setTimeout(function () {
+                window.location.href = response.redirect || '/login';
+            }, 1500);
+        })
+        .fail(function () {
+            $btn.prop('disabled', false).text('Delete Account');
+        });
+    });
+
+// End of Account Deletion AJAX
+
 });

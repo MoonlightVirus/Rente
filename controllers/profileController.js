@@ -61,6 +61,7 @@ const profileController = {
             if (req.body.address) user.location.address = req.body.address;
 
             await user.save();
+            req.session.successMessage = 'Profile updated successfully.';
             res.redirect('/profile/edit/' + user._id);
         } catch (err) {
             console.error(err);
@@ -253,7 +254,7 @@ const profileController = {
             }
             rental.renterReview = reviewText;
             await rental.save();
-
+            req.session.successMessage = 'Rating submitted successfully.';
             // Updates renter's average score
             const renter = await User.findById(rental.renter);
             if (renter) {
@@ -367,6 +368,9 @@ const profileController = {
         try {
             const item = await Item.findById(req.params.id);
             if (!item || String(item.owner) !== String(req.userId)) {
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') { 
+                    return res.status(403).json({ success: false, message: 'Unauthorized' }); 
+                }
                 return res.redirect('/profile/listings');
             }
 
@@ -374,7 +378,7 @@ const profileController = {
 
             if (req.body.listingType === 'Rent Only') {
                 itemTBBPrice = 0;
-            }
+            } 
 
             item.title = req.body.title;
             item.description = req.body.description;
@@ -390,10 +394,17 @@ const profileController = {
             item.rules = req.body.rules || '';
 
             await item.save();
-            res.redirect('/item-details/' + item._id);
+            req.session.successMessage = 'Listing updated successfully.';
+            if (req.headers['x-requested-with'] === 'XMLHttpRequest') { 
+                res.json({ success: true, itemId: String(item._id) }); 
+            } else { 
+                res.redirect('/item-details/' + item._id); 
+            }
         } catch (err) {
             console.error(err);
-            res.status(500).render('error', { errorMessage: 'Error updating Listing' });
+            res.status(500).render('error', { 
+                errorMessage: 'Error updating Listing' 
+            });
         }
     },
 
@@ -416,7 +427,7 @@ const profileController = {
                 { _id: req.userId },
                 { $pull: { listedItems: item._id } }
             );
-
+            req.session.successMessage = 'Listing deleted successfully.';
             if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
                 res.json({ success: true });
             } else {
@@ -426,7 +437,75 @@ const profileController = {
             console.error(err);
             res.status(500).render('error', { errorMessage: 'Error deleting Listing' });
         }
-    }
+    },
+    addPaymentAccount: async function (req, res) {
+        try {
+            const allowedMethods = ['Cash','Alibaba', 'GCash', 'PayMaya', 'BPI', 'BDO', 'Metrobank'];
+            const user = await User.findById(req.userId);
+
+            if (!user) {
+                return res.status(404).send('User not found');
+            }
+            //const paymentMethod = req.body.paymentMethod;
+
+            let paymentMethod='';
+            let accountName='';
+            let accountNumber='';
+
+            if(typeof req.body.paymentMethod === 'string'){
+                paymentMethod = req.body.paymentMethod.trim();
+            }
+            if(typeof req.body.accountName === 'string'){
+                accountName = req.body.accountName.trim();
+            }
+            if(typeof req.body.accountNumber === 'string'){
+                accountNumber = req.body.accountNumber.trim();
+            }
+            if (!allowedMethods.includes(paymentMethod) || !accountName || !accountNumber || accountNumber.length < 4 || accountNumber.length > 24) {
+                return res.status(400).send('Invalid payment method or account details');
+            }   
+            if (user.paymentAccountDetails.length >= 10) {
+                return res.status(400).send('Maximum number of payment accounts reached');
+            }
+            user.paymentAccountDetails.push({
+                paymentMethod: paymentMethod,
+                accountName: accountName,
+                accountNumber: accountNumber
+            });
+            await user.save();
+            req.session.successMessage = 'Payment account added successfully.';
+            res.redirect('/profile/edit/' + user._id);
+        } catch (err) {
+            console.error(err);
+            res.status(500).render('error', { errorMessage: 'Error adding payment account' });
+        }
+    },
+    deletePaymentAccount: async function (req, res) {
+        try {
+            const user = await User.findById(req.userId);
+
+            if (!user) {
+                return res.status(404).send('User not found');
+            }
+
+            const account = user.paymentAccountDetails.id(req.params.paymentAccountID);
+
+            if (!account) {
+                return res.status(404).send('Payment account not found');
+            }
+
+            user.paymentAccountDetails.pull(account._id);
+            await user.save();
+            req.session.successMessage = 'Payment account deleted successfully.';
+            res.redirect('/profile/edit/' + user._id);
+        } catch (err) {
+            console.error(err);
+            res.status(500).render('error', { errorMessage: 'Error deleting payment account' });
+        }
+    // addPaymentAccount: async function (req, res) {
+    //     try {
+    //         const user = await User.findById(req.userId);
+    }   
 };
 
 module.exports = profileController;

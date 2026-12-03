@@ -102,6 +102,11 @@
     flex-shrink: 0;
 }
 
+.white-alert{
+    color: white;
+    font-size: 1.15em;
+    font-style: italic;
+}
 
 .headsupHeader{
     min-inline-size: 10vw;
@@ -422,8 +427,11 @@ h3{
 }
 
 
-.submit-button {}
-
-
-
-.paymentTypeContainer {}
+#payment-header-content{
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}

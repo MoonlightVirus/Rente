@@ -20,40 +20,54 @@
         <div id="estimate-group">
             <h2>
                 Days: 
-                <span id="selected-days" class="priority">
+                <span class="selected-days priority">
                     0
                 </span>
             </h2>
 
             <h2>
                 Rental Fee: Php 
-                <span id="rental-fee" class="priority">
+                <span class="rental-fee priority">
                     0
                 </span>
             </h2>  
 
             <h2>
                 Deposit Fee: Php 
-                <span id="deposit-fee" class="priority">
+                <span class="deposit-fee priority">
                     0
                 </span>
             </h2>  
 
             <h2>
                 Estimated Total: Php 
-                <span id="estimated-fee" class="priority">
+                <span class="estimated-fee priority">
                     0
                 </span>
             </h2>      
-
             <h2>
-                Date Range:
-                <span id="date-range" class="priority">
-                    Min: {{startDate}} - Max: {{returnDate}}
+                Minimum Rental Period:
+                <span class="priority">
+                    {{item.minDays}} day/s, the minimum rental period is 
+                    <span id="minDate"> </span>
+                </span>
+            </h2> 
+            <h2>
+                Maximum Rental Period:
+                <span class="priority">
+                    {{item.maxDays}} day/s, return this item on or before
+                    <span id="maxDate"> </span>
                 </span>
             </h2>      
             <h3></h3>      
 
+        </div>
+        <div id="estimate-footer">
+            <h2>Price Breakdown</h2>
+            <p>Rental Fee: Php  {{item.dailyRate}} per day × <span class="selected-days">0</span> Php = <span class="rental-fee"></span></p>
+            <p>Deposite Fee: Php {{item.deposit}}</p>
+            <p>Total: Php <span class="estimated-fee"></span></p>
+        
         </div>
     </div>
     <form id="payment-options-form" action="/payment/options/{{itemId}}" method="POST">

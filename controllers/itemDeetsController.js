@@ -202,7 +202,7 @@ const itemDeetsController = {
                 reviewText: req.body.reviewText,
                 rating: rating
             });
-
+            req.session.successMessage = 'Review posted successfully.';
             if (req.headers['x-requested-with'] === 'XMLHttpRequest') { 
                 res.json({ success: true }); 
             } else { 

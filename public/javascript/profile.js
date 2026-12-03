@@ -26,4 +26,23 @@ $(document).ready(function () {
         event.stopPropagation();
         $(this).closest('.rate-modal').hide();
     });
+
+    $(document).on('change', '#upload-pfp-input', function(event) {
+        var file = event.target.files && event.target.files[0];
+
+        if (!file || !file.type.startsWith('image/')) {
+            return;
+        }
+
+        var reader = new FileReader();
+
+        reader.onload = function (e) {
+            $('.pfp-img').attr('src', e.target.result);
+            $('.profile-picture img').attr('src', e.target.result)
+        }
+
+        reader.readAsDataURL(file);
+
+    });
+
 });

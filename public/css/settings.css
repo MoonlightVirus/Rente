@@ -123,6 +123,7 @@ body {
     padding: 0.5em 0.8em;
     cursor: pointer;
     border-radius: 0.6em;
+    text-decoration: none;
 }
 
 .sidebar-logout-btn:hover {
@@ -329,6 +330,13 @@ input:checked + .slider:before {
     font-size: var(--para);
 }
 
+#id-preview {
+    display:none; 
+    object-fit: cover;
+    max-width:200px; 
+    margin-top:8px;
+}
+
 #icon-verified {
     background-position: -784px -294px;
     width: 96px;                 
@@ -436,9 +444,10 @@ input:checked + .slider:before {
     background-color: rgba(194, 48, 48, 0.1);
 }
 
-.delete-btn {
+.delete-btn-settings {
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
     background-color: var(--statred);
+    width: 12em;
     border: none;
     color: #FEFEFE;
     padding: 0.75em 1.2em;
@@ -448,7 +457,8 @@ input:checked + .slider:before {
     cursor: pointer;
 }
 
-.delete-btn:hover {
+.delete-btn-settings:hover {
+    background-color: #B00020;
     opacity: 0.9;
 }
 
@@ -462,7 +472,7 @@ input:checked + .slider:before {
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.5);
-    display: none;
+    display: none; 
     justify-content: center;
     align-items: center;
     z-index: 2000;

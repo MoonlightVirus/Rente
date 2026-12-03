@@ -61,7 +61,7 @@ const itemReqsController = {
                 category: req.body.category,
                 image: image
             });
-
+            req.session.successMessage = 'Request posted successfully.';
             res.redirect('/item-requests');
         } catch (err) {
             console.error('postItemRequest:', err);
@@ -120,8 +120,12 @@ const itemReqsController = {
                 { _id: req.params.id, requester: user._id },
                 { status: 'closed' }
             );
-
-            res.redirect('/item-requests/' + req.params.id);
+            req.session.successMessage = 'Request closed successfully.';
+            if (req.headers['x-requested-with']==='XMLHttpRequest') { 
+                res.json({ success:true }); 
+            } else { 
+                res.redirect('/item-requests/' + req.params.id); 
+            }
         } catch (err) {
             console.error('closeRequest:', err);
             res.status(500).render('error', { errorMessage: 'Error closing request' });
@@ -189,6 +193,7 @@ const itemReqsController = {
             }
 
             await request.save();
+            req.session.successMessage = 'Request updated successfully.';
             res.redirect('/item-requests/' + req.params.id);
         } catch (err) {
             console.error('updateRequest:', err);
@@ -207,7 +212,9 @@ const itemReqsController = {
             const requestId = req.params.id;
 
             if (!body) {
-                if (req.headers['x-requested-with'] === 'XMLHttpRequest') { return res.status(400).json({ success: false, message: 'Comment required' }); }
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') { 
+                    return res.status(400).json({ success: false, message: 'Comment required' }); 
+                }
                 return res.redirect('/item-requests/' + requestId);
             }
 
@@ -217,7 +224,7 @@ const itemReqsController = {
                 { _id: requestId },
                 { $push: { comments: { author: user._id, body: body, listingUrl: listingUrl } } }
             );
-
+            req.session.successMessage = 'Comment posted successfully.';
             if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
                 res.json({ success: true });
             } else {

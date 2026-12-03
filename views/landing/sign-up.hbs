@@ -7,6 +7,8 @@
         <link rel="stylesheet" href="/css/global-style.css">
         <link rel="stylesheet" href="/css/landing.css">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="/javascript/validator.min.js" type="text/javascript"></script>
+        <script src="/javascript/sign-up.js" type="text/javascript"></script>
         <script src="/javascript/global-javascript.js"></script>
     </head>
 
@@ -20,21 +22,27 @@
                     <h1>Welcome!</h1>
                     <p>Create your account to get started.</p>
 
-                    <input type="text" class="user-input" name="firstName" placeholder="First Name" required>
-                    <input type="text" class="user-input" name="lastName" placeholder="Last Name" required>
-                    <input type="text" class="user-input" name="username" placeholder="Username" required>
-                    <input type="email" class="user-input" name="email" placeholder="Email" required>
+                    <input type="text" class="user-input" id="firstName" name="firstName" placeholder="First Name" required>
+                    <p id="firstNameError" class="field-error-msg">{{firstNameError}}</p>
+
+                    <input type="text" class="user-input" id="lastName" name="lastName" placeholder="Last Name" required>
+                    <p id="lastNameError" class="field-error-msg">{{lastNameError}}</p>
+
+                    <input type="text" class="user-input" id="username" name="username" placeholder="Username" required>
+                    <p id="usernameError" class="field-error-msg">{{usernameError}}</p>
+
+                    <input type="email" class="user-input" id="email" name="email" placeholder="Email" required>
+                    <p id="emailError" class="field-error-msg">{{emailError}}</p>
+
                     <div class="password-wrap">
-                        <input type="password" class="user-input" name="password" placeholder="Password" required>
+                        <input type="password" class="user-input" id="password" name="password" placeholder="Password" required>
                         <button class="toggle-password-btn" type="button">Show</button>
                     </div>
-                    <div class="password-wrap">
-                        <input type="password" class="user-input" placeholder="Confirm Password" required>
-                        <button class="toggle-password-btn" type="button">Show</button>
-                    </div>
+                    <p id="passwordError" class="field-error-msg">{{passwordError}}</p>
+
                     <a id="forgot-password" href="/login">Already have an account?</a>
 
-                    <button class="login-btn" type="submit">Sign up</button>
+                    <button id="signup-btn" class="login-btn" value="SUBMIT" type="submit" disabled>Sign up</button>
                 </form>
             </div>
     </body>

@@ -1,0 +1,254 @@
+{
+  "users": [
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6b01",
+      "firstName": "Alice",
+      "lastName": "Reyes",
+      "username": "alice",
+      "email": "alice@example.com",
+      "password": "password123",
+      "profilePic": "/assets/images/profile-picture-placeholder.jpg",
+      "bio": "Renting and listing everything.",
+      "renterScore": 4.5,
+      "renterRank": 2,
+      "listerScore": 5,
+      "reviewCount": 1,
+      "listerReviewCount": 1,
+      "verificationDetails": { "status": "verified" },
+      "listedItems": ["661a0f5e8b1c2d3e4f5a6c01", "661a0f5e8b1c2d3e4f5a6c04"],
+      "history": ["661a0f5e8b1c2d3e4f5a6d02"],
+      "phoneNumber": "09171234567",
+      "location": { "address": "1 Main St", "city": "Biñan", "country": "Philippines" },
+      "accountStatus": "active"
+    },
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6b02",
+      "firstName": "Bob",
+      "lastName": "Cruz",
+      "username": "bob",
+      "email": "bob@example.com",
+      "password": "password123",
+      "renterScore": 4,
+      "renterRank": 1,
+      "listerScore": 4.5,
+      "reviewCount": 0,
+      "listerReviewCount": 1,
+      "listedItems": ["661a0f5e8b1c2d3e4f5a6c02"],
+      "history": ["661a0f5e8b1c2d3e4f5a6d01"],
+      "phoneNumber": "09179876543",
+      "location": { "address": "2 Oak St", "city": "Sta. Rosa", "country": "Philippines" },
+      "accountStatus": "active"
+    },
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6b03",
+      "firstName": "Carol",
+      "lastName": "Gomez",
+      "username": "carol",
+      "email": "carol@example.com",
+      "password": "password123",
+      "renterScore": 3,
+      "renterRank": 1,
+      "listerScore": 3.5,
+      "listedItems": ["661a0f5e8b1c2d3e4f5a6c03"],
+      "history": ["661a0f5e8b1c2d3e4f5a6d03"],
+      "location": { "address": "3 Pine St", "city": "Biñan", "country": "Philippines" },
+      "accountStatus": "active"
+    },
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6b04",
+      "firstName": "Dave",
+      "lastName": "Lim",
+      "username": "dave",
+      "email": "dave@example.com",
+      "password": "password123",
+      "listedItems": [],
+      "history": ["661a0f5e8b1c2d3e4f5a6d03"],
+      "accountStatus": "active"
+    }
+  ],
+
+  "items": [
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6c01",
+      "owner": "661a0f5e8b1c2d3e4f5a6b01",
+      "title": "PlayStation 5 Console",
+      "description": "Clean PS5 with two controllers.",
+      "category": "Digital Devices",
+      "condition": "Good",
+      "listingType": "Rent Only",
+      "dailyRate": 300,
+      "deposit": 1000,
+      "minDays": 1,
+      "maxDays": 30,
+      "location": "Biñan",
+      "rules": "No smoking near console.",
+      "image": ["/assets/images/items/ps5.png"],
+      "status": "Available",
+      "rentalCount": 1
+    },
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6c02",
+      "owner": "661a0f5e8b1c2d3e4f5a6b02",
+      "title": "Cordless Power Drill",
+      "description": "18V drill with battery + charger.",
+      "category": "Power Tools",
+      "condition": "Like New",
+      "listingType": "Rent Only",
+      "dailyRate": 150,
+      "deposit": 500,
+      "minDays": 1,
+      "maxDays": 14,
+      "location": "Sta. Rosa",
+      "rules": "Must return charged.",
+      "image": ["/assets/images/items/drill.png"],
+      "status": "Available",
+      "rentalCount": 1
+    },
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6c03",
+      "owner": "661a0f5e8b1c2d3e4f5a6b03",
+      "title": "LED Camping Lantern",
+      "description": "Bright, water-resistant.",
+      "category": "Lighting Equipment",
+      "condition": "Brand New",
+      "listingType": "Rent Only",
+      "dailyRate": 80,
+      "deposit": 300,
+      "minDays": 1,
+      "maxDays": 7,
+      "location": "Biñan",
+      "image": ["/assets/images/items/dji.jpg"],
+      "status": "Rented",
+      "rentalCount": 1
+    },
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6c04",
+      "owner": "661a0f5e8b1c2d3e4f5a6b01",
+      "title": "Camping Tent (4-person)",
+      "description": "Waterproof tent + stakes.",
+      "category": "Others",
+      "condition": "Fair",
+      "listingType": "Try-Before-Buy",
+      "dailyRate": 200,
+      "tbbPrice": 5000,
+      "deposit": 800,
+      "minDays": 2,
+      "maxDays": 30,
+      "location": "Biñan",
+      "image": ["/assets/images/items/tent.png"],
+      "status": "Available",
+      "rentalCount": 0
+    }
+  ],
+
+  "requests": [
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6e01",
+      "requester": "661a0f5e8b1c2d3e4f5a6b02",
+      "title": "Looking for a karaoke machine",
+      "description": "Need a karaoke setup for a weekend party.",
+      "category": "Digital Devices",
+      "status": "open",
+      "comments": [
+        {
+          "author": "661a0f5e8b1c2d3e4f5a6b01",
+          "body": "I can lend mine!",
+          "listingUrl": "/item-details/661a0f5e8b1c2d3e4f5a6c01",
+          "createdAt": "2026-12-01T10:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6e02",
+      "requester": "661a0f5e8b1c2d3e4f5a6b04",
+      "title": "Need a hair dryer",
+      "description": "For a trip, just a day.",
+      "category": "Hair Care Tools",
+      "status": "open",
+      "comments": []
+    }
+  ],
+
+  "rentals": [
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6d01",
+      "item": "661a0f5e8b1c2d3e4f5a6c02",
+      "lister": "661a0f5e8b1c2d3e4f5a6b02",
+      "renter": "661a0f5e8b1c2d3e4f5a6b01",
+      "startDate": "2026-12-01T00:00:00.000Z",
+      "endDate": "2026-12-03T00:00:00.000Z",
+      "dueDate": "2026-12-03T00:00:00.000Z",
+      "rentalFee": 300,
+      "deposit": 500,
+      "totalFee": 800,
+      "status": "active",
+      "listingType": "Rent Only"
+    },
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6d02",
+      "item": "661a0f5e8b1c2d3e4f5a6c01",
+      "lister": "661a0f5e8b1c2d3e4f5a6b01",
+      "renter": "661a0f5e8b1c2d3e4f5a6b02",
+      "startDate": "2026-11-20T00:00:00.000Z",
+      "endDate": "2026-11-22T00:00:00.000Z",
+      "dueDate": "2026-11-22T00:00:00.000Z",
+      "rentalFee": 600,
+      "deposit": 1000,
+      "totalFee": 1600,
+      "status": "completed",
+      "returnedOnTime": true,
+      "depositRefunded": true,
+      "listingType": "Rent Only"
+    },
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6d03",
+      "item": "661a0f5e8b1c2d3e4f5a6c03",
+      "lister": "661a0f5e8b1c2d3e4f5a6b03",
+      "renter": "661a0f5e8b1c2d3e4f5a6b04",
+      "startDate": "2026-11-25T00:00:00.000Z",
+      "endDate": "2026-11-27T00:00:00.000Z",
+      "dueDate": "2026-11-27T00:00:00.000Z",
+      "rentalFee": 160,
+      "deposit": 300,
+      "totalFee": 460,
+      "status": "returned",
+      "listingType": "Rent Only"
+    },
+    {
+      "_id": "661a0f5e8b1c2d3e4f5a6d04",
+      "item": "661a0f5e8b1c2d3e4f5a6c04",
+      "lister": "661a0f5e8b1c2d3e4f5a6b01",
+      "renter": "661a0f5e8b1c2d3e4f5a6b03",
+      "startDate": "2026-12-05T00:00:00.000Z",
+      "endDate": "2026-12-08T00:00:00.000Z",
+      "dueDate": "2026-12-08T00:00:00.000Z",
+      "rentalFee": 600,
+      "deposit": 800,
+      "totalFee": 1400,
+      "status": "pending",
+      "listingType": "Try-Before-Buy",
+      "tbbPrice": 5000
+    }
+  ],
+
+  "reviews": [
+    {
+      "item": "661a0f5e8b1c2d3e4f5a6c01",
+      "reviewer": "661a0f5e8b1c2d3e4f5a6b02",
+      "reviewText": "PS5 works perfectly.",
+      "rating": 5
+    },
+    {
+      "item": "661a0f5e8b1c2d3e4f5a6c02",
+      "reviewer": "661a0f5e8b1c2d3e4f5a6b01",
+      "reviewText": "Drill was charged and reliable.",
+      "rating": 4
+    },
+    {
+      "item": "661a0f5e8b1c2d3e4f5a6c03",
+      "reviewer": "661a0f5e8b1c2d3e4f5a6b04",
+      "reviewText": "Bright lantern.",
+      "rating": 3
+    }
+  ]
+}

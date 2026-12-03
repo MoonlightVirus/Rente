@@ -14,36 +14,6 @@ const settingsController = {
     },
 
     /**
-     * Renders the privacy settings page.
-     * GET /settings/privacy
-     */
-    getPrivacySettings: async function (req, res) {
-        const user = await User.findById(req.userId);
-
-        res.render('settings/privacy-settings', { user: user });
-    },
-
-    /**
-     * Renders the notification settings page.
-     * GET /settings/notifications
-     */
-    getNotificationSettings: async function (req, res) {
-        const user = await User.findById(req.userId);
-
-        res.render('settings/notification-settings', { user: user });
-    },
-
-    /**
-     * Renders the help center page.
-     * GET /settings/help
-     */
-    getHelpCenter: async function (req, res) {
-        const user = await User.findById(req.userId);
-
-        res.render('settings/help-center', { user: user });
-    },
-
-    /**
      * Changes the user's password.
      * POST /settings/account/password
      */
@@ -63,7 +33,7 @@ const settingsController = {
 
             user.password = newPassword;
             await user.save();
-
+            req.session.successMessage = 'Password changed successfully.';
             res.redirect('/settings/account');
         } catch (err) {
             console.error(err);
@@ -95,11 +65,47 @@ const settingsController = {
                 verificationDetails.verifiedDate = new Date();
                 await user.save();
             }
-
+            req.session.successMessage = 'ID uploaded and verified successfully.';
             res.redirect('/settings/account');
         } catch (err) {
             console.error(err);
             res.status(500).render('error', { errorMessage: 'Error uploading ID' });
+        }
+    },
+
+    deleteAccount: async function (req, res) {
+        try {
+            const userId = req.userId;
+
+            const user = await User.findById(req.userId);
+            if (!user) {
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
+                    return res.status(404).json({ success: false, message: 'User not found' });
+                }
+                return res.redirect('/login');
+            }
+
+            await Item.deleteMany({owner: userId});
+            await Rental.deleteMany({ $or: [{lister: userId}, {renter: userId}] });
+            await Review.deleteMany({reviewer: userId});
+            await ItemRequest.deleteMany({requester: userId});
+
+            await User.deleteOne({_id: userId});
+
+            req.session.destroy (function () {
+                if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
+                    return res.json({ success: true, redirect: '/login' });
+                }
+                req.session.successMessage = 'Account deleted successfully.';
+                res.redirect('/login');
+            });
+
+        } catch (err) {
+            console.error(err);
+            if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
+                return res.status(500).json({ success: false, message: 'Error deleting account' });
+            }
+            res.status(500).render('error', { errorMessage: 'Error deleting account' });
         }
     }
 };

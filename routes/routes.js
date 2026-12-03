@@ -24,6 +24,7 @@ const upload = multer({
 
 // import middleware for checking user sessions for each controller routes  
 const checkSession = require('../middlewares/sessionCheck.js');
+const validation = require('../middlewares/validation.js');
 
 // import controllers from ('../controllers/*.js')
 const controller = require('../controllers/controller.js');
@@ -50,9 +51,13 @@ app.get('/signup', signupController.getSignUp);
 
 
 // ====================== AUTHENTICATION ROUTES ====================== //
-app.post('/signup', signupController.registerUser);
-app.post('/login', loginController.postLogin);
+app.post('/signup', validation.signupValidation(), signupController.registerUser);
+
+app.post('/login', validation.loginValidation(), loginController.postLogin);
 app.get('/logout', logoutController.getLogout);
+app.get('/getCheckUsername', signupController.getCheckUsername);
+app.get('/getCheckEmail', signupController.getCheckEmail);
+app.get('/getCheckEmail_Login', loginController.getCheckEmail_Login);
 
 
 
@@ -64,6 +69,7 @@ app.get('/dashboard/renter', checkSession, dashboardController.getDashboardRente
 
 // ====================== MARKETPLACE ROUTES ====================== //
 app.get('/marketplace', checkSession, marketplaceController.getMarketplace);
+app.get('/marketplace/search', checkSession, marketplaceController.getMarketplaceSearch);
 
 // ---------------------- ITEM REQUESTS ROUTES ---------------------- //
 app.get('/item-requests', checkSession, itemReqsController.getItemRequests);
@@ -111,6 +117,8 @@ app.post('/rentals/:id/rate-renter', checkSession, profileController.submitRente
 // ---------------------- PROFILE HISTORY ROUTES ---------------------- //
 app.get('/profile/history/:id', checkSession, profileController.getProfileHistory);
 app.get('/profile/history', checkSession, profileController.getProfileHistory);
+app.post('/profile/payment-accounts', checkSession, profileController.addPaymentAccount);
+app.post('/profile/payment-accounts/:paymentAccountID/delete', checkSession, profileController.deletePaymentAccount);
 
 // ---------------------- LISTER PROFILE ROUTE ---------------------- //
 app.get('/lister/:id', checkSession, profileController.getListerProfile);
@@ -121,6 +129,7 @@ app.get('/lister/:id', checkSession, profileController.getListerProfile);
 app.get('/settings/account', checkSession, settingsController.getAccountSettings);
 app.post('/settings/account/password', checkSession, settingsController.changePassword);
 app.post('/settings/account/verify', checkSession, upload.single('idFile'), settingsController.uploadId);
+app.post('/settings/account/delete', checkSession, settingsController.deleteAccount);
 
 
 
