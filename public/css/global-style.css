@@ -673,21 +673,23 @@ footer li img {
     transform: translateX(-50%);
     padding: 12px 20px;
     border-radius: 8px;
-    background: #eefff2;
-    color: #093d15;
-    border: 1px solid #c3e6cb;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background: #f7fffc;
+    color: #004b22;
+    border: 2px solid rgb(195 255 227);
+    box-shadow: 0 4px 12px rgba(186, 255, 210, 0.50);
     z-index: 9999;
     display: none;
     align-items: center;
+    width: auto;
+    margin-right: 20px;
     font-size: 14px;
     animation: slideIn 0.3s ease-out;
 }
 
 #successNotif.show {
     display: flex;
-    width: auto;
-    max-width: 250px;
+    flex-direction: row;
+    justify-content: space-between;
 }
 
 #successNotif .icon-success {
@@ -699,6 +701,7 @@ footer li img {
     font-size: 14px;
     font-weight: var(--fweight-para);
     margin-left: 2px;
+    white-space: nowrap;
 }
 
 @keyframes slideIn {
