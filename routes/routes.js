@@ -113,7 +113,7 @@ app.post('/rentals/:id/rate-renter', checkSession, profileController.submitRente
 app.get('/profile/history/:id', checkSession, profileController.getProfileHistory);
 app.get('/profile/history', checkSession, profileController.getProfileHistory);
 app.post('/profile/payment-accounts', checkSession, profileController.addPaymentAccount);
-app.post('/profile/payment-accounts/:id/delete', checkSession, profileController.deletePaymentAccount);
+app.post('/profile/payment-accounts/:paymentAccountID/delete', checkSession, profileController.deletePaymentAccount);
 
 // ---------------------- LISTER PROFILE ROUTE ---------------------- //
 app.get('/lister/:id', checkSession, profileController.getListerProfile);
