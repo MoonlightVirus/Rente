@@ -19,8 +19,6 @@ const validation = {
             check('password', 'Passwords should contain at least 8 characters.')
             .isLength({min: 8}),
 
-            check('confirmPassword', 'Passwords should contain at least 8 characters.')
-            .isLength({min: 8})
         ];
 
         return validation;

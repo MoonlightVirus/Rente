@@ -1,5 +1,7 @@
 const User = require('../models/UserModel.js');
 
+const { validationResult } = require('express-validator');
+
 const signupController = {
 
     /**
@@ -19,9 +21,24 @@ const signupController = {
      * Registers a new user.
      * POST /signup
      */
-    registerUser: async function (req, res) {                                  // ERINNNNNNNNNNNNNNNNN EDIT THIS FOR VALIDATION AND STUFF 
+    registerUser: async function (req, res) {                                 
                                                                                 // + RENEEEEEEEEEEEEEEEE ADD bcrypt for password hashing
-        try {
+
+        var errors = validationResult(req);
+        console.log(errors.array())
+
+        if (!errors.isEmpty()) {
+            errors = errors.errors;
+
+            var details = {};
+            for(i = 0; i < errors.length; i++)
+                details[errors[i].path + 'Error'] = errors[i].msg;
+
+            res.render('landing/sign-up', details);
+        }
+        else{
+
+            try {
             const newUser = new User({
                 firstName: req.body.firstName,
                 lastName: req.body.lastName,
@@ -35,10 +52,12 @@ const signupController = {
             await newUser.save();
             req.session.successMessage = 'Account created successfully.';
             res.redirect('/login');
-        } catch (err) {
-            console.error(err);
-            res.status(500).render('error', { errorMessage: 'Error registering user' });
+            } catch (err) {
+                console.error(err);
+                res.status(500).render('error', { errorMessage: 'Error registering user' });
+            }
         }
+
     },
 
     getCheckUsername: async function (req, res) {
