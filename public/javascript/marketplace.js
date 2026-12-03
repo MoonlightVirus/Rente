@@ -34,7 +34,14 @@ $(document).ready(function () {
     $('#item-filter > select').change(function(){
       const url = $(this).val();
       $('#all-item-tiles').load(url + ' #all-item-tiles', function() {
-        
+          $(this).css({
+            'display': 'grid',
+            'grid-template-columns': 'repeat(auto-fill, minmax(16vw, 1fr))',
+            'gap': '1em',
+            'width': '100%',
+            'padding': '1em',
+            'box-sizing': 'border-box'
+        });
       });
       
       if (window.history.pushState) {
