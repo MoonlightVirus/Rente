@@ -102,6 +102,10 @@
     flex-shrink: 0;
 }
 
+.white-alert{
+    color: white;
+    font-size: 1.2rem;
+}
 
 .headsupHeader{
     min-inline-size: 10vw;

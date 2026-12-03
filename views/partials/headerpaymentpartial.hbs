@@ -7,11 +7,10 @@
         <h1 class="headsupHeader">
             You're about to rent: {{#if item}}{{item.title}}{{else}}Item{{/if}}
         </h1>
-        <h2>
-        Renter: <span class="withsomecolor subtitle">
+        <h2 class="white-alert">
+        Renter <span class="withsomecolor subtitle">
             {{#if renter}}{{renter.firstName}} {{renter.lastName}}{{else}}Renter{{/if}}
-        </h2>
-        <h2>
+        is requesting to rent this item from
         Lister: <span class="withsomecolor subtitle">
             {{#if lister}}{{lister.firstName}} {{lister.lastName}}{{else}}Lister{{/if}}
         </span>
