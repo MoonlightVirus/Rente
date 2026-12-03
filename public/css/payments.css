@@ -427,8 +427,11 @@ h3{
 }
 
 
-.submit-button {}
-
-
-
-.paymentTypeContainer {}
+#payment-header-content{
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
