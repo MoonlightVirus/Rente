@@ -86,7 +86,6 @@ $(document).ready(function(){
     $('#list-item-form').on('submit', function (event) {
         // Only require at least one picture when creating a new listing.
         // The edit form does not include the image upload input.
-        event.preventDefault();
         if ($('#item-pic-input').length && fileSelected.length == 0) {
             event.preventDefault();
             alert('Please upload at least one picture of your item.');
