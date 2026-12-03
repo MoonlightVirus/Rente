@@ -259,7 +259,7 @@ const paymentController = {
             await User.findByIdAndUpdate(renterId, {
                 $push: { history: newRental._id }
             });
-
+            req.session.successMessage = 'Payment was successful.';
             delete req.session.checkout;
             res.redirect('/dashboard/renter');
         },

@@ -213,7 +213,7 @@ const marketplaceController = {
             await item.save();
             user.listedItems.push(item._id);
             await user.save();
-
+            req.session.successMessage = 'Listing published successfully.';
             res.redirect('/dashboard');
         } catch (err) {
             console.error('postListItem:', err);

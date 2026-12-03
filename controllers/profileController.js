@@ -60,6 +60,7 @@ const profileController = {
             if (req.body.address) user.location.address = req.body.address;
 
             await user.save();
+            req.session.successMessage = 'Profile updated successfully.';
             res.redirect('/profile/edit/' + user._id);
         } catch (err) {
             console.error(err);
@@ -243,7 +244,7 @@ const profileController = {
             }
             rental.renterReview = reviewText;
             await rental.save();
-
+            req.session.successMessage = 'Rating submitted successfully.';
             // Updates renter's average score
             const renter = await User.findById(rental.renter);
             if (renter) {
@@ -383,6 +384,7 @@ const profileController = {
             item.rules = req.body.rules || '';
 
             await item.save();
+            req.session.successMessage = 'Listing updated successfully.';
             if (req.headers['x-requested-with'] === 'XMLHttpRequest') { 
                 res.json({ success: true, itemId: String(item._id) }); 
             } else { 
@@ -415,7 +417,7 @@ const profileController = {
                 { _id: req.userId },
                 { $pull: { listedItems: item._id } }
             );
-
+            req.session.successMessage = 'Listing deleted successfully.';
             if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
                 res.json({ success: true });
             } else {

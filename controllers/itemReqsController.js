@@ -61,7 +61,7 @@ const itemReqsController = {
                 category: req.body.category,
                 image: image
             });
-
+            req.session.successMessage = 'Request posted successfully.';
             res.redirect('/item-requests');
         } catch (err) {
             console.error('postItemRequest:', err);
@@ -120,7 +120,7 @@ const itemReqsController = {
                 { _id: req.params.id, requester: user._id },
                 { status: 'closed' }
             );
-
+            req.session.successMessage = 'Request closed successfully.';
             if (req.headers['x-requested-with']==='XMLHttpRequest') { 
                 res.json({ success:true }); 
             } else { 
@@ -193,6 +193,7 @@ const itemReqsController = {
             }
 
             await request.save();
+            req.session.successMessage = 'Request updated successfully.';
             res.redirect('/item-requests/' + req.params.id);
         } catch (err) {
             console.error('updateRequest:', err);
@@ -223,7 +224,7 @@ const itemReqsController = {
                 { _id: requestId },
                 { $push: { comments: { author: user._id, body: body, listingUrl: listingUrl } } }
             );
-
+            req.session.successMessage = 'Comment posted successfully.';
             if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
                 res.json({ success: true });
             } else {

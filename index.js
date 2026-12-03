@@ -64,6 +64,13 @@ database.connect()
             }
         }));
 
+
+        app.use(function (req, res, next) {
+            res.locals.successMessage = req.session.successMessage;
+            delete req.session.successMessage;
+            next();
+        });
+        
         app.use('/', routes);
 
         app.use(function (req, res) {

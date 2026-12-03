@@ -122,6 +122,7 @@ app.get('/lister/:id', checkSession, profileController.getListerProfile);
 app.get('/settings/account', checkSession, settingsController.getAccountSettings);
 app.post('/settings/account/password', checkSession, settingsController.changePassword);
 app.post('/settings/account/verify', checkSession, upload.single('idFile'), settingsController.uploadId);
+app.post('/settings/account/delete', checkSession, settingsController.deleteAccount);
 
 
 

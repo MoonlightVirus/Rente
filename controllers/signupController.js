@@ -33,6 +33,7 @@ const signupController = {
             });
 
             await newUser.save();
+            req.session.successMessage = 'Account created successfully.';
             res.redirect('/login');
         } catch (err) {
             console.error(err);

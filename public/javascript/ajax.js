@@ -264,10 +264,37 @@ $(document).ready(function () {
 
 // End of Lister Profile AJAX
 
-// Item Request Search Query AJAX
+// Account Deletion AJAX
 
+    $(document).on('click', '.delete-account-btn', function () {
+        if (!confirm('Are you sure you want to delete your account? This cannot be undone.')) {
+            return;
+        }
 
+        var $btn = $(this);
+        $btn.prop('disabled', true).text('Deleting...');
 
-// End of Item Request AJAX
+        $.post('/settings/account/delete', function (response) {
+            var fine = true;
+            if (response && response.success === false) {
+                fine = false;
+            }
+
+            if (!fine) {
+                $btn.prop('disabled', false).text('Delete Account');
+                return;
+            }
+
+            $('#successNotif').addClass('show');
+            setTimeout(function () {
+                window.location.href = response.redirect || '/login';
+            }, 1500);
+        })
+        .fail(function () {
+            $btn.prop('disabled', false).text('Delete Account');
+        });
+    });
+
+// End of Account Deletion AJAX
 
 });

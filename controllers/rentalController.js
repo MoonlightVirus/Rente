@@ -21,9 +21,9 @@ const rentalController = {
 
             rental.status = 'approved';
             await rental.save();
-
+            req.session.successMessage = 'Rental approved successfully.';
             await Item.updateOne({ _id: rental.item }, { status: 'Rented' }, { runValidators: true });
-
+            
             res.redirect('/dashboard');
         } catch (err) {
             console.error(err);
@@ -46,6 +46,7 @@ const rentalController = {
 
             rental.status = 'returned';
             await rental.save();
+            req.session.successMessage = 'Rental marked as returned.';
             await Item.updateOne({ _id: rental.item }, { status: 'Returned' }, { runValidators: true });
 
             res.redirect('/dashboard');
@@ -70,7 +71,7 @@ const rentalController = {
 
             rental.status = 'completed';
             await rental.save();
-
+            req.session.successMessage = 'Rental completed successfully.';
             await Item.updateOne({ _id: rental.item }, { status: 'Available' }, { runValidators: true });
 
             res.redirect('/dashboard');
