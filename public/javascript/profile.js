@@ -66,7 +66,9 @@ $(document).ready(function () {
                 return false;
             }
             if (tempMethod === 'Cash') {
-                return true;
+                return paymentList.find(
+                    '[data-payment-method="Cash"]'
+                )
             }
             var tempName = accountName.val().trim();
             var tempNumber = accountNumber.val().trim();
