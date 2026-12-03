@@ -681,7 +681,7 @@ footer li img {
     display: none;
     align-items: center;
     font-size: 14px;
-    width: auto;
+    width: 12em;
     animation: slideIn 0.3s ease-out;
 }
 
