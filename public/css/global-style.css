@@ -669,7 +669,7 @@ footer li img {
 #successNotif {
     position: fixed;
     bottom: 40px;
-    left: 95%;
+    left: 90%;
     transform: translateX(-50%);
     padding: 12px 20px;
     border-radius: 8px;
@@ -681,12 +681,13 @@ footer li img {
     display: none;
     align-items: center;
     font-size: 14px;
-    width: 12em;
+    width: fit-content;
     animation: slideIn 0.3s ease-out;
 }
 
 #successNotif.show {
     display: flex;
+    flex-wrap: nowrap;
 }
 
 #successNotif .icon-success {
