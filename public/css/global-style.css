@@ -668,7 +668,7 @@ footer li img {
 /* Success notification */
 #successNotif {
     position: fixed;
-    top: 20px;
+    top: 40px;
     right: 0;
     transform: translateX(-50%);
     padding: 12px 20px;
