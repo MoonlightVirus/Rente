@@ -38,7 +38,9 @@ $(document).ready(function() {
         }
     });
 
-    function showSuccessMessage(message) {
+});
+
+function showSuccessMessage(message) {
         var $notif = $('#successNotif');
         $notif.find('.successMessage').text(message);
         $notif.addClass('show');
@@ -52,5 +54,3 @@ $(document).ready(function() {
             $('#successNotif').removeClass('show');
         }, 3000);
     }
-
-});

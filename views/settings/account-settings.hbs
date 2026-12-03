@@ -117,6 +117,7 @@
                     {{/if}}
 
                     <form action="/settings/account/verify" method="POST" enctype="multipart/form-data">
+                    <img id="id-preview" class="verified-id-img" alt="ID preview">
                         <div class="input-group">
                             <label class="input-label" for="id-type">ID Type</label>
                             <select class="username-input" id="id-type" name="idType" required>
@@ -160,5 +161,5 @@
 
     {{> footer}}
 
-    </body>
+    </body> 
 </html>

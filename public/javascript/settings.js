@@ -12,6 +12,28 @@ $(document).ready(function() {
             $input.attr('type', 'password');
             $btn.text('Show');
         }
+    });
+
+    $(document).on('change', '#id-file-input', function(event) {
+        var file = event.target.files && event.target.files[0];
+
+        if (!file) {
+            $('#id-preview').hide().attr('src', '');
+            return;
+        }
+
+
+        if (!file.type.startsWith('image/')) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#id-preview').attr('src', e.target.result).show();   
+            };
+
+            reader.readAsDataURL(file);
+        } else {
+            $('#id-preview').hide().attr('src', '');
+        }
 
     });
 

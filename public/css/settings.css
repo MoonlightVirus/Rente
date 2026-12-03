@@ -329,6 +329,13 @@ input:checked + .slider:before {
     font-size: var(--para);
 }
 
+#id-preview {
+    display:none; 
+    object-fit: cover;
+    max-width:200px; 
+    margin-top:8px;
+}
+
 #icon-verified {
     background-position: -784px -294px;
     width: 96px;                 
@@ -464,7 +471,7 @@ input:checked + .slider:before {
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.5);
-    display: none;
+    display: none; 
     justify-content: center;
     align-items: center;
     z-index: 2000;
