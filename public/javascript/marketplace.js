@@ -31,9 +31,12 @@ $(document).ready(function () {
     });
 
   // Changes URL based on individual filter
-    $('#item-filter > select').change(function(){
-      const url= window.location.href;
-      $('#all-item-tiles').load(url + ' #all-item-tiles');
+    $('#item-filter > select').on('change', function() {
+        const val = $(this).val();
+        console.log('Selected value:', val);
+        if (val && val !== '') {
+            window.location.href = val;
+        }
     });
 
     var searchTimer = null;
