@@ -572,14 +572,18 @@ footer li img {
 
 
 /* Search dropdown */
+.headerSearch {
+    position: relative;
+}
+
 #searchResultContainer {
     position: absolute;
-    top: calc(100% + 8px);
-    left: 20%;
+    top: 100%;
+    left: 0;
     right: 0;
-    width: 780px;
+    width: 320px;
     max-width: 100%;
-    background: var(--bg);
+    background: #ffffff;
     border: 1px solid #dddddd;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
