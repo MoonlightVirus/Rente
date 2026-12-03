@@ -83,8 +83,20 @@ function coverImage(value) {
     return value || `/assets/images/items/notfound.png`;
 }
 
+// The lifecycle never persists `overdue`; derive it from the due date so the
+// dashboard stops showing a stale APPROVED badge on a rental that is late.
+function isRentalOverdue(rental) {
+    return [`approved`, `active`].includes(rental.status)
+        && rental.dueDate
+        && new Date(rental.dueDate).getTime() < Date.now();
+}
+
 // Table badge colors come from .status.rented / .status.overdue.
-function statusMeta(status) {
+function statusMeta(status, rental) {
+    if (isRentalOverdue(rental)) {
+        return { label: `OVERDUE`, className: `overdue`, badge: `OVERDUE` };
+    }
+
     switch (status) {
         case `overdue`:
             return { label: `OVERDUE`, className: `overdue`, badge: `OVERDUE` };
@@ -110,7 +122,8 @@ function buildEarnings(rentals) {
         const month = new Date(now.getFullYear(), now.getMonth() - offset, 1);
         const total = earning
             .filter((rental) => {
-                const when = new Date(rental.endDate || rental.createdAt);
+                // Payment is charged at creation, so bucket by the payment date.
+                const when = new Date(rental.createdAt || rental.endDate);
                 return when.getFullYear() === month.getFullYear()
                     && when.getMonth() === month.getMonth();
             })
@@ -122,7 +135,7 @@ function buildEarnings(rentals) {
 
     const monthly = { labels: [`WK 1`, `WK 2`, `WK 3`, `WK 4`], values: [0, 0, 0, 0] };
     earning.forEach((rental) => {
-        const when = new Date(rental.endDate || rental.createdAt);
+        const when = new Date(rental.createdAt || rental.endDate);
         if (when.getFullYear() !== now.getFullYear() || when.getMonth() !== now.getMonth()) return;
 
         const week = Math.min(3, Math.floor((when.getDate() - 1) / 7));
@@ -138,7 +151,7 @@ function buildMostRented(items, rentals, onlyThisMonth) {
     let pool;
     if (onlyThisMonth) {
         pool = rentals.filter((rental) => {
-            const when = new Date(rental.startDate || rental.createdAt);
+            const when = new Date(rental.createdAt || rental.startDate);
             return when.getFullYear() === now.getFullYear()
                 && when.getMonth() === now.getMonth();
         });
@@ -178,14 +191,14 @@ const dashboardController = {
                     .lean()
             ]);
 
-            const outRentals = rentals.filter((rental) => OUT_STATUSES.includes(rental.status));
-            const tableRentals = rentals.filter((rental) => TABLE_STATUSES.includes(rental.status));
+            const outRentals = rentals.filter((rental) => rental.item && OUT_STATUSES.includes(rental.status));
+            const tableRentals = rentals.filter((rental) => rental.item && TABLE_STATUSES.includes(rental.status));
             const totalProfit = rentals
                 .filter((rental) => EARNING_STATUSES.includes(rental.status))
                 .reduce((sum, rental) => sum + rental.rentalFee, 0);
 
             const tableRows = tableRentals.map((rental) => {
-            const meta = statusMeta(rental.status);
+            const meta = statusMeta(rental.status, rental);
 
             let itemTitle;
             let idSource;
@@ -260,9 +273,9 @@ const dashboardController = {
             ]);
 
             const currentRented = rentals
-                .filter((rental) => OUT_STATUSES.includes(rental.status))
+                .filter((rental) => rental.item && OUT_STATUSES.includes(rental.status))
                 .map((rental) => {
-                    const meta = statusMeta(rental.status);
+                    const meta = statusMeta(rental.status, rental);
 
                     let image;
                     let title;
@@ -296,7 +309,7 @@ const dashboardController = {
             const spendThisMonth = rentals
                 .filter((rental) => EARNING_STATUSES.includes(rental.status))
                 .filter((rental) => {
-                    const when = new Date(rental.startDate);
+                    const when = new Date(rental.createdAt || rental.startDate);
                     return when.getFullYear() === now.getFullYear() && when.getMonth() === now.getMonth();
                 })
                 .reduce((sum, rental) => sum + rental.rentalFee, 0);
@@ -373,6 +386,7 @@ function buildAccountability(user, rentals) {
     const lateRentals = rentals.filter((rental) =>
         rental.status === `not_returned`
         || rental.returnedOnTime === false
+        || isRentalOverdue(rental)
         || (rental.status === `overdue` && rental.dueDate && new Date(rental.dueDate) < new Date())
     );
     const damageRentals = rentals.filter((rental) =>
