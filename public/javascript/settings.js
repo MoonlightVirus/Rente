@@ -23,7 +23,7 @@ $(document).ready(function() {
         }
 
 
-        if (!file.type.startsWith('image/')) {
+        if (file.type.startsWith('image/')) {
             var reader = new FileReader();
 
             reader.onload = function (e) {
