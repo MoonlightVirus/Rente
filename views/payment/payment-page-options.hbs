@@ -45,15 +45,30 @@
                     0
                 </span>
             </h2>      
-
             <h2>
-                Date Range:
-                <span id="date-range" class="priority">
-                    Min: {{startDate}} - Max: {{returnDate}}
+                Minimum Rental Period:
+                <span class="priority">
+                    {{item.minDays}} day/s, the minimum rental period is 
+                    <span id="minDate"> </span>
+                </span>
+            </h2> 
+            <h2>
+                Maximum Rental Period:
+                <span class="priority">
+                    {{item.maxDays}} day/s, return this item on or before
+                    <span id="maxDate"> </span>
                 </span>
             </h2>      
             <h3></h3>      
 
+        </div>
+
+        <div id="estimate-footer">
+            <h2>Price Breakdown</h2>
+            <p>Rental Fee: Php <span id="rental-rate">0</span> per day × <span id="selected-days-breakdown">0</span>= Php <span id="rental-fee"></span></p>
+            <p>Deposite Fee: Php <span id="deposit-fee">0</span></p>
+            <p>Total: Php <span id="estimated-fee"></span></p>
+        
         </div>
     </div>
     <form id="payment-options-form" action="/payment/options/{{itemId}}" method="POST">
