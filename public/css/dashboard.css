@@ -261,6 +261,7 @@ th {
 td {
     padding: 14px 16px;
     border-top: 1px solid var(--stroke);
+    font-size: var(--capts);
 }
 
 th, td {
