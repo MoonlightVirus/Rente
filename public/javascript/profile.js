@@ -27,7 +27,7 @@ $(document).ready(function () {
         $(this).closest('.rate-modal').hide();
     });
 
-    $(document).on('change', '#upload-pfp-input', function(event) {
+    $(document).on('change', '#upload-pfp-input', function (event) {
         var file = event.target.files && event.target.files[0];
 
         if (!file || !file.type.startsWith('image/')) {
@@ -45,4 +45,131 @@ $(document).ready(function () {
 
     });
 
+    /* Wax Payment Part
+    
+     */
+    var paymentList = $('#payment-account-list'); // get the loaded list
+    var paymentForm = $('.edit-profile-form'); //get the whole form
+
+    if (paymentList.length && paymentForm.length) { //truthy
+        var paymentMethod = $('#payment-method');
+        var accountName = $('#payment-account-name');
+        var accountNumber = $('#payment-account-number');
+
+        var addButton = $('#payment-account-add-btn');
+        var postFields = $('#target-payment-options-appended');
+
+        function isPaymentAccountValid() {
+            var tempMethod = paymentMethod.val().trim();
+
+            if (!tempMethod) {
+                return false;
+            }
+            if (tempMethod === 'Cash') {
+                return paymentList.find(
+                    '[data-payment-method="Cash"]'
+                )
+            }
+            var tempName = accountName.val().trim();
+            var tempNumber = accountNumber.val().trim();
+
+            return tempName.length > 0 && tempNumber.length >= 4 && tempNumber.length <= 24;
+        }
+
+        function updateAddButton() {
+            var reachedLimit = paymentList.find('.payment-account-card').length >= 10
+            addButton.prop('disabled', !isPaymentAccountValid() || reachedLimit);
+
+        }
+
+        function updateCashFields() {
+            var isCash = paymentMethod.val() === 'Cash'
+
+            if (isCash) {
+                accountName.val('');
+                accountNumber.val('');
+            }
+            accountName.prop('disabled', isCash);
+            accountNumber.prop('disabled', isCash);
+            updateAddButton();
+        }
+
+        function createPaymentCard(method, name, number) {
+            var tempPaymentOptionsCard = $('<article>').addClass('payment-account-card').attr({
+                'data-payment-method': method,
+                'data-account-name': name,
+                'data-account-number': number
+            })
+            var tempDetailGroup = $('<div>').append(
+                $('<h4>').text(method)
+            )
+            if (name)
+                tempDetailGroup.append($('<p>').text(name));
+            if (number)
+                tempDetailGroup.append($('<p>').text(number));
+
+            var removeButton = $('<button>').addClass('payment-account-remove-btn').attr('type', 'button').text('Remove');
+
+            return tempPaymentOptionsCard.append(tempDetailGroup, removeButton);
+        }
+        function addPaymentCard() {
+            if (addButton.prop('disabled'))
+                return;
+
+            var method = paymentMethod.val().trim();
+            var name = accountName.val().trim();
+            var number = accountNumber.val().trim();
+
+            paymentList.append(createPaymentCard(method, name, number));
+
+            paymentMethod.val('');
+            accountName.val('');
+            accountNumber.val('');
+            updateCashFields();
+        }
+        function removePaymentCard(button) {
+            button.closest('.payment-account-card').remove();
+            updateAddButton();
+        }
+
+        function serializePaymentAccounts() {
+            postFields.empty();
+
+            paymentList.find('.payment-account-card').each(function (index) {
+                var currentCard = $(this);
+
+                var values = {
+                    paymentMethod: currentCard.attr('data-payment-method'),
+                    accountName: currentCard.attr('data-account-name'),
+                    accountNumber: currentCard.attr('data-account-number')
+
+                };
+                $.each(values, function (fieldName, value) {
+                    if (!value)
+                        return;
+
+                    $('<input>').attr({
+                        type: 'hidden',
+                        name: 'paymentAccountDetails[' + index + '][' + fieldName + ']'
+                    }).val(value).appendTo(postFields);
+                });
+            });
+        }
+
+        paymentMethod.on('change', updateCashFields);
+        accountName.add(accountNumber).on('input', updateAddButton);
+        addButton.on('click', addPaymentCard);
+
+        paymentList.on('click', '.payment-account-remove-btn', function () {
+            removePaymentCard($(this));
+        });
+
+        paymentForm.on('submit', serializePaymentAccounts);
+
+        updateCashFields();
+    }
+
+    /* Wax Payment Part
+    
+    */
 });
