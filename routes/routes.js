@@ -53,10 +53,12 @@ app.get('/signup', signupController.getSignUp);
 // ====================== AUTHENTICATION ROUTES ====================== //
 app.post('/signup', validation.signupValidation(), signupController.registerUser);
 
-app.post('/login', loginController.postLogin);
+app.post('/login', validation.loginValidation(), loginController.postLogin);
 app.get('/logout', logoutController.getLogout);
 app.get('/getCheckUsername', signupController.getCheckUsername);
 app.get('/getCheckEmail', signupController.getCheckEmail);
+app.get('/getCheckEmail_Login', loginController.getCheckEmail_Login);
+
 
 
 // ====================== DASHBOARD ROUTES ====================== //
