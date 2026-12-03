@@ -14,8 +14,8 @@ $(document).ready(function() {
         }
     });
 
-    $(document).on('change', '#id-file-input', function(event) {
-        var file = event.target.files && event.target.files[0];
+    $('#id-file-input').on('change', function () {
+        var file = this.files && this.files[0];
 
         if (!file) {
             $('#id-preview').hide().attr('src', '');
