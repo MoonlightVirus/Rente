@@ -78,6 +78,9 @@ const marketplaceController = {
                 if (avgRatingByItem.get(String(item._id))) {
                     avgRatingValue = avgRatingByItem.get(String(item._id));
                 }
+                if (!avgRatingValue && avgRatingValue !== 0) {
+                    avgRatingValue = 0;
+                }
                 let reviewCountValue = 0;
                 if (reviewCountByItem.get(String(item._id))) {
                     reviewCountValue = reviewCountByItem.get(String(item._id));
@@ -107,8 +110,12 @@ const marketplaceController = {
 
             if (req.query.rating) {
                 const ratingMin = parseInt(req.query.rating, 10);
+                console.log('Rating filter:', ratingMin);
                 if (!isNaN(ratingMin) && ratingMin > 0) {
-                    mappedListings = mappedListings.filter((item) => item.avgRating >= ratingMin);
+                    mappedListings = mappedListings.filter((item) => {
+                        console.log('Item:', item.title, 'avgRating:', item.avgRating);
+                        return item.avgRating >= ratingMin;
+                    });
                 }
             }
 
