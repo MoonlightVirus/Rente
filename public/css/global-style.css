@@ -575,9 +575,9 @@ footer li img {
 #searchResultContainer {
     position: absolute;
     top: calc(100% + 8px);
-    left: 50%;
+    left: 20%;
     right: 0;
-    width: 320px;
+    width: 780px;
     max-width: 100%;
     background: var(--bg);
     border: 1px solid #dddddd;
