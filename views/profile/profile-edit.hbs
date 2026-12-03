@@ -195,7 +195,44 @@
                             <div class="iconOrange" id="icon-edit"></div>
                         </div>
                     </div>
+                    <h3 class="section-title">Payment Accounts</h3>
+                    <div class="payment-accounts-container" id="payment-account-list">
+                        {{#each user.paymentAccountDetails}}
+                            <article class="payment-account-card"
+                            data-payment-method="{{this.paymentMethod}}"
+                            data-account-name="{{this.accountName}}"
+                            data-account-number="{{this.accountNumber}}">
+                                <div>
+                                    <h4>{{this.paymentMethod}}</h4>
+                                    <p>{{this.accountName}}</p>
+                                    <p>{{this.accountNumber}}</p>
+                                </div>
+                                <button class="payment-account-remove-btn" type="button">Remove</button>
+                            </article>
+                        {{/each}}
+                    </div>
 
+                    <div class="payment-account-add-fields">
+                        <select id="payment-method">
+                            <option value="" selected>Select a payment method</option>
+                            <option value="Cash">Cash on Rent</option>
+                            <option value="Alibaba">Alibaba</option>
+                            <option value="GCash">GCash</option>
+                            <option value="PayMaya">PayMaya</option>
+                            <option value="BPI">BPI</option>
+                            <option value="BDO">BDO</option>
+                            <option value="Metrobank">Metrobank</option>
+                        </select>
+
+                        <input id="payment-account-name" type="text" placeholder="{{user.firstName}} {{user.lastName}}">
+
+                        <input id="payment-account-number" type="text" placeholder="xxxx xxxx xxxx" minlength="4" maxlength="24">
+
+                        <button id="payment-account-add-btn" type="button" disabled>Add payment option</button>
+                    </div>
+
+                    <input type="hidden" name="isPaymentOptionSubmitted" value="true">
+                    <div id="target-payment-options-appended" hidden></div>
                     <div class="form-actions">
                         <button class="cancel-btn" type="button">Cancel</button>
                         <button class="save-btn" type="submit">Save Changes</button>

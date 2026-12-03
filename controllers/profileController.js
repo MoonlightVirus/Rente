@@ -430,7 +430,7 @@ const profileController = {
     },
     addPaymentAccount: async function (req, res) {
         try {
-            const allowedMethods = ['Alibaba', 'GCash', 'PayMaya', 'BPI', 'BDO', 'Metrobank'];
+            const allowedMethods = ['Cash','Alibaba', 'GCash', 'PayMaya', 'BPI', 'BDO', 'Metrobank'];
             const user = await User.findById(req.userId);
 
             if (!user) {
