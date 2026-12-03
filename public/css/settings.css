@@ -123,6 +123,7 @@ body {
     padding: 0.5em 0.8em;
     cursor: pointer;
     border-radius: 0.6em;
+    text-decoration: none;
 }
 
 .sidebar-logout-btn:hover {
