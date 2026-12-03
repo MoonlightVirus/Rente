@@ -41,7 +41,7 @@ $(document).ready(function() {
     if ($('#successNotif').hasClass('show')) {
         setTimeout(function () {
             $('#successNotif').removeClass('show');
-        }, 3000);
+        }, 5000);
     }
 
 });

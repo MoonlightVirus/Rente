@@ -681,14 +681,13 @@ footer li img {
     display: none;
     align-items: center;
     font-size: 14px;
-    width: auto;
-    max-width: 250px;
     animation: slideIn 0.3s ease-out;
 }
 
 #successNotif.show {
     display: flex;
-    flex-wrap: nowrap;
+    width: auto;
+    max-width: 250px;
 }
 
 #successNotif .icon-success {
