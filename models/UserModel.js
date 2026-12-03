@@ -21,7 +21,8 @@ const verificationSchema = new mongoose.Schema({
 const paymentAccountDetailsSchema = new mongoose.Schema({
     paymentMethod : {
         type: String,
-        enum: ['Alibaba', 'GCash', 'PayMaya', 'BPI', 'BDO', 'Metrobank']
+        enum: ['Cash','Alibaba', 'GCash', 'PayMaya', 'BPI', 'BDO', 'Metrobank'],
+        default: 'Cash'
     },
     accountName : String,
     accountNumber : {

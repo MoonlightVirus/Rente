@@ -77,8 +77,7 @@ $(document).ready(function () {
         else {
 
             if(field.is($('#password')))
-                $('#passwordError').text(`Passwords should contain at least 8
-                    characters.`);
+                $('#passwordError').text(`Password should contain at least 8 characters.`);
         }
         return validPassword;
     }
