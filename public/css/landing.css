@@ -166,3 +166,7 @@ a, p {
 .toggle-password-btn:hover {
     color: var(--text);
 }
+
+.signupError{
+    color: var(--primary);
+}
