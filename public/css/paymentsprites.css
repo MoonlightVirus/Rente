@@ -1,0 +1,41 @@
+.paymentsprite {
+  background-image: url('paymentspritesheet.png');
+  background-repeat: no-repeat;
+  display: inline-block;
+}
+
+.paymentsprite.alibaba {
+  width: 560px;
+  height: 560px;
+  background-position: -0px -0px;
+}
+
+.paymentsprite.gcash {
+  width: 560px;
+  height: 560px;
+  background-position: -560px -0px;
+}
+
+.paymentsprite.paymaya {
+  width: 560px;
+  height: 560px;
+  background-position: -1120px -0px;
+}
+
+.paymentsprite.bpi {
+  width: 560px;
+  height: 560px;
+  background-position: -0px -560px;
+}
+
+.paymentsprite.bdo {
+  width: 560px;
+  height: 560px;
+  background-position: -560px -560px;
+}
+
+.paymentsprite.metrobank {
+  width: 560px;
+  height: 560px;
+  background-position: -1120px -560px;
+}
