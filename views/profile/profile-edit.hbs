@@ -214,7 +214,7 @@
                     </div>
 
                     <div class="payment-account-add-fields">
-                        <select id="payment-method">
+                        <select class="username-input payment-method-select" id="payment-method">
                             <option value="" selected>Select a payment method</option>
 
                             <option value="Alibaba" id="Alibaba">Alibaba</option>
@@ -225,9 +225,9 @@
                             <option value="Metrobank" id="Metrobank">Metrobank</option>
                         </select>
 
-                        <input id="payment-account-name" type="text" placeholder="{{user.firstName}} {{user.lastName}}">
+                        <input class="username-input" id="payment-account-name" type="text" placeholder="{{user.firstName}} {{user.lastName}}">
 
-                        <input id="payment-account-number" type="text" placeholder="xxxx xxxx xxxx" minlength="4" maxlength="24">
+                        <input class="username-input" id="payment-account-number" type="text" placeholder="xxxx xxxx xxxx" minlength="4" maxlength="24">
 
                         <button id="payment-account-add-btn" type="button" disabled>Add payment option</button>
                     </div>
