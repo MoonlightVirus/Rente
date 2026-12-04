@@ -125,6 +125,7 @@ $(document).ready(function () {
 
         try {
             await navigator.clipboard.writeText(String(accountNumber));
+            showSuccessMessage('Account number copied!');
             $(this).attr('title', 'Account number copied!');
         } catch (error) {
             console.error('Could not copy account number:', error);
