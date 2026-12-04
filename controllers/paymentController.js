@@ -247,6 +247,7 @@ const paymentController = {
                 itemId,
                 plan: checkout.plan,
                 lister: item.owner,
+                renter,
                 listerAccounts,
                 isListerVerified: Boolean(
                     item.owner &&
