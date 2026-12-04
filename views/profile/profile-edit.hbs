@@ -6,6 +6,7 @@
         <title>RENTE | Profile</title>
         <link rel="icon" type="image/png" href="../../../assets/images/icons/RENTE-ICON.png">
         <link rel="stylesheet" type="text/css" href="../../css/global-style.css">
+        <link rel="stylesheet" type="text/css" href="../../css/paymentsprites.css">
         <link rel="stylesheet" type="text/css" href="../../css/profile.css">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script src="../../javascript/global-javascript.js"></script>
@@ -215,13 +216,13 @@
                     <div class="payment-account-add-fields">
                         <select id="payment-method">
                             <option value="" selected>Select a payment method</option>
-                            
-                            <option value="Alibaba">Alibaba</option>
-                            <option value="GCash">GCash</option>
-                            <option value="PayMaya">PayMaya</option>
-                            <option value="BPI">BPI</option>
-                            <option value="BDO">BDO</option>
-                            <option value="Metrobank">Metrobank</option>
+
+                            <option value="Alibaba" id="Alibaba">Alibaba</option>
+                            <option value="GCash" id="GCash">GCash</option>
+                            <option value="PayMaya" id="PayMaya">PayMaya</option>
+                            <option value="BPI" id="BPI">BPI</option>
+                            <option value="BDO" id="BDO">BDO</option>
+                            <option value="Metrobank" id="Metrobank">Metrobank</option>
                         </select>
 
                         <input id="payment-account-name" type="text" placeholder="{{user.firstName}} {{user.lastName}}">

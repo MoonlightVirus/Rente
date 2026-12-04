@@ -48,9 +48,44 @@ $(document).ready(function () {
     /* Wax Payment Part
     
      */
+
+
+
+
     var paymentList = $('#payment-account-list'); // get the loaded list
     var paymentForm = $('.edit-profile-form'); //get the whole form
 
+    //helper classes for payment loading sprites
+    var paymentSpriteClasses = {
+    Alibaba: 'alibaba',
+    GCash: 'gcash',
+    PayMaya: 'paymaya',
+    BPI: 'bpi',
+    BDO: 'bdo',
+    Metrobank: 'metrobank'
+    };
+
+    function addPaymentSprite(card) {
+        var paymentCard = $(card);
+        var spriteClass = paymentSpriteClasses[
+            paymentCard.attr('data-payment-method')
+        ];
+
+        if (!spriteClass) {
+            return;
+        }
+
+        $('<span>')
+            .addClass('paymentsprite payment-account-icon ' + spriteClass)
+            .attr('aria-hidden', 'true')
+            .prependTo(paymentCard);
+    }
+
+    paymentList.find('.payment-account-card').each(function () {
+        addPaymentSprite(this);
+    });
+
+    //helper classes
     if (paymentList.length && paymentForm.length) { //truthy
         var paymentMethod = $('#payment-method');
         var accountName = $('#payment-account-name');
@@ -89,7 +124,7 @@ $(document).ready(function () {
                 tempDetailGroup.append($('<p>').text(number));
 
             var removeButton = $('<button>').addClass('payment-account-remove-btn').attr('type', 'button').text('Remove');
-
+            addPaymentSprite(tempPaymentOptionsCard);
             return tempPaymentOptionsCard.append(tempDetailGroup, removeButton);
         }
         function addPaymentCard() {

@@ -1,5 +1,5 @@
 .paymentsprite {
-  background-image: url('paymentspritesheet.png');
+  background-image: url('../assets/images/icons/paymentspritesheet.png');
   background-repeat: no-repeat;
   display: inline-block;
 }
