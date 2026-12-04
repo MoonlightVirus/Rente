@@ -516,7 +516,16 @@ h3{
     border-radius: var(--radius);
     box-shadow: var(--shadow);
 }
+.try-before-buy-unavailable {
+    background-color: #f1f1f1;
+    border-color: #d0d0d0;
+    box-shadow: none;
+    color: #777;
+}
 
+.try-before-buy-unavailable input {
+    cursor: not-allowed;
+}
 .try-before-buy-card > label {
     display: flex;
     flex-direction: column;
@@ -541,5 +550,46 @@ h3{
     .payment-date-grid,
     .payment-summary-row {
         flex-direction: column;
+    }
+}
+
+
+.try-before-buy-card:not(.try-before-buy-unavailable):hover,
+.try-before-buy-card:not(.try-before-buy-unavailable):has(#try-before-buy:checked) {
+    background: linear-gradient(
+        120deg,
+        #ff4b4b,
+        #ffae42,
+        #ffdf5d,
+        #52d273,
+        #47b6e5,
+        #8673ec,
+        #e66ad1,
+        #ff4b4b
+    );
+    background-size: 300% 300%;
+    animation: tbb-rainbow 5s ease infinite;
+    border-color: transparent;
+    color: #fff;
+}
+
+.try-before-buy-card:not(.try-before-buy-unavailable):hover h2,
+.try-before-buy-card:not(.try-before-buy-unavailable):hover h3,
+.try-before-buy-card:not(.try-before-buy-unavailable):hover span,
+.try-before-buy-card:not(.try-before-buy-unavailable):has(#try-before-buy:checked) h2,
+.try-before-buy-card:not(.try-before-buy-unavailable):has(#try-before-buy:checked) h3,
+.try-before-buy-card:not(.try-before-buy-unavailable):has(#try-before-buy:checked) span {
+    color: #fff;
+}
+
+@keyframes tbb-rainbow {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .try-before-buy-card:not(.try-before-buy-unavailable):hover,
+    .try-before-buy-card:not(.try-before-buy-unavailable):has(#try-before-buy:checked) {
+        animation: none;
     }
 }

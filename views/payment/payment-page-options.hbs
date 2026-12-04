@@ -92,7 +92,7 @@
         </div>
     </div>
 
-        <div class="full-wrapper try-before-buy-card">
+        <div class="full-wrapper try-before-buy-card{{#unless isTryBeforeBuyAvailable}} try-before-buy-unavailable{{/unless}}">
             <label for="try-before-buy">
 
                 {{#if isTryBeforeBuyAvailable}}
