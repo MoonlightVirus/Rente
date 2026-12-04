@@ -615,7 +615,13 @@ h3{
 .try-before-buy-card:not(.try-before-buy-unavailable):has(#try-before-buy:checked)::after {
     opacity: 1;
 }
-
+.try-before-buy-card:has(#try-before-buy:checked),
+.try-before-buy-card:has(#try-before-buy:checked) h2,
+.try-before-buy-card:has(#try-before-buy:checked) h3,
+.try-before-buy-card:has(#try-before-buy:checked) span {
+    color: #fff;
+    transition: color 0.35s ease;
+}
 @keyframes tbb-rainbow {
     from { background-position: 0% 50%; }
     to { background-position: 100% 50%; }
