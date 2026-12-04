@@ -60,7 +60,18 @@
                         <div class="card-basic lister-payment-card lister-payment-empty">
                             <p>The lister has not listed any payment accounts yet. Coordinate via external chatting platforms.</p>
                         </div>
+
                     {{/if}}
+
+                        <p class="withsomecolor subtitle">
+                            {{#if lister.phoneNumber}}
+                            Lister contact:
+                            
+                                <a class="white-alert" href="tel:{{lister.phoneNumber}}">{{lister.phoneNumber}}</a>
+                            {{else}}
+                                Not provided
+                            {{/if}}
+                        </p>
                 </div>
             </div>
         </div>

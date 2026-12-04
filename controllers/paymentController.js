@@ -245,7 +245,7 @@ const paymentController = {
             const end = new Date(`${checkout.returnDate}T00:00:00`);
             const rentalDays = Math.ceil((end - start) / 86400000) + 1;
             const renter= await User.findById(req.userId).lean();
-
+                
             res.render('payment/payment-page-payment', {
                 item,
                 itemId,
