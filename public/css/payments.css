@@ -466,13 +466,29 @@ h3{
 }
 
 .payment-date-grid {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 100px minmax(0, 1fr);
+    align-items:end;
     gap: 1rem;
         width: 100%;
     max-width: 860px;
     margin: 1.5rem auto;
 }
+.payment-date-duration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding-bottom: 0.75rem;
+    text-align: center;
+    white-space: nowrap;
+}
 
+.payment-date-duration-line {
+    width: 100%;
+    height: 1px;
+    background: #aaa;
+}
 .payment-date-field {
     flex: 1;
     min-width: 0;
@@ -586,7 +602,9 @@ h3{
 }
 
 @media (max-width: 700px) {
-    .payment-date-grid,
+    .payment-date-grid{
+        grid-template-columns: 1fr;
+    }
     .payment-summary-row {
         flex-direction: column;
     }
