@@ -9,6 +9,7 @@
         <link rel="stylesheet" type="text/css" href="../../css/paymentsprites.css">
         <link rel="stylesheet" type="text/css" href="../../css/profile.css">
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="/javascript/validator.min.js" type="text/javascript"></script>
         <script src="../../javascript/global-javascript.js"></script>
         <script src="../../javascript/profile.js"></script>
     </head>
@@ -132,24 +133,27 @@
                             <div class="input-group">
                                 <label class="input-label" for="username-input">Username</label>
                                 <div class="input-wrapper">
-                                    <input class="username-input" id="username-input" name="username" type="text" value="{{#if user}}{{user.username}}{{else}}juanitos{{/if}}">
+                                    <input class="username-input" id="username-input" name="username" type="text" value="{{#if formValues}}{{formValues.username}}{{else}}{{#if user}}{{user.username}}{{else}}juanitos{{/if}}{{/if}}" required>
                                     <div class="iconOrange" id="icon-edit"></div>
                                 </div>
+                                <p class="field-error-msg" id="usernameError">{{usernameError}}</p>
                             </div>
 
                             <div class="input-group">
                                 <label class="input-label" for="display-input">Display Name</label>
                                 <div class="input-wrapper">
-                                    <input class="username-input" id="display-input" name="display" type="text" value="{{#if user}}{{user.displayName}}{{else}}Juan De La Cruz{{/if}}">
+                                    <input class="username-input" id="display-input" name="display" type="text" value="{{#if formValues}}{{formValues.display}}{{else}}{{#if user}}{{user.displayName}}{{else}}Juan De La Cruz{{/if}}{{/if}}" required>
                                     <div class="iconOrange" id="icon-edit"></div>
                                 </div>
+                                <p class="field-error-msg" id="displayError">{{displayError}}</p>
                             </div>
                         </div>
                     </div>
 
                     <div class="input-group">
                         <label class="input-label" for="about-input">About Me</label>
-                        <textarea class="about-input" id="about-input" name="about">{{#if user}}{{user.bio}}{{/if}}</textarea>
+                        <textarea class="about-input" id="about-input" name="about" required>{{#if formValues}}{{formValues.about}}{{else}}{{#if user}}{{user.bio}}{{/if}}{{/if}}</textarea>
+                        <p class="field-error-msg" id="aboutError">{{aboutError}}</p>
                     </div>
 
                     <div class="location-container">
@@ -184,9 +188,10 @@
                     <div class="input-group">
                         <label class="input-label" for="email-input">Email</label>
                         <div class="input-wrapper">
-                            <input class="username-input" id="email-input" name="email" type="email" value="{{#if user}}{{user.email}}{{/if}}">
+                            <input class="username-input" id="email-input" name="email" type="email" value="{{#if formValues}}{{formValues.email}}{{else}}{{#if user}}{{user.email}}{{/if}}{{/if}}" required>
                             <div class="iconOrange" id="icon-edit"></div>
                         </div>
+                        <p class="field-error-msg" id="emailError">{{emailError}}</p>
                     </div>
 
                     <div class="input-group">
@@ -236,7 +241,7 @@
                     <div id="target-payment-options-appended" hidden></div>
                     <div class="form-actions">
                         <button class="cancel-btn" type="button">Cancel</button>
-                        <button class="save-btn" type="submit">Save Changes</button>
+                        <button class="save-btn" id="profile-save-btn" type="submit" disabled>Save Changes</button>
                     </div>
 
                 </div>

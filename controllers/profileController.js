@@ -6,6 +6,7 @@ const { imageDataUri, getUser, drawStars } = require('./profileHelpers.js');
 const { coverImage } = require('./viewHelpers.js');
 const { escapeRegExp } = require('./marketplaceHelpers.js');
 const { recalculateListerScore } = require('./ratingHelpers.js');
+const { validationResult } = require('express-validator');
 
 const profileController = {
 
@@ -35,6 +36,26 @@ const profileController = {
     updateProfile: async function (req, res) {
         try {
             const user = await User.findById(req.userId);
+            const errors = validationResult(req);
+
+            if (!errors.isEmpty()) {
+                const profileDetails = {
+                    user: user,
+                    renterStars: drawStars(user.renterScore),
+                    listerStars: drawStars(user.listerScore),
+                    formValues: {
+                        username: req.body.username,
+                        display: req.body.display,
+                        email: req.body.email,
+                        about: req.body.about
+                    }
+                };
+                const errorList = errors.array();
+                for (let i = 0; i < errorList.length; i++) {
+                    profileDetails[errorList[i].path + 'Error'] = errorList[i].msg;
+                }
+                return res.status(400).render('profile/profile-edit', profileDetails);
+            }
 
             if (req.file) {
                 user.profilePic = imageDataUri(req.file);

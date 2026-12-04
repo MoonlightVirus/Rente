@@ -73,12 +73,18 @@ const signupController = {
     getCheckUsername: async function (req, res) {
         try {
             var username = req.query.username;
+            const normalizedUsername = String(username || '').trim().toLowerCase();
+            const filter = { username: normalizedUsername };
 
-            const result = await User.findOne({ username: username }).lean();
+            if (req.session && req.session.userId) {
+                filter._id = { $ne: req.session.userId };
+            }
 
-            username = null;
+            const result = await User.findOne(filter).lean();
             if (result) {
-                username = result.username;
+                username = String(username || '').trim();
+            } else {
+                username = null;
             }
 
             res.json({ username: username });
@@ -90,11 +96,18 @@ const signupController = {
     getCheckEmail: async function (req, res) {
         try {
             var email = req.query.email;
-            const result = await User.findOne({ email: email }).lean();
+            const normalizedEmail = String(email || '').trim().toLowerCase();
+            const filter = { email: normalizedEmail };
 
-            email = null;
+            if (req.session && req.session.userId) {
+                filter._id = { $ne: req.session.userId };
+            }
+
+            const result = await User.findOne(filter).lean();
             if (result) {
-                email = result.email;
+                email = String(email || '').trim();
+            } else {
+                email = null;
             }
 
             res.json({ email: email });

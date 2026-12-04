@@ -1,5 +1,6 @@
 
 const { check } = require('express-validator');
+const User = require('../models/UserModel.js');
 
 const validation = {
 
@@ -46,6 +47,49 @@ const validation = {
 
             check('newPassword', 'New password should contain atleast 8 characters.').isLength({min: 8})
 
+        ];
+        return validation;
+
+    },
+
+    editProfileValidation: function () {
+        var validation = [
+            check('username', 'Username should not be empty.')
+                .trim()
+                .notEmpty()
+                .bail()
+                .custom(async function (username, context) {
+                    const existingUser = await User.findOne({
+                        username: username.toLowerCase(),
+                        _id: { $ne: context.req.userId }
+                    }).select('_id').lean();
+
+                    if (existingUser) {
+                        throw new Error('Username already taken.');
+                    }
+                    return true;
+                }),
+            check('email', 'Email should not be empty.')
+                .trim()
+                .notEmpty()
+                .bail()
+                .custom(async function (email, context) {
+                    const existingUser = await User.findOne({
+                        email: email.toLowerCase(),
+                        _id: { $ne: context.req.userId }
+                    }).select('_id').lean();
+
+                    if (existingUser) {
+                        throw new Error('Email already registered.');
+                    }
+                    return true;
+                }),
+            check('display', 'Display name should not be empty.')
+                .trim()
+                .notEmpty(),
+            check('about', 'Bio should not be empty.')
+                .trim()
+                .notEmpty()
         ];
         return validation;
     }

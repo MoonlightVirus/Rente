@@ -188,4 +188,139 @@ $(document).ready(function () {
     /* Wax Payment Part
     
     */
+
+    var profileForm = $('.edit-profile-form');
+    if (!profileForm.length) {
+        return;
+    }
+
+    function isFilled() {
+        var username = validator.trim($('#username-input').val());
+        var email = validator.trim($('#email-input').val());
+        var displayName = validator.trim($('#display-input').val());
+        var bio = validator.trim($('#about-input').val());
+
+        var usernameEmpty = validator.isEmpty(username);
+        var emailEmpty = validator.isEmpty(email);
+        var displayNameEmpty = validator.isEmpty(displayName);
+        var bioEmpty = validator.isEmpty(bio);
+
+        return !usernameEmpty && !emailEmpty && !displayNameEmpty && !bioEmpty;
+    }
+
+    function isValidUsername(field, callback) {
+        var username = validator.trim($('#username-input').val());
+
+        if (validator.isEmpty(username)) {
+            return callback(false);
+        }
+
+        $.get('/getCheckUsername', { username: username }, function (result) {
+            if (username !== validator.trim($('#username-input').val())) {
+                return;
+            }
+
+            if (result.username !== username) {
+                if (field.is($('#username-input'))) {
+                    $('#usernameError').text('');
+                }
+                return callback(true);
+            }
+
+            if (field.is($('#username-input'))) {
+                $('#usernameError').text('Username already taken.');
+            }
+            return callback(false);
+        }).fail(function () {
+            if (username !== validator.trim($('#username-input').val())) {
+                return;
+            }
+
+            if (field.is($('#username-input'))) {
+                $('#usernameError').text('Could not check username. Please try again.');
+            }
+            return callback(false);
+        });
+    }
+
+    function isValidEmail(field, callback) {
+        var email = validator.trim($('#email-input').val());
+
+        if (validator.isEmpty(email)) {
+            return callback(false);
+        }
+
+        $.get('/getCheckEmail', { email: email }, function (result) {
+            if (email !== validator.trim($('#email-input').val())) {
+                return;
+            }
+
+            if (result.email !== email) {
+                if (field.is($('#email-input'))) {
+                    $('#emailError').text('');
+                }
+                return callback(true);
+            }
+
+            if (field.is($('#email-input'))) {
+                $('#emailError').text('Email already registered.');
+            }
+            return callback(false);
+        }).fail(function () {
+            if (email !== validator.trim($('#email-input').val())) {
+                return;
+            }
+
+            if (field.is($('#email-input'))) {
+                $('#emailError').text('Could not check email. Please try again.');
+            }
+            return callback(false);
+        });
+    }
+
+    function validateField(field, fieldName, error) {
+        var value = validator.trim(field.val());
+        var empty = validator.isEmpty(value);
+
+        if (empty) {
+            field.val('');
+            error.text(fieldName + ' should not be empty.');
+        } else {
+            error.text('');
+        }
+
+        var filled = isFilled();
+
+        isValidUsername(field, function (validUsername) {
+            isValidEmail(field, function (validEmail) {
+                if (filled && validUsername && validEmail) {
+                    $('#profile-save-btn').prop('disabled', false);
+                } else {
+                    $('#profile-save-btn').prop('disabled', true);
+                }
+            });
+        });
+    }
+
+    $('#username-input').keyup(function () {
+        validateField($('#username-input'), 'Username', $('#usernameError'));
+    });
+
+    $('#email-input').keyup(function () {
+        validateField($('#email-input'), 'Email', $('#emailError'));
+    });
+
+    $('#display-input').keyup(function () {
+        validateField($('#display-input'), 'Display name', $('#displayError'));
+    });
+
+    $('#about-input').keyup(function () {
+        validateField($('#about-input'), 'Bio', $('#aboutError'));
+    });
+
+    validateField($('#username-input'), 'Username', $('#usernameError'));
+    validateField($('#email-input'), 'Email', $('#emailError'));
+    validateField($('#display-input'), 'Display name', $('#displayError'));
+    validateField($('#about-input'), 'Bio', $('#aboutError'));
+
 });

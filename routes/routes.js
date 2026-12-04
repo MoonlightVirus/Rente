@@ -98,9 +98,9 @@ app.get('/profile', checkSession, profileController.getProfileEdit);
 
 // ---------------------- PROFILE EDIT ROUTES ---------------------- //
 app.get('/profile/edit/:id', checkSession, profileController.getProfileEdit);
-app.post('/profile/edit/:id', checkSession, upload.single('profilePic'), profileController.updateProfile);
+app.post('/profile/edit/:id', checkSession, upload.single('profilePic'), validation.editProfileValidation(), profileController.updateProfile);
 app.get('/profile/edit', checkSession, profileController.getProfileEdit);
-app.post('/profile/edit', checkSession, upload.single('profilePic'), profileController.updateProfile);
+app.post('/profile/edit', checkSession, upload.single('profilePic'), validation.editProfileValidation(), profileController.updateProfile);
 
 // ---------------------- PROFILE LISTINGS ROUTES ---------------------- //
 app.get('/profile/listings', checkSession, profileController.getProfileListings);
