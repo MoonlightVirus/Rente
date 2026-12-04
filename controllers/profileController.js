@@ -5,6 +5,7 @@ const Review = require('../models/ReviewModel.js');
 const { imageDataUri, getUser, drawStars } = require('./profileHelpers.js');
 const { coverImage } = require('./viewHelpers.js');
 const { escapeRegExp } = require('./marketplaceHelpers.js');
+const { recalculateListerScore } = require('./ratingHelpers.js');
 
 const profileController = {
 
@@ -481,6 +482,7 @@ const profileController = {
             await Item.deleteOne({ _id: item._id });
 
             await Review.deleteMany({ item: item._id });
+            await recalculateListerScore(item.owner);
 
             await User.updateOne(
                 { _id: req.userId },
