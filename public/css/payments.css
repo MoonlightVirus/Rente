@@ -452,13 +452,6 @@ h3{
 .payment-date-grid {
     display: flex;
     gap: 1rem;
-    margin: 0;
-}
-
-
-.payment-date-grid {
-    display: flex;
-    gap: 1rem;
     margin: 1.5rem auto;
 }
 
