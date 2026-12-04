@@ -657,3 +657,83 @@ h3{
         transition: none;
     }
 }
+
+.payment-label-wrapper {
+    width: 100%;
+    max-width: 860px;
+    margin: 2rem auto;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--bg);
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    gap: 1rem;
+}
+
+.payment-label-wrapper > h2 {
+    font-size: clamp(1.35rem, 2.5vw, var(--h2));
+}
+
+.payment-label-wrapper > p {
+    color: var(--muted);
+}
+
+.lister-payment-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.4rem 1rem;
+    height: auto;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    background: var(--bg);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lister-payment-card:hover {
+    transform: translateY(-2px);
+    scale: 1;
+    cursor: default;
+    border-color: var(--primary);
+    background: var(--bg);
+}
+
+.lister-payment-card .payment-account-icon {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+}
+
+.lister-payment-card .type,
+.lister-payment-card p {
+    grid-column: 2;
+    margin: 0;
+}
+
+.lister-payment-card .type {
+    color: var(--primary);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.lister-payment-empty {
+    display: block;
+}
+
+.lister-payment-card[data-payment-method="Alibaba"] .payment-account-icon { background-position: 0 0; }
+.lister-payment-card[data-payment-method="GCash"] .payment-account-icon { background-position: -48px 0; }
+.lister-payment-card[data-payment-method="PayMaya"] .payment-account-icon { background-position: -96px 0; }
+.lister-payment-card[data-payment-method="BPI"] .payment-account-icon { background-position: 0 -48px; }
+.lister-payment-card[data-payment-method="BDO"] .payment-account-icon { background-position: -48px -48px; }
+.lister-payment-card[data-payment-method="Metrobank"] .payment-account-icon { background-position: -96px -48px; }
+
+@media (max-width: 600px) {
+    .payment-label-wrapper {
+        margin: 1rem auto;
+    }
+
+    .lister-payment-card {
+        padding: 0.9rem;
+    }
+}

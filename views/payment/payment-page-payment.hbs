@@ -2,6 +2,7 @@
 <html>
 
 <head>
+    <link rel="stylesheet" href="../../css/paymentsprites.css">
     <link rel="stylesheet" href="../../css/global-style.css">
     <link rel="stylesheet" href="../../css/marketplace-styles.css">
     <link rel="stylesheet" href="../../css/payments.css">
@@ -28,7 +29,8 @@
 
                     {{#if listerAccounts.length}}
                         {{#each listerAccounts}}
-                            <div class="card-basic">
+                            <div class="card-basic lister-payment-card" data-payment-method="{{this.paymentMethod}}">
+                                <span class="paymentsprite payment-account-icon" aria-hidden="true"></span>
                                 <span class="type">{{this.paymentMethod}}</span>
                                 <p><strong>Account Name:</strong> {{this.accountName}}</p>
                                 {{#if this.accountNumber}}
@@ -37,7 +39,7 @@
                             </div>
                         {{/each}}
                     {{else}}
-                        <div class="card-basic">
+                        <div class="card-basic lister-payment-card lister-payment-empty">
                             <p>The lister has not listed any payment accounts yet. Coordinate via chat upon request.</p>
                         </div>
                     {{/if}}
