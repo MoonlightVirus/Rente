@@ -14,7 +14,7 @@ body {
 /* ------------------ Profile Edit CSS ------------------ */
 
 .profile-main {
-    margin-top: 8em;
+    margin-top: 8em; 
     margin-bottom: 8em;
     display: flex;
     flex-direction: row;
@@ -1268,4 +1268,8 @@ body {
 .payment-method-select option {
     color: var(--text);
     background-color: var(--bg);
+}
+
+.field-error-msg {
+    color: var(--statred);
 }
