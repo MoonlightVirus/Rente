@@ -76,7 +76,7 @@ const signupController = {
 
             const result = await User.findOne({ username: username }).lean();
 
-            let username = null;
+            username = null;
             if (result) {
                 username = result.username;
             }
@@ -92,7 +92,7 @@ const signupController = {
             var email = req.query.email;
             const result = await User.findOne({ email: email }).lean();
 
-            let email = null;
+            email = null;
             if (result) {
                 email = result.email;
             }

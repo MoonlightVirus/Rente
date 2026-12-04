@@ -73,7 +73,7 @@ const loginController = {
             var email = req.query.email;
             const result = await User.findOne({ email: email }).lean();
 
-            let email = null;
+            email = null;
             if (result) {
                 email = result.email;
             }
