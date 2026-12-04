@@ -59,7 +59,65 @@ const profileController = {
             if (req.body.country) user.location.country = req.body.country;
             if (req.body.city) user.location.city = req.body.city;
             if (req.body.address) user.location.address = req.body.address;
+            if(req.body.isPaymentOptionSubmitted === 'true'){
+                const allowedMethods = [
+                    'Alibaba',
+                    'GCash',
+                    'PayMaya',
+                    'BPI',
+                    'BDO',
+                    'Metrobank'
+                ];
 
+                let submittedAccounts = req.body.paymentAccountDetails;
+
+                if(submittedAccounts === undefined){
+                    submittedAccounts = [];
+                }
+                if(!Array.isArray(submittedAccounts)){
+                    return res.status(400).send('Invalid payment account data.');
+                }
+                if(submittedAccounts.length>10){
+                    return res.status(400).send('You can add up to 10 payment accounts.');
+                }
+
+                const validatedAccounts = [];
+
+                for(const account of submittedAccounts){
+                    if (
+                        !account || 
+                        typeof account.paymentMethod !== 'string' ||
+                        typeof account.accountName !== 'string' ||
+                        typeof account.accountNumber !== 'string'
+                    ){
+                        return res.status(400).send('Invalid payment account details');
+
+                    
+                    }
+                    const paymentMethod = account.paymentMethod.trim();
+                    const accountName = account.accountName.trim();
+                    const accountNumber = account.accountNumber.trim();
+
+
+                    if(!allowedMethods.includes(paymentMethod) || !accountName || accountNumber.length < 4 || accountNumber.length > 24){
+                        return res.status(400).send('Invalid payment account details');
+
+            
+                    }
+
+                    validatedAccounts.push(
+                        {
+                            paymentMethod: paymentMethod,
+                            accountName: accountName,
+                            accountNumber: accountNumber 
+                        }
+                    );
+
+
+                }
+                user.paymentAccountDetails = validatedAccounts
+            }
+            
             await user.save();
             req.session.successMessage = 'Profile updated successfully.';
             res.redirect('/profile/edit/' + user._id);
