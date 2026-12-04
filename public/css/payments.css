@@ -435,3 +435,103 @@ h3{
     flex-direction: column;
     gap: 2rem;
 }
+
+
+
+
+
+
+
+.payment-date-grid {
+    display: flex;
+    gap: 1rem;
+    margin: 1.5rem auto;
+}
+
+.payment-date-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.payment-date-field label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: var(--fweight-sub);
+}
+
+.payment-date-card {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--primary);
+    color: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.payment-date-card input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.payment-calendar-icon {
+    background-position: -98px -98px;
+    transform: none;
+    scale: 0.3;
+    margin: -33px;
+}
+
+
+.payment-summary-row {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.payment-summary-row #estimate-card,
+.try-before-buy-card {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+}
+
+.try-before-buy-card {
+    height: auto;
+    padding: 1.25rem;
+    border: 1px solid var(--stroke);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.try-before-buy-card > label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.try-before-buy-card > input {
+    align-self: center;
+}
+
+/* Replace the existing fixed 500px height for this card */
+.try-before-buy-card.full-wrapper {
+    height: auto;
+    width: auto;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+@media (max-width: 700px) {
+    .payment-date-grid,
+    .payment-summary-row {
+        flex-direction: column;
+    }
+}

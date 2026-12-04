@@ -16,6 +16,27 @@
 <body>
     {{> header}}
     {{> headerpaymentpartial}}
+    <form id="payment-options-form" action="/payment/options/{{itemId}}" method="POST">
+        <input type="hidden" name="itemId" value="{{itemId}}">
+
+        <div class="payment-date-grid">
+            <div class="payment-date-field">
+                <label for="startDate">Start date</label>
+                <div class="payment-date-card">
+                    <input type="date" id="startDate" name="startDate" value="{{startDate}}" min="{{minDate}}" required>
+                    <span class="iconWhite payment-calendar-icon" aria-hidden="true"></span>
+                </div>
+            </div>
+
+            <div class="payment-date-field">
+                <label for="returnDate">Return date</label>
+                <div class="payment-date-card">
+                    <input type="date" id="returnDate" name="returnDate" value="{{returnDate}}" min="{{startDate}}" required>
+                    <span class="iconWhite payment-calendar-icon" aria-hidden="true"></span>
+                </div>
+            </div>
+        </div>
+    <div class="payment-summary-row">
     <div id="estimate-card" class="full-card payment-wrapper generic-card">
         <div id="estimate-group">
             <h2>
@@ -70,16 +91,8 @@
         
         </div>
     </div>
-    <form id="payment-options-form" action="/payment/options/{{itemId}}" method="POST">
-        <input type="hidden" name="itemId" value="{{itemId}}">
 
-        <label for="startDate">Start date</label>
-        <input type="date" id="startDate" name="startDate" value="{{startDate}}" min="{{minDate}}" required>
-
-        <label for="returnDate">Return date</label>
-        <input type="date" id="returnDate" name="returnDate" value="{{returnDate}}" min="{{startDate}}" required>
-
-        <div class="full-wrapper">
+        <div class="full-wrapper try-before-buy-card">
             <label for="try-before-buy">
 
                 {{#if isTryBeforeBuyAvailable}}
@@ -99,6 +112,7 @@
             <input type="checkbox" id="try-before-buy" name="tryBeforeBuy" value="Try-Before-Buy"
             {{#unless isTryBeforeBuyAvailable}}disabled{{/unless}}> <!-- equivalent to if not isTryBeforeBuyAvailable -->
 
+        </div>
         </div>
 
 
