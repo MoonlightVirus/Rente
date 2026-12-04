@@ -439,7 +439,19 @@ h3{
 
 
 
+#payment-options-form {
+    width: 100%;
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
 
+.payment-date-grid {
+    margin: 0;
+}
 
 
 .payment-date-grid {
