@@ -120,7 +120,20 @@ $(document).ready(function () {
     estimateModel.estimatedFee = estimateModel.rentalFee + estimateModel.deposit;
     estimateModel.validity = days >= estimateModel.minDays && days <= estimateModel.maxDays;
     }
+    $('.lister-payment-card[data-account-number]').on('click', async function () {
+        const accountNumber = $(this).data('account-number');
 
+        try {
+            await navigator.clipboard.writeText(String(accountNumber));
+            $(this).attr('title', 'Account number copied!');
+        } catch (error) {
+            console.error('Could not copy account number:', error);
+            alert('Could not copy the account number. Please copy it manually.');
+        }
+    });
+
+    
+    if (!$('#payment-options-form').length) return;
     async function updateEstimate(){
         if(pricingLoaded){
             _updateDateBounds();
