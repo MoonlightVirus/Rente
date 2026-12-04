@@ -38,6 +38,14 @@
         </div>
     <div class="payment-summary-row">
     <div id="estimate-card" class="full-card payment-wrapper generic-card">
+        <div id="estimate-footer">
+            <h2>Price Breakdown</h2>
+            <p>Rental Fee: Php  {{item.dailyRate}} per day × <span class="selected-days">0</span> Php = <span class="rental-fee"></span></p>
+            <p>Deposite Fee: Php {{item.deposit}}</p>
+            <p>Total: Php <span class="estimated-fee"></span></p>
+        
+        </div>
+        
         <div id="estimate-group">
             <h2>
                 Days: 
@@ -83,13 +91,7 @@
             <h3></h3>      
 
         </div>
-        <div id="estimate-footer">
-            <h2>Price Breakdown</h2>
-            <p>Rental Fee: Php  {{item.dailyRate}} per day × <span class="selected-days">0</span> Php = <span class="rental-fee"></span></p>
-            <p>Deposite Fee: Php {{item.deposit}}</p>
-            <p>Total: Php <span class="estimated-fee"></span></p>
-        
-        </div>
+
     </div>
 
         <div class="full-wrapper try-before-buy-card{{#unless isTryBeforeBuyAvailable}} try-before-buy-unavailable{{/unless}}">
