@@ -1166,7 +1166,7 @@ body {
     border-radius: 16px;
     cursor: pointer;
     text-decoration: none;
-    transition: opacity 0.15s ease, transform 0.1s ease;
+    transition: opacity 0.15s ease, transform 0.1s ease, background-color 0.2s ease;
     box-shadow: 0px 4px 2px 0px rgba(0, 0, 0, 0.25);
 }
 
@@ -1205,16 +1205,46 @@ body {
     flex: 1;
 }
 
-.payment-account-icon.paymentsprite {
-    flex: 0 0 48px;
-    width: 48px;
-    height: 48px;
-    background-size: 144px 96px;
+.payment-account-add-btn,
+.payment-account-remove-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.8em;
+    padding: 0.6em 1.1em;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: var(--para);
+    font-weight: 700;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease, background-color 0.2s ease;
 }
 
-.payment-account-icon.alibaba { background-position: 0 0; }
-.payment-account-icon.gcash { background-position: -48px 0; }
-.payment-account-icon.paymaya { background-position: -96px 0; }
-.payment-account-icon.bpi { background-position: 0 -48px; }
-.payment-account-icon.bdo { background-position: -48px -48px; }
-.payment-account-icon.metrobank { background-position: -96px -48px; }
+.payment-account-add-btn {
+    color: var(--bg);
+    background-color: var(--primary);
+}
+
+.payment-account-add-btn:hover:not(:disabled) {
+    background-color: rgba(245, 127, 32, 0.75);
+    color: var(--text);
+    transform: translateY(-1px);
+}
+
+.payment-account-add-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.payment-account-remove-btn {
+    color: #fff;
+    background-color: #B00020;
+}
+
+.payment-account-remove-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
