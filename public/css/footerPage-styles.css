@@ -74,3 +74,13 @@ strong, .tos{
         grid-template-columns: 1fr;
     }
 }
+
+.about-us-links{
+    color: var(--text);
+    text-decoration: none;
+}
+
+.about-us-links:hover{
+    color: var(--primary);
+    text-decoration: none;
+}
