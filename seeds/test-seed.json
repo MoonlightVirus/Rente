@@ -17,7 +17,7 @@
       "listerReviewCount": 1,
       "verificationDetails": { "status": "verified", "idType": "National ID" },
       "listedItems": ["661a0f5e8b1c2d3e4f5a6c01", "661a0f5e8b1c2d3e4f5a6c04"],
-      "history": ["661a0f5e8b1c2d3e4f5a6d02"],
+      "history": ["661a0f5e8b1c2d3e4f5a6d01", "661a0f5e8b1c2d3e4f5a6d05"],
       "paymentAccountDetails": [
         { "paymentMethod": "GCash", "accountName": "Alice Reyes", "accountNumber": "09171234567" }
       ],
@@ -35,10 +35,13 @@
       "renterScore": 4,
       "renterRank": 1,
       "listerScore": 4.5,
+      "reviewCount": 1,
+      "listerReviewCount": 1,
+      "verificationDetails": { "status": "verified", "idType": "Driver's License" },
       "listedItems": ["661a0f5e8b1c2d3e4f5a6c02"],
-      "history": ["661a0f5e8b1c2d3e4f5a6d01"],
+      "history": ["661a0f5e8b1c2d3e4f5a6d02", "661a0f5e8b1c2d3e4f5a6d03"],
       "paymentAccountDetails": [
-        { "paymentMethod": "Cash", "accountName": "Bob Cruz", "accountNumber": "09179876543" }
+        { "paymentMethod": "GCash", "accountName": "Bob Cruz", "accountNumber": "09179876543" }
       ],
       "phoneNumber": "09179876543",
       "location": { "address": "2 Oak St", "city": "Sta. Rosa", "country": "Philippines" },
@@ -52,9 +55,14 @@
       "email": "carol@example.com",
       "password": "password123",
       "renterScore": 3,
+      "renterRank": 1,
       "listerScore": 3.5,
+      "reviewCount": 0,
+      "listerReviewCount": 0,
+      "verificationDetails": { "status": "unverified" },
       "listedItems": ["661a0f5e8b1c2d3e4f5a6c03"],
-      "history": ["661a0f5e8b1c2d3e4f5a6d03"],
+      "history": ["661a0f5e8b1c2d3e4f5a6d04"],
+      "phoneNumber": "09170001111",
       "location": { "address": "3 Pine St", "city": "Biñan", "country": "Philippines" },
       "accountStatus": "active"
     }
@@ -92,9 +100,10 @@
       "minDays": 1,
       "maxDays": 14,
       "location": "Sta. Rosa",
+      "rules": "Return with battery fully charged.",
       "image": ["/assets/images/items/drill.png"],
-      "status": "Available",
-      "rentalCount": 1
+      "status": "Rented",
+      "rentalCount": 2
     },
     {
       "_id": "661a0f5e8b1c2d3e4f5a6c03",
@@ -109,8 +118,9 @@
       "minDays": 1,
       "maxDays": 7,
       "location": "Biñan",
+      "rules": "Do not submerge in water.",
       "image": ["/assets/images/items/dji.jpg"],
-      "status": "Rented",
+      "status": "Returned",
       "rentalCount": 1
     },
     {
@@ -127,9 +137,10 @@
       "minDays": 2,
       "maxDays": 30,
       "location": "Biñan",
+      "rules": "Dry before returning.",
       "image": ["/assets/images/items/tent.png"],
-      "status": "Available",
-      "rentalCount": 0
+      "status": "Rented",
+      "rentalCount": 1
     }
   ],
 
@@ -158,36 +169,39 @@
       "item": "661a0f5e8b1c2d3e4f5a6c02",
       "lister": "661a0f5e8b1c2d3e4f5a6b02",
       "renter": "661a0f5e8b1c2d3e4f5a6b01",
-      "startDate": "2026-12-01T00:00:00.000Z",
-      "endDate": "2026-12-03T00:00:00.000Z",
-      "dueDate": "2026-12-03T00:00:00.000Z",
+      "startDate": "2026-11-20T00:00:00.000Z",
+      "endDate": "2026-11-22T00:00:00.000Z",
+      "dueDate": "2026-11-22T00:00:00.000Z",
       "rentalFee": 300,
       "deposit": 500,
       "totalFee": 800,
-      "status": "active",
-      "listingType": "Rent Only"
+      "status": "approved",
+      "listingType": "Rent Only",
+      "tbbPrice": 0
     },
     {
       "_id": "661a0f5e8b1c2d3e4f5a6d02",
       "item": "661a0f5e8b1c2d3e4f5a6c01",
       "lister": "661a0f5e8b1c2d3e4f5a6b01",
       "renter": "661a0f5e8b1c2d3e4f5a6b02",
-      "startDate": "2026-11-20T00:00:00.000Z",
-      "endDate": "2026-11-22T00:00:00.000Z",
-      "dueDate": "2026-11-22T00:00:00.000Z",
+      "startDate": "2026-10-20T00:00:00.000Z",
+      "endDate": "2026-10-22T00:00:00.000Z",
+      "dueDate": "2026-10-22T00:00:00.000Z",
       "rentalFee": 600,
       "deposit": 1000,
       "totalFee": 1600,
       "status": "completed",
+      "item_condition": "not_damaged",
       "returnedOnTime": true,
       "depositRefunded": true,
-      "listingType": "Rent Only"
+      "listingType": "Rent Only",
+      "tbbPrice": 0
     },
     {
       "_id": "661a0f5e8b1c2d3e4f5a6d03",
       "item": "661a0f5e8b1c2d3e4f5a6c03",
       "lister": "661a0f5e8b1c2d3e4f5a6b03",
-      "renter": "661a0f5e8b1c2d3e4f5a6b04",
+      "renter": "661a0f5e8b1c2d3e4f5a6b02",
       "startDate": "2026-11-25T00:00:00.000Z",
       "endDate": "2026-11-27T00:00:00.000Z",
       "dueDate": "2026-11-27T00:00:00.000Z",
@@ -195,7 +209,10 @@
       "deposit": 300,
       "totalFee": 460,
       "status": "returned",
-      "listingType": "Rent Only"
+      "item_condition": "not_damaged",
+      "returnedOnTime": true,
+      "listingType": "Rent Only",
+      "tbbPrice": 0
     },
     {
       "_id": "661a0f5e8b1c2d3e4f5a6d04",
@@ -216,29 +233,19 @@
       "_id": "661a0f5e8b1c2d3e4f5a6d05",
       "item": "661a0f5e8b1c2d3e4f5a6c02",
       "lister": "661a0f5e8b1c2d3e4f5a6b02",
-      "renter": "661a0f5e8b1c2d3e4f5a6b03",
-      "startDate": "2026-11-10T00:00:00.000Z",
-      "endDate": "2026-11-12T00:00:00.000Z",
-      "dueDate": "2026-11-12T00:00:00.000Z",
+      "renter": "661a0f5e8b1c2d3e4f5a6b01",
+      "startDate": "2026-09-10T00:00:00.000Z",
+      "endDate": "2026-09-12T00:00:00.000Z",
+      "dueDate": "2026-09-12T00:00:00.000Z",
       "rentalFee": 300,
       "deposit": 500,
       "totalFee": 800,
-      "status": "overdue",
-      "listingType": "Rent Only"
-    },
-    {
-      "_id": "661a0f5e8b1c2d3e4f5a6d06",
-      "item": "661a0f5e8b1c2d3e4f5a6c03",
-      "lister": "661a0f5e8b1c2d3e4f5a6b03",
-      "renter": "661a0f5e8b1c2d3e4f5a6b02",
-      "startDate": "2026-10-01T00:00:00.000Z",
-      "endDate": "2026-10-03T00:00:00.000Z",
-      "dueDate": "2026-10-03T00:00:00.000Z",
-      "rentalFee": 160,
-      "deposit": 300,
-      "totalFee": 460,
-      "status": "not_returned",
-      "listingType": "Rent Only"
+      "status": "completed",
+      "item_condition": "damaged",
+      "returnedOnTime": false,
+      "depositRefunded": false,
+      "listingType": "Rent Only",
+      "tbbPrice": 0
     }
   ],
 
