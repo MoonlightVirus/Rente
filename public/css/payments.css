@@ -455,6 +455,8 @@ h3{
 .payment-date-grid {
     display: flex;
     gap: 1rem;
+        width: 100%;
+    max-width: 860px;
     margin: 1.5rem auto;
 }
 
@@ -736,4 +738,20 @@ h3{
     .lister-payment-card {
         padding: 0.9rem;
     }
+}
+
+.payment-date-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-weight: var(--fweight-sub);
+    text-align: center;
+}
+
+.payment-date-card .payment-date-value {
+    flex: 1;
+    min-width: 0;
+    color: #fff;
+    font-family: "Mont Heavy DEMO", "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: clamp(0.9rem, 1.3vw, 1rem);
 }
