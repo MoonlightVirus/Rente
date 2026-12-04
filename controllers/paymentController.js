@@ -241,7 +241,9 @@ const paymentController = {
             if (item.owner && item.owner.paymentAccountDetails) {
                 listerAccounts = item.owner.paymentAccountDetails;
             }
-
+            const start = new Date(`${checkout.startDate}T00:00:00`);
+            const end = new Date(`${checkout.returnDate}T00:00:00`);
+            const rentalDays = Math.ceil((end - start) / 86400000) + 1;
             const renter= await User.findById(req.userId).lean();
 
             res.render('payment/payment-page-payment', {
@@ -250,6 +252,7 @@ const paymentController = {
                 plan: checkout.plan,
                 lister: item.owner,
                 renter,
+                rentalDays,
                 listerAccounts,
                 isListerVerified: Boolean(
                     item.owner &&
