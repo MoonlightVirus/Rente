@@ -26,7 +26,10 @@
             <span class="iconWhite payment-calendar-icon" aria-hidden="true"></span>
         </div>
     </div>
-
+    <div class="payment-date-duration">
+        <span><span class="selected-days">{{rentalDays}}</span> day/s</span>
+        <span class="payment-date-duration-line"></span>
+    </div>
     <div class="payment-date-field">
         <p class="payment-date-label">Return date</p>
         <div class="payment-date-card">
@@ -57,7 +60,18 @@
                         <div class="card-basic lister-payment-card lister-payment-empty">
                             <p>The lister has not listed any payment accounts yet. Coordinate via external chatting platforms.</p>
                         </div>
+
                     {{/if}}
+
+                        <p class="withsomecolor subtitle">
+                            {{#if lister.phoneNumber}}
+                            Lister contact:
+                            
+                                <a class="white-alert" href="tel:{{lister.phoneNumber}}">{{lister.phoneNumber}}</a>
+                            {{else}}
+                                Not provided
+                            {{/if}}
+                        </p>
                 </div>
             </div>
         </div>
