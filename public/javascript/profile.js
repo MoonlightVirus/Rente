@@ -61,19 +61,10 @@ $(document).ready(function () {
 
         function isPaymentAccountValid() {
             var tempMethod = paymentMethod.val().trim();
-
-            if (!tempMethod) {
-                return false;
-            }
-            if (tempMethod === 'Cash') {
-                return paymentList.find(
-                    '[data-payment-method="Cash"]').length===0;
-                
-            }
             var tempName = accountName.val().trim();
             var tempNumber = accountNumber.val().trim();
 
-            return tempName.length > 0 && tempNumber.length >= 4 && tempNumber.length <= 24;
+            return tempMethod.length > 0 && tempName.length > 0 && tempNumber.length >= 4 && tempNumber.length <= 24;
         }
 
         function updateAddButton() {
@@ -82,18 +73,7 @@ $(document).ready(function () {
 
         }
 
-        function updateCashFields() {
-            var isCash = paymentMethod.val() === 'Cash'
-
-            if (isCash) {
-                accountName.val('');
-                accountNumber.val('');
-            }
-            accountName.prop('disabled', isCash);
-            accountNumber.prop('disabled', isCash);
-            updateAddButton();
-        }
-
+        
         function createPaymentCard(method, name, number) {
             var tempPaymentOptionsCard = $('<article>').addClass('payment-account-card').attr({
                 'data-payment-method': method,
@@ -113,6 +93,7 @@ $(document).ready(function () {
             return tempPaymentOptionsCard.append(tempDetailGroup, removeButton);
         }
         function addPaymentCard() {
+            
             if (addButton.prop('disabled'))
                 return;
 
@@ -125,7 +106,7 @@ $(document).ready(function () {
             paymentMethod.val('');
             accountName.val('');
             accountNumber.val('');
-            updateCashFields();
+            updateAddButton();
         }
         function removePaymentCard(button) {
             button.closest('.payment-account-card').remove();
@@ -156,7 +137,7 @@ $(document).ready(function () {
             });
         }
 
-        paymentMethod.on('change', updateCashFields);
+        paymentMethod.on('change', updateAddButton);
         accountName.add(accountNumber).on('input', updateAddButton);
         addButton.on('click', addPaymentCard);
 
@@ -166,7 +147,7 @@ $(document).ready(function () {
 
         paymentForm.on('submit', serializePaymentAccounts);
 
-        updateCashFields();
+        
     }
 
     /* Wax Payment Part
