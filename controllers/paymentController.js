@@ -242,11 +242,14 @@ const paymentController = {
                 listerAccounts = item.owner.paymentAccountDetails;
             }
 
+            const renter= await User.findById(req.userId).lean();
+
             res.render('payment/payment-page-payment', {
                 item,
                 itemId,
                 plan: checkout.plan,
                 lister: item.owner,
+                renter,
                 listerAccounts,
                 isListerVerified: Boolean(
                     item.owner &&
