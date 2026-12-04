@@ -15,12 +15,19 @@ async function recalculateListerScore(listerId) {
         }
     ]);
 
+    let listerScore = 0;
+    let listerReviewCount = 0;
+    if (summary) {
+        listerScore = summary.average;
+        listerReviewCount = summary.count;
+    }
+
     await User.updateOne(
         { _id: listerId },
         {
             $set: {
-                listerScore: summary ? summary.average : 0,
-                listerReviewCount: summary ? summary.count : 0
+                listerScore: listerScore,
+                listerReviewCount: listerReviewCount
             }
         }
     );

@@ -41,15 +41,22 @@ const itemDeetsController = {
             const reviewCount = reviewDocs.length;
             const avgRating = reviewDocs.reduce((sum, r) => sum + (r.rating || 0), 0) / reviewCount;
 
-            const reviews = reviewDocs.map((r) => ({
-                reviewerName: displayName(r.reviewer),
-                verified: Boolean(r.reviewer
-                    && r.reviewer.verificationDetails
-                    && r.reviewer.verificationDetails.status === 'verified'),
-                timeAgo: timeAgo(r.createdAt),
-                reviewText: r.reviewText,
-                stars: [1, 2, 3, 4, 5].map((n) => ({ filled: n <= r.rating }))
-            }));
+            const reviews = reviewDocs.map((r) => {
+                let reviewerName = 'Account Deleted';
+                if (r.reviewer) {
+                    reviewerName = displayName(r.reviewer);
+                }
+
+                return {
+                    reviewerName: reviewerName,
+                    verified: Boolean(r.reviewer
+                        && r.reviewer.verificationDetails
+                        && r.reviewer.verificationDetails.status === 'verified'),
+                    timeAgo: timeAgo(r.createdAt),
+                    reviewText: r.reviewText,
+                    stars: [1, 2, 3, 4, 5].map((n) => ({ filled: n <= r.rating }))
+                };
+            });
 
             let canReview = false;
 

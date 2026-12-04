@@ -2,9 +2,7 @@ const User = require('../models/UserModel.js');
 const Item = require(`../models/ItemModel.js`);
 const Rental = require(`../models/RentalModel.js`);
 const ItemRequest = require(`../models/ItemRequestModel.js`);
-const Review = require('../models/ReviewModel.js');
 const { imageDataUri } = require('./profileHelpers.js');
-const { recalculateListerScore } = require('./ratingHelpers.js');
 const { validationResult } = require('express-validator');
 const bcrypt = require('bcrypt');
 const saltRounds = 10;
@@ -125,11 +123,6 @@ const settingsController = {
             }
 
             const ownedItemIds = await Item.find({ owner: userId }).distinct('_id');
-            const reviewedItemIds = await Review.find({ reviewer: userId }).distinct('item');
-            const affectedListerIds = await Item.find({
-                _id: { $in: reviewedItemIds },
-                owner: { $ne: userId }
-            }).distinct('owner');
             const rentalIds = await Rental
                 .find({ $or: [{ lister: userId }, { renter: userId }] })
                 .distinct('_id');
@@ -137,9 +130,7 @@ const settingsController = {
                 .find({ renter: userId })
                 .distinct('item');
 
-            await Review.deleteMany({ $or: [{ reviewer: userId }, { item: { $in: ownedItemIds } }]});
             await Item.deleteMany({ owner: userId });
-            await Promise.all(affectedListerIds.map(recalculateListerScore));
             await Rental.deleteMany({ _id: { $in: rentalIds } });
             await Item.updateMany(
                 { _id: { $in: rentedItemIds }, status: { $in: ['Rented', 'Returned'] } },
