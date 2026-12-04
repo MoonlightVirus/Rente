@@ -242,6 +242,8 @@ const paymentController = {
                 listerAccounts = item.owner.paymentAccountDetails;
             }
 
+            const renter= await User.findById(req.userId).lean();
+
             res.render('payment/payment-page-payment', {
                 item,
                 itemId,
