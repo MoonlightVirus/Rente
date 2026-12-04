@@ -5,6 +5,19 @@ const User = require(`../models/UserModel.js`);
 const RETURNABLE_STATUSES = [`approved`, `active`, `overdue`];
 const ITEM_CONDITIONS = [`damaged`, `not_damaged`];
 
+function isReturnedOnTime(dueDate, returnedAt) {
+    if (!dueDate) {
+        return true;
+    }
+
+    const due = new Date(dueDate);
+    const returned = new Date(returnedAt || Date.now());
+    const dueDay = Date.UTC(due.getUTCFullYear(), due.getUTCMonth(), due.getUTCDate());
+    const returnedDay = Date.UTC(returned.getUTCFullYear(), returned.getUTCMonth(), returned.getUTCDate());
+
+    return returnedDay <= dueDay;
+}
+
 const rentalController = {
 
     /**
@@ -32,8 +45,7 @@ const rentalController = {
             rental.status = `returned`;
             rental.item_condition = itemCondition;
             if (rental.returnedOnTime == null) {
-                const due = rental.dueDate ? new Date(rental.dueDate) : null;
-                rental.returnedOnTime = due ? new Date() <= due : true;
+                rental.returnedOnTime = isReturnedOnTime(rental.dueDate);
             }
             await rental.save();
             await Item.updateOne({ _id: rental.item }, { status: `Returned` }, { runValidators: true });
@@ -71,8 +83,7 @@ const rentalController = {
             rental.status = `completed`;
             rental.depositRefunded = depositChoice === `true`;
             if (rental.returnedOnTime == null) {
-                const due = rental.dueDate ? new Date(rental.dueDate) : null;
-                rental.returnedOnTime = due ? new Date() <= due : true;
+                rental.returnedOnTime = isReturnedOnTime(rental.dueDate);
             }
             await rental.save();
             req.session.successMessage = 'Rental completed successfully.';
