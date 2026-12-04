@@ -450,6 +450,8 @@ h3{
 }
 
 .payment-date-grid {
+    display: flex;
+    gap: 1rem;
     margin: 0;
 }
 
@@ -469,6 +471,7 @@ h3{
     display: block;
     margin-bottom: 0.5rem;
     font-weight: var(--fweight-sub);
+    text-align:center;
 }
 
 .payment-date-card {
