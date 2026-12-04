@@ -601,10 +601,15 @@ h3{
     z-index: 2;
 }
 
-.try-before-buy-card:not(.try-before-buy-unavailable):hover::before,
-.try-before-buy-card:not(.try-before-buy-unavailable):has(#try-before-buy:checked)::before {
+
+.try-before-buy-card:not(.try-before-buy-unavailable):not(:has(#try-before-buy:checked)):hover::before {
     opacity: 1;
     animation: tbb-rainbow 5s ease infinite;
+}
+
+.try-before-buy-card:not(.try-before-buy-unavailable):has(#try-before-buy:checked)::before {
+    opacity: 0;
+    animation: none;
 }
 
 .try-before-buy-card:not(.try-before-buy-unavailable):has(#try-before-buy:checked)::after {
