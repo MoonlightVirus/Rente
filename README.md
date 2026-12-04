@@ -12,10 +12,7 @@ This project was designed, architected, and written by the group members. Artifi
 * Erin Evangelio
 * Renee Guerra
 
-## How to Set Up Node.js
+## How to Set Up Local Server with Node.js
 1. If you are starting up the server for the first time, run "**npm ci**" in your terminal/cmd to get the "node_modules" folder and its content.
 2. Create a **.env** file with your desired hostname and port number.
-3. Run the command "**npx supervisor index.js**" to start the server and view the website locally.
-
-
-# December 2, 2026
+3. Run the command "**node index.js**" to start the server and view the website locally.
