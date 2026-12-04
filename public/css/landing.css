@@ -77,16 +77,6 @@ body {
     font-weight:var(--fweight-title);
 }
 
-#login-form #forgot-password {
-    font-size:var(--capts);
-    color:var(--text);
-    text-decoration:none;
-    display:flex;
-    justify-content:flex-end;
-    width:100%;
-    margin-top: -0.25rem;
-}
-
 a, p {
     font-size:var(--para);
     margin:0;

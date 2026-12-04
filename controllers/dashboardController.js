@@ -2,6 +2,7 @@ const User = require(`../models/UserModel.js`);
 const Item = require(`../models/ItemModel.js`);
 const Rental = require(`../models/RentalModel.js`);
 const ItemRequest = require(`../models/ItemRequestModel.js`);
+const { drawStars } = require(`./profileHelpers.js`);
 
 // Rentals where the item is still with the renter.
 const OUT_STATUSES = [`approved`, `active`, `overdue`, `not_returned`];
@@ -59,7 +60,11 @@ function shortId(id) {
 }
 
 function daysLeftText(dueDate) {
-    const days = Math.ceil((new Date(dueDate).getTime() - Date.now()) / DAY_MS);
+    const due = new Date(dueDate);
+    const now = new Date();
+    const dueDay = Date.UTC(due.getUTCFullYear(), due.getUTCMonth(), due.getUTCDate());
+    const nowDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    const days = Math.round((dueDay - nowDay) / DAY_MS);
 
     if (days > 1) return `${days} Days Left`;
     if (days === 1) return `1 Day Left`;
@@ -90,10 +95,18 @@ function coverImage(value) {
 
 // The lifecycle never persists `overdue`; derive it from the due date so the
 // dashboard stops showing a stale APPROVED badge on a rental that is late.
+// Late only after the due day has passed.
 function isRentalOverdue(rental) {
-    return [`approved`, `active`].includes(rental.status)
-        && rental.dueDate
-        && new Date(rental.dueDate).getTime() < Date.now();
+    if (![`approved`, `active`].includes(rental.status) || !rental.dueDate) {
+        return false;
+    }
+
+    const due = new Date(rental.dueDate);
+    const now = new Date();
+    const dueDay = Date.UTC(due.getUTCFullYear(), due.getUTCMonth(), due.getUTCDate());
+    const nowDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+
+    return nowDay > dueDay;
 }
 
 // Table badge colors come from .status.rented / .status.overdue.
@@ -414,10 +427,27 @@ function buildMetrics(user, rentals) {
         nextTier = `${nextRule.label} Renter`;
     }
 
+    let verificationClass = `unverified`;
+    if (user.verificationDetails && user.verificationDetails.status === `verified`) {
+        verificationClass = `identified`;
+    }
+
+    const renterStars = drawStars(user.renterScore || 0).map((star) => {
+        let className = `iconOrange outlinestar-icon`;
+        if (star.state === `full`) {
+            className = `iconOrange star-icon`;
+        } else if (star.state === `half`) {
+            className = `iconOrange halfstar-icon`;
+        }
+        return { className: className };
+    });
+
     return {
         trustScore: Number(user.renterScore || 0).toFixed(1),
         reviewCount: user.reviewCount || 0,
+        renterStars: renterStars,
         verificationLabel: verificationLabel,
+        verificationClass: verificationClass,
         completedRentals: completedCount,
         depositRefundRate: depositRefundRate,
         tierLabel: `${tierRule.label} Verified`,
@@ -441,7 +471,7 @@ function buildAccountability(user, rentals) {
         rental.status === `not_returned`
         || rental.returnedOnTime === false
         || isRentalOverdue(rental)
-        || (rental.status === `overdue` && rental.dueDate && new Date(rental.dueDate) < new Date())
+        || (rental.status === `overdue` && rental.dueDate && isRentalOverdue({ status: `approved`, dueDate: rental.dueDate }))
     );
     const damageRentals = rentals.filter((rental) =>
         rental.item_condition === `damaged`

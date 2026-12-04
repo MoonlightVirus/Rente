@@ -19,7 +19,7 @@
         <div class="welcome-dash">
             <div id="welcome-dash-left">
                 <h1 id="welcome-title">Welcome back, {{#if user}}{{user.firstName}}{{else}}Renter{{/if}}!</h1>
-                <p>You currently have {{currentRented.length}} active rentals. Remember to return the items on time to maintain your {{#if user}}{{toFixed user.renterScore 1}}{{/if}} trust rating</p>
+                <p>You currently have {{currentRented.length}} active rentals. Remember to return the items on time to maintain your {{metrics.trustScore}} trust rating</p>
             </div>
             <div class="rent-items">
                 <button class="rent-btn" type="button">Rent Items</button>
@@ -112,18 +112,16 @@
                             </p>
 
                             <div class="star-rating">
-                                <div class="iconOrange star-icon"></div>
-                                <div class="iconOrange star-icon"></div>
-                                <div class="iconOrange star-icon"></div>
-                                <div class="iconOrange halfstar-icon"></div>
-                                <div class="iconOrange outlinestar-icon"></div>
+                                {{#each metrics.renterStars}}
+                                <div class="{{className}}"></div>
+                                {{/each}}
                             </div>
 
                             <p id="rating-count">Based on {{metrics.reviewCount}} ratings</p>
 
                             <p id="verification">
                                 <span class="verification-label">Identity Verification</span>
-                                <span class="badge identified">{{metrics.verificationLabel}}</span>
+                                <span class="badge {{metrics.verificationClass}}">{{metrics.verificationLabel}}</span>
                             </p>
                         </div>
 
