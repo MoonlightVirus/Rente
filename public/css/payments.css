@@ -71,7 +71,7 @@
     isolation: isolate;
     overflow: hidden;
     background-color: var(--primary);
-    min-height: 300px;
+    min-height: 150px;
 }
 .payment-header-content{
     position: relative;
