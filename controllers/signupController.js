@@ -13,7 +13,7 @@ const signupController = {
 
         if(req.session && req.session.userId) {
             return res.redirect('/dashboard');
-        }
+        } 
 
         res.render('landing/sign-up');
     },
@@ -71,19 +71,36 @@ const signupController = {
     },
 
     getCheckUsername: async function (req, res) {
+        try {
+            var username = req.query.username;
 
-        var username = req.query.username;
+            const result = await User.findOne({ username: username }).lean();
 
-        var result = await User.findOne({username: username});
-        res.send(result);
+            let username = null;
+            if (result) {
+                username = result.username;
+            }
+
+            res.json({ username: username });
+        } catch (err) {
+            res.status(500).json({ username: null });
+        }
     },
 
     getCheckEmail: async function (req, res) {
+        try {
+            var email = req.query.email;
+            const result = await User.findOne({ email: email }).lean();
 
-        var email = req.query.email;
+            let email = null;
+            if (result) {
+                email = result.email;
+            }
 
-        var result = await User.findOne({email: email});
-        res.send(result);
+            res.json({ email: email });
+        } catch (err) {
+            res.status(500).json({ email: null });
+        }
     }
 };
 

@@ -230,14 +230,14 @@ $(document).ready(function () {
         var que = $(this).val().trim();
 
         if (que === '') {
-            $('#listings-profile-list').hide().empty();
+            $('#listing-profile-list').hide().empty();
             return;
         }
 
         clearTimeout(listingsSearchTimer);
         listingsSearchTimer = setTimeout(function() {
             var url = $(this).closest('form').attr('action');
-            $('#listings-profile-list').load(url + ' #listings-profile-list', function () {});
+            $('#listing-profile-list').load(url + ' #listing-profile-list', function () {});
         }, 200);
     });
 
@@ -285,7 +285,7 @@ $(document).ready(function () {
                 return;
             }
 
-            showSuccessMessage('Account created successfully.');
+            showSuccessMessage('Account deleted successfully.');
             setTimeout(function () {
                 window.location.href = response.redirect || '/login';
             }, 1500);

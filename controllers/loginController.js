@@ -14,9 +14,15 @@ const loginController = {
 
         if(req.session && req.session.userId) {
             return res.redirect('/dashboard');
+        } 
+
+        let success = null;
+
+        if (req.query.deleted) {
+            success = 'Account deleted successfully.';
         }
-        
-        res.render('landing/index');
+
+        res.render('landing/index', { success: success })
     },
 
     /**
@@ -63,11 +69,20 @@ const loginController = {
     },
 
     getCheckEmail_Login: async function (req, res) {
-    
-        var email = req.query.email;
+        try {
+            var email = req.query.email;
+            const result = await User.findOne({ email: email }).lean();
 
-        var result = await User.findOne({email: email});
-        res.send(result);
+            let email = null;
+            if (result) {
+                email = result.email;
+            }
+
+            res.json({ email: email });
+        } catch (err) {
+            res.status(500).json({ email: null });
+        }
+
     }
 };
 

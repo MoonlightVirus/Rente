@@ -1,4 +1,8 @@
 const User = require('../models/UserModel.js');
+const Item = require(`../models/ItemModel.js`);
+const Rental = require(`../models/RentalModel.js`);
+const ItemRequest = require(`../models/ItemRequestModel.js`);
+const Review = require('../model/ReviewModel.js');
 const { imageDataUri } = require('./profileHelpers.js');
 const { validationResult } = require('express-validator');
 const bcrypt = require('bcrypt');
@@ -32,7 +36,7 @@ const settingsController = {
 
             const user = await User.findById(req.userId);
 
-            const equal = bcrypt.compare(req.body.currentPassword, user.password);
+            const equal = await bcrypt.compare(req.body.currentPassword, user.password);
 
             if (!equal) {
                 if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
@@ -50,7 +54,7 @@ const settingsController = {
                 return res.redirect('/settings/account'); 
             }
 
-            const check = bcrypt.compare(user.password, newPassword);
+            const check = await bcrypt.compare(user.password, newPassword);
 
             if (!check) {
                 user.password = await bcrypt.hash(newPassword, saltRounds);
@@ -119,19 +123,35 @@ const settingsController = {
                 return res.redirect('/login');
             }
 
-            await Item.deleteMany({owner: userId});
-            await Rental.deleteMany({ $or: [{lister: userId}, {renter: userId}] });
-            await Review.deleteMany({reviewer: userId});
-            await ItemRequest.deleteMany({requester: userId});
+            const ownedItemIds = await Item.find({ owner: userId }).distinct('_id');
+            const rentalIds = await Rental
+                .find({ $or: [{ lister: userId }, { renter: userId }] })
+                .distinct('_id');
+
+            await Review.deleteMany({ $or: [{ reviewer: userId }, { item: { $in: ownedItemIds } }]});
+            await Item.deleteMany({ owner: userId });
+            await Rental.deleteMany({ _id: { $in: rentalIds } });
+            await ItemRequest.deleteMany({ requester: userId });
+            await ItemRequest.updateMany({}, { $pull: { comments: { author: userId } } });
+
+            await User.updateMany({}, {
+                $pull: {
+                    history: { $in: rentalIds },
+                    listedItems: { $in: ownedItemIds }
+                }
+            });
 
             await User.deleteOne({_id: userId});
 
-            req.session.destroy (function () {
+            req.session.successMessage = 'Account deleted successfully.';
+            req.session.destroy(function (err) {
+                if (err) {
+                    console.error('deleteAccount session destroy:', err);
+                }
                 if (req.headers['x-requested-with'] === 'XMLHttpRequest') {
                     return res.json({ success: true, redirect: '/login' });
                 }
-                req.session.successMessage = 'Account deleted successfully.';
-                res.redirect('/login');
+                return res.redirect('/login?deleted=1');
             });
 
         } catch (err) {
