@@ -4,7 +4,7 @@ const ItemRequest = require('../models/ItemRequestModel.js');
 const Review = require('../models/ReviewModel.js');
 const Rental = require('../models/RentalModel.js');
 const { displayName, avatar, timeAgo, formatDate, coverImage } = require('./viewHelpers.js');
-const { getItemSort, getItemAvgRating, imageDataUri } = require('./marketplaceHelpers.js');
+const { getItemSort, getItemAvgRating, imageDataUri, escapeRegExp } = require('./marketplaceHelpers.js');
 
 const marketplaceController = {
 
@@ -23,7 +23,7 @@ const marketplaceController = {
             }
 
             if (req.query.search) {
-                const regex = new RegExp(req.query.search, 'i');
+                const regex = new RegExp(escapeRegExp(req.query.search), 'i');
                 filter.$or = [
                     { title: regex },
                     { description: regex }
@@ -141,7 +141,7 @@ const marketplaceController = {
             };
 
             if (que !== '') {
-                var regex = new RegExp(que, 'i');
+                var regex = new RegExp(escapeRegExp(que), 'i');
                 filter.$or = [
                     { title: regex },
                     { description: regex }
@@ -153,8 +153,12 @@ const marketplaceController = {
                 .limit(8)
                 .lean();
 
+            var mappedListings = listings.map(function (item) {
+                return Object.assign({}, item, { id: String(item._id) });
+            });
+
             res.render('partials/search', {
-                listings: listings,
+                listings: mappedListings,
                 searchQuery: que
             });
         } catch (err) {

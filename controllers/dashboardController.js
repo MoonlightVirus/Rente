@@ -246,7 +246,7 @@ const dashboardController = {
                 period: `${formatDate(rental.startDate)} - ${formatDate(rental.endDate)}`,
                 statusLabel: meta.label,
                 statusClass: meta.className,
-                isActive: rental.status === `active` || rental.status === `approved`,
+                isActive: [`active`, `approved`, `overdue`, `not_returned`].includes(rental.status),
                 isReturned: rental.status === `returned`,
                 depositWithholdDefault: rental.returnedOnTime === false || rental.item_condition === `damaged`
             };

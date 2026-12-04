@@ -280,6 +280,10 @@ const paymentController = {
             const item = await Item.findById(itemId);
             if (!item) return res.status(404).send('Item not found');
 
+            if (String(item.owner) === String(renterId)) {
+                return res.status(403).send('You cannot rent your own item');
+            }
+
             if (item.status !== 'Available') {
                 return res.status(409).send('Item is no longer available');
             }

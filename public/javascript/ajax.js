@@ -201,68 +201,42 @@ $(document).ready(function () {
 
 // End of Rate Renter AJAX
 
-// History Profile Search Query AJAX
+// Profile Search Query AJAX (history, listings, lister)
 
-    var historySearchTimer = null;
+    var profileSearchTimer = null;
 
     $(document).on('input', 'form.history-search-input-wrapper input[name="search"]', function() {
-        var que = $(this).val().trim();
+        var $input = $(this);
+        var $form = $input.closest('form');
+        var query = $input.val().trim();
+        var $container = null;
 
-        if (que === '') {
-            $('#history-profile-list').hide().empty();
+        if ($('#history-profile-list').length) {
+            $container = $('#history-profile-list');
+        } else if ($('#listing-profile-list').length) {
+            $container = $('#listing-profile-list');
+        } else if ($('#lister-profile-list').length) {
+            $container = $('#lister-profile-list');
+        }
+
+        if (!$container) {
             return;
         }
 
-        clearTimeout(historySearchTimer);
-        historySearchTimer = setTimeout(function() {
-            var url = $(this).closest('form').attr('action');
-            $('#history-profile-list').load(url + ' #history-profile-list', function () {});
-        }, 200);
-    });
+        clearTimeout(profileSearchTimer);
 
-// End of History Profile AJAX
-
-// Profile Listings Search Query AJAX
-
-    var listingsSearchTimer = null;
-
-    $(document).on('input', 'form.history-search-input-wrapper input[name="search"]', function() {
-        var que = $(this).val().trim();
-
-        if (que === '') {
-            $('#listing-profile-list').hide().empty();
+        if (query === '') {
+            $container.load($form.attr('action') + ' #' + $container.attr('id'), function () {});
             return;
         }
 
-        clearTimeout(listingsSearchTimer);
-        listingsSearchTimer = setTimeout(function() {
-            var url = $(this).closest('form').attr('action');
-            $('#listing-profile-list').load(url + ' #listing-profile-list', function () {});
+        profileSearchTimer = setTimeout(function() {
+            var url = $form.attr('action') + '?search=' + encodeURIComponent(query);
+            $container.load(url + ' #' + $container.attr('id'), function () {});
         }, 200);
     });
 
-// End of Profile Listings AJAX
-
-// Lister Profile Search Query AJAX
-
-    var listerSearchTimer = null;
-
-    $(document).on('input', 'form.history-search-input-wrapper input[name="search"]', function() {
-        var que = $(this).val().trim();
-
-        if (que === '') {
-            $('#lister-profile-list').hide().empty();
-            return;
-        }
-
-        clearTimeout(listerSearchTimer);
-        listerSearchTimer = setTimeout(function() {
-            var url = $(this).closest('form').attr('action');
-            $('#lister-profile-list').load(url + ' #lister-profile-list', function () {});
-        }, 200);
-    });
-
-// End of Lister Profile AJAX
+// End of Profile Search AJAX
 
 // Account Deletion AJAX
 

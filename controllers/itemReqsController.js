@@ -2,7 +2,7 @@ const User = require('../models/UserModel.js');
 const Item = require('../models/ItemModel.js');
 const ItemRequest = require('../models/ItemRequestModel.js');
 const { displayName, avatar, timeAgo, formatDate } = require('./viewHelpers.js');
-const { imageDataUri, toRequestCard, toRequestDetail } = require('./marketplaceHelpers.js');
+const { imageDataUri, toRequestCard, toRequestDetail, escapeRegExp } = require('./marketplaceHelpers.js');
 
 const itemReqsController = {
 
@@ -19,7 +19,7 @@ const itemReqsController = {
             }
 
             if (req.query.item_query) {
-                const regex = new RegExp(req.query.item_query, 'i');
+                const regex = new RegExp(escapeRegExp(req.query.item_query), 'i');
                 filter.$or = [
                     { title: regex },
                     { description: regex }

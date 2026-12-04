@@ -4,6 +4,7 @@ const Rental = require('../models/RentalModel.js');
 const Review = require('../models/ReviewModel.js');
 const { imageDataUri, getUser, drawStars } = require('./profileHelpers.js');
 const { coverImage } = require('./viewHelpers.js');
+const { escapeRegExp } = require('./marketplaceHelpers.js');
 
 const profileController = {
 
@@ -138,7 +139,7 @@ const profileController = {
         const filter = { owner: user._id };
 
         if (req.query.search) {
-            const regex = new RegExp(req.query.search, 'i');
+            const regex = new RegExp(escapeRegExp(req.query.search), 'i');
             filter.$or = [
                 { title: regex },
                 { description: regex }
@@ -215,7 +216,7 @@ const profileController = {
         const filter = { renter: user._id };
 
         if (req.query.search) {
-            const regex = new RegExp(req.query.search, 'i');
+            const regex = new RegExp(escapeRegExp(req.query.search), 'i');
             const rentalItem = await Item.find({
                 $or: [
                     { title: regex },
@@ -375,7 +376,7 @@ const profileController = {
             const filter = { owner: user._id, status: { $in: ['active', 'Available'] } };
 
             if (req.query.search) {
-                const regex = new RegExp(req.query.search, 'i');
+                const regex = new RegExp(escapeRegExp(req.query.search), 'i');
                 filter.$or = [
                     { title: regex },
                     { description: regex }

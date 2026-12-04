@@ -54,7 +54,7 @@ const settingsController = {
                 return res.redirect('/settings/account'); 
             }
 
-            const check = await bcrypt.compare(user.password, newPassword);
+            const check = await bcrypt.compare(newPassword, user.password);
 
             if (!check) {
                 user.password = await bcrypt.hash(newPassword, saltRounds);
@@ -127,10 +127,17 @@ const settingsController = {
             const rentalIds = await Rental
                 .find({ $or: [{ lister: userId }, { renter: userId }] })
                 .distinct('_id');
+            const rentedItemIds = await Rental
+                .find({ renter: userId })
+                .distinct('item');
 
             await Review.deleteMany({ $or: [{ reviewer: userId }, { item: { $in: ownedItemIds } }]});
             await Item.deleteMany({ owner: userId });
             await Rental.deleteMany({ _id: { $in: rentalIds } });
+            await Item.updateMany(
+                { _id: { $in: rentedItemIds }, status: { $in: ['Rented', 'Returned'] } },
+                { $set: { status: 'Available' } }
+            );
             await ItemRequest.deleteMany({ requester: userId });
             await ItemRequest.updateMany({}, { $pull: { comments: { author: userId } } });
 

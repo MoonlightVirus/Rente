@@ -26,6 +26,16 @@ function dateInputValue(daysFromNow) {
 }
 
 /**
+ * Helper: escapes regular-expression metacharacters in user input so it can be
+ * searched literally. Prevents SyntaxError/ReDoS from patterns like "[".
+ * @param {string} value - raw user input
+ * @returns {string} escaped string safe to pass to new RegExp
+ */
+function escapeRegExp(value) {
+    return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
  * Helper: returns the badge label shown next to a commenter's name.
  * @param {Object} author - user document
  * @returns {string} badge label
@@ -110,5 +120,6 @@ module.exports = {
     toRequestCard,
     toRequestDetail,
     getItemSort,
-    getItemAvgRating
+    getItemAvgRating,
+    escapeRegExp
 };

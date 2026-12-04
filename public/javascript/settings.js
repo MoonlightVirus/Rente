@@ -98,11 +98,11 @@ $(document).ready(function() {
     });
 
     pwForm.on('submit', function (event) { 
+        event.preventDefault();
         var filled = passFilled();
         var validPass = isValidNewPassword(pwForm.find('#newPassword'));
 
         if (!(filled && validPass)) {
-            event.preventDefault();  
             return;
         }
 

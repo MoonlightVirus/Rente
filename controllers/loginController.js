@@ -41,7 +41,7 @@ const loginController = {
                 for(i = 0; i < errors.length; i++)
                     details[errors[i].path + 'Error'] = errors[i].msg;
     
-                res.render('landing/index', details);
+                return res.render('landing/index', details);
             }
 
             try {
