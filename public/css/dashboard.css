@@ -230,7 +230,7 @@ button {
 .table-wrap {
     max-height: 340px;
     overflow-y: auto;
-    overflow-x: hidden;
+    overflow-x: auto;
     background: #ffffff;
     border: 1px solid var(--stroke);
     border-radius: var(--radius);
@@ -245,6 +245,13 @@ table {
     border-spacing: 0;
     font-size: var(--para);
 }
+
+.rented-table .col-item { width: 18%; }
+.rented-table .col-id { width: 9%; }
+.rented-table .col-fee { width: 10%; }
+.rented-table .col-borrower { width: 14%; }
+.rented-table .col-period { width: 19%; }
+.rented-table .col-status { width: 30%; }
 
 th {
     position: sticky;
@@ -829,14 +836,53 @@ td:first-child {
 }
 
 /* Rental action buttons in dashboard table */
+.status-cell {
+    vertical-align: middle;
+}
+
+.status-cell .status {
+    margin-bottom: 6px;
+}
+
+.rental-action-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.rental-action-select {
+    max-width: 100%;
+    padding: 4px 8px;
+    font-family: "HelveticaNowDisplay", Arial, sans-serif;
+    font-size: 0.78rem;
+    color: var(--font);
+    background: #fff;
+    border: 1px solid var(--stroke);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.rental-action-select:focus {
+    outline: 2px solid rgba(85, 107, 47, 0.2);
+    border-color: var(--primary);
+}
+
+.rental-action-select.deposit-select {
+    border-color: #d4b06a;
+    background: #fffaf0;
+}
+
 .rental-action-btn {
-    display: block;
+    display: inline-flex;
     width: fit-content;
     align-items: center;
     justify-content: center;
     height: 2em;
     padding: 0 1em;
-    margin: 0.5em auto 0;
+    margin: 0;
     font-family: "HelveticaNowDisplay", Arial, sans-serif;
     font-size: 0.85rem;
     font-weight: var(--fweight-sub);

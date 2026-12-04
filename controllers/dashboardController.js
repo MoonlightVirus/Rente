@@ -64,7 +64,12 @@ function daysLeftText(dueDate) {
     if (days > 1) return `${days} Days Left`;
     if (days === 1) return `1 Day Left`;
     if (days === 0) return `Due Today`;
-    return `${Math.abs(days)} Day${Math.abs(days) === 1 ? `` : `s`} Overdue`;
+
+    let daySuffix = `s`;
+    if (Math.abs(days) === 1) {
+        daySuffix = ``;
+    }
+    return `${Math.abs(days)} Day${daySuffix} Overdue`;
 }
 
 function timeAgo(value) {
@@ -174,6 +179,10 @@ function buildMostRented(items, rentals, onlyThisMonth) {
 }
 
 const dashboardController = {
+    /**
+     * Renders the lister dashboard.
+     * GET /dashboard
+     */
     getDashboardLister: async function (req, res) {
         try {
             const user = await getCurrentUser(req);
@@ -254,7 +263,10 @@ const dashboardController = {
         }
     },
 
-    // /dashboard/renter - what the current user is borrowing
+    /**
+     * Renders the renter dashboard.
+     * GET /dashboard/renter
+     */
     getDashboardRenter: async function (req, res) {
         try {
             const user = await getCurrentUser(req);
@@ -321,14 +333,21 @@ const dashboardController = {
             res.render(`dashboard/dashboard-renter`, {
                 user: user,
                 currentRented: currentRented,
-                requests: requests.map((request) => ({
-                    id: String(request._id),
-                    title: request.title,
-                    description: request.description,
-                    offersCount: Array.isArray(request.comments) ? request.comments.length : 0,
-                    timeAgo: timeAgo(request.createdAt),
-                    isClosed: request.status === 'closed'
-                })),
+                requests: requests.map((request) => {
+                    let offersCount = 0;
+                    if (Array.isArray(request.comments)) {
+                        offersCount = request.comments.length;
+                    }
+
+                    return {
+                        id: String(request._id),
+                        title: request.title,
+                        description: request.description,
+                        offersCount: offersCount,
+                        timeAgo: timeAgo(request.createdAt),
+                        isClosed: request.status === 'closed'
+                    };
+                }),
                 spend: {
                     total: peso(spendThisMonth),
                     deposit: peso(depositHeld)
@@ -352,33 +371,68 @@ function tierForCompleted(completedCount) {
 function buildMetrics(user, rentals) {
     const completed = rentals.filter((rental) => rental.status === `completed`);
     const refunded = completed.filter((rental) => rental.depositRefunded === true).length;
-    const depositRefundRate = completed.length ? Math.round((refunded / completed.length) * 100) : 0;
+    let depositRefundRate = 0;
+    if (completed.length) {
+        depositRefundRate = Math.round((refunded / completed.length) * 100);
+    }
 
     const completedCount = completed.length;
     const tierRule = tierForCompleted(completedCount);
-    const nextRule = TIER_RULES[tierRule.tier] || null; // tier is 1-based, next is at index = tier
+    let nextRule = null; // tier is 1-based, next is at index = tier
+    if (TIER_RULES[tierRule.tier]) {
+        nextRule = TIER_RULES[tierRule.tier];
+    }
     const progressTarget = tierRule.nextAt;
-    const progressValue = progressTarget ? Math.min(completedCount, progressTarget) : completedCount;
-    const progressPercent = progressTarget ? Math.round((progressValue / progressTarget) * 100) : 100;
+
+    let progressValue = completedCount;
+    if (progressTarget) {
+        progressValue = Math.min(completedCount, progressTarget);
+    }
+
+    let progressPercent = 100;
+    if (progressTarget) {
+        progressPercent = Math.round((progressValue / progressTarget) * 100);
+    }
+
+    let verificationLabel = `Not verified`;
+    if (user.verificationDetails && user.verificationDetails.status === `verified`) {
+        verificationLabel = `PH Govt ID Verified`;
+    }
+
+    let borrowLimit = peso(tierRule.borrowLimit);
+    if (tierRule.borrowLimit === Infinity) {
+        borrowLimit = `Unlimited`;
+    }
+
+    let tierProgress = `Max tier reached`;
+    if (progressTarget) {
+        tierProgress = `${progressValue} / ${progressTarget} Rentals`;
+    }
+
+    let nextTier = `Top Tier`;
+    if (nextRule) {
+        nextTier = `${nextRule.label} Renter`;
+    }
 
     return {
         trustScore: Number(user.renterScore || 0).toFixed(1),
         reviewCount: user.reviewCount || 0,
-        verificationLabel: user.verificationDetails && user.verificationDetails.status === `verified`
-            ? `PH Govt ID Verified`
-            : `Not verified`,
+        verificationLabel: verificationLabel,
         completedRentals: completedCount,
         depositRefundRate: depositRefundRate,
         tierLabel: `${tierRule.label} Verified`,
-        borrowLimit: tierRule.borrowLimit === Infinity ? `Unlimited` : peso(tierRule.borrowLimit),
-        tierProgress: progressTarget ? `${progressValue} / ${progressTarget} Rentals` : `Max tier reached`,
+        borrowLimit: borrowLimit,
+        tierProgress: tierProgress,
         tierProgressPercent: progressPercent,
-        nextTier: nextRule ? `${nextRule.label} Renter` : `Top Tier`
+        nextTier: nextTier
     };
 }
 
 function depositPenalty(rental, lockedLabel, releasedLabel) {
-    return rental.depositRefunded === true ? releasedLabel : lockedLabel;
+    if (rental.depositRefunded === true) {
+        return releasedLabel;
+    }
+    return lockedLabel;
 }
 
 function buildAccountability(user, rentals) {
@@ -397,19 +451,36 @@ function buildAccountability(user, rentals) {
     // function will count it once per type but track records separately
     const records = [];
     lateRentals.forEach((rental) => {
-        const itemTitle = rental.item && rental.item.title ? rental.item.title : `Deleted item`;
+        let itemTitle = `Deleted item`;
+        if (rental.item && rental.item.title) {
+            itemTitle = rental.item.title;
+        }
+
         const isNotReturned = rental.status === `not_returned`;
+        let type = `Late Return`;
+        let statusClass = `review`;
+        let statusLabel = `LATE`;
+        if (isNotReturned) {
+            type = `Not Returned`;
+            statusClass = `locked`;
+            statusLabel = `NOT RETURNED`;
+        }
+
         records.push({
             itemTitle: itemTitle,
-            type: isNotReturned ? `Not Returned` : `Late Return`,
+            type: type,
             date: formatDate(rental.dueDate || rental.updatedAt || rental.createdAt),
             penalty: depositPenalty(rental, `Warning & Deposit Lock`, `Warning (Deposit Released)`),
-            statusClass: isNotReturned ? `locked` : `review`,
-            statusLabel: isNotReturned ? `NOT RETURNED` : `LATE`
+            statusClass: statusClass,
+            statusLabel: statusLabel
         });
     });
     damageRentals.forEach((rental) => {
-        const itemTitle = rental.item && rental.item.title ? rental.item.title : `Deleted item`;
+        let itemTitle = `Deleted item`;
+        if (rental.item && rental.item.title) {
+            itemTitle = rental.item.title;
+        }
+
         records.push({
             itemTitle: itemTitle,
             type: `Damage Report`,

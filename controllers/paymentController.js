@@ -1,6 +1,7 @@
 const Item = require('../models/ItemModel.js');
 const Rental = require('../models/RentalModel.js');
 const User = require('../models/UserModel.js');
+const { getRenterTier, exceedsBorrowLimit } = require('./tierHelpers.js');
 
 // Any of these means the item is already committed to another rental.
 const ACTIVE_RENTAL_STATUSES = ['approved', 'active', 'overdue', 'returned', 'not_returned'];
@@ -46,6 +47,10 @@ const tryCatch = function (tryFunc, catchFunc) {
 };
 
 const paymentController = {
+    /**
+     * Renders the payment options page.
+     * GET /payment/options/:itemId
+     */
     getPaymentOptions: tryCatch(
         async function (req, res) {
             const itemId = req.params.itemId;
@@ -65,6 +70,18 @@ const paymentController = {
 
             if(!item)
                 return res.status(404).send('Item not found');
+
+            const tier = await getRenterTier(req.userId);
+            const minTotal = (item.minDays || 1) * (item.dailyRate || 0) + (item.deposit || 0);
+            if (exceedsBorrowLimit(tier.borrowLimit, minTotal)) {
+                let borrowLimitText = 'Unlimited';
+                if (tier.borrowLimit !== Infinity) {
+                    borrowLimitText = 'PHP ' + Number(tier.borrowLimit).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                }
+                req.session.rentError = `This item exceeds your tier borrow limit (${borrowLimitText}).`;
+                return res.redirect('/item-details/' + itemId);
+            }
+
             const checkout = req.session.checkout;
             const hasMatchingCheckout = checkout && String(checkout.itemId) === String(itemId);
             const minDate = dateInputValue(0);
@@ -115,6 +132,10 @@ const paymentController = {
         }
     ),
 
+    /**
+     * Saves checkout options and redirects to payment page.
+     * POST /payment/options/:itemId
+     */
     postPaymentOptions: tryCatch(
         async function (req, res) {
             const itemId = req.params.itemId;
@@ -128,6 +149,21 @@ const paymentController = {
             if (!isValidRange(startDate, returnDate, item)) {
                 return res.status(400).send('Invalid rental dates');
             }
+
+            const start = new Date(startDate + 'T00:00:00');
+            const end = new Date(returnDate + 'T00:00:00');
+            const rentalDays = Math.max(1, Math.ceil((end - start) / 86400000) + 1);
+            const totalFee = rentalDays * (item.dailyRate || 0) + (item.deposit || 0);
+            const tier = await getRenterTier(req.userId);
+            if (exceedsBorrowLimit(tier.borrowLimit, totalFee)) {
+                let borrowLimitText = 'Unlimited';
+                if (tier.borrowLimit !== Infinity) {
+                    borrowLimitText = 'PHP ' + Number(tier.borrowLimit).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                }
+                req.session.rentError = `This rental exceeds your tier borrow limit (${borrowLimitText}).`;
+                return res.redirect('/item-details/' + itemId);
+            }
+
             const wantedTBB = req.body.tryBeforeBuy === `Try-Before-Buy`;
 
             if(wantedTBB && (item.listingType !== `Try-Before-Buy` || Number(item.tbbPrice) <= 0)){
@@ -152,6 +188,10 @@ const paymentController = {
             res.status(500).send('Error saving checkout details');
         }
     ),
+    /**
+     * Returns pricing details for an item.
+     * GET /payment/pricing/:itemId
+     */
     getItemPricing: tryCatch(
         async function (req, res){
             const item = await Item.findById(req.params.itemId).lean(); //locate where the item is thru url params
@@ -176,6 +216,10 @@ const paymentController = {
             )
         }
     ),
+    /**
+     * Renders the payment page.
+     * GET /payment/payment/:itemId
+     */
     getPaymentPayment: tryCatch(
         async function (req, res) {
             const itemId = req.params.itemId;
@@ -187,6 +231,17 @@ const paymentController = {
 
             const item = await Item.findById(itemId).populate('owner').lean();
             if (!item) return res.status(404).send('Item not found');
+
+            const tier = await getRenterTier(req.userId);
+            const minTotal = (item.minDays || 1) * (item.dailyRate || 0) + (item.deposit || 0);
+            if (exceedsBorrowLimit(tier.borrowLimit, minTotal)) {
+                let borrowLimitText = 'Unlimited';
+                if (tier.borrowLimit !== Infinity) {
+                    borrowLimitText = 'PHP ' + Number(tier.borrowLimit).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                }
+                req.session.rentError = `This item exceeds your tier borrow limit (${borrowLimitText}).`;
+                return res.redirect('/item-details/' + itemId);
+            }
 
             let listerAccounts = [];
 
@@ -215,6 +270,10 @@ const paymentController = {
         }
     ),
 
+    /**
+     * Submits a payment request and creates a rental.
+     * POST /payment/payment/:itemId
+     */
     submitPaymentRequest: tryCatch(
         async function (req, res) {
             const renterId = req.userId;
@@ -250,6 +309,17 @@ const paymentController = {
             const rentalDays = Math.max(1, rawRentalDays + 1);
             const rentalFeeTemp = rentalDays * (item.dailyRate || 0) ;
             const totalFeeTemp = rentalFeeTemp+(item.deposit || 0);
+
+            const tier = await getRenterTier(req.userId);
+            if (exceedsBorrowLimit(tier.borrowLimit, totalFeeTemp)) {
+                let borrowLimitText = 'Unlimited';
+                if (tier.borrowLimit !== Infinity) {
+                    borrowLimitText = 'PHP ' + Number(tier.borrowLimit).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                }
+                req.session.rentError = `This rental exceeds your tier borrow limit (${borrowLimitText}).`;
+                return res.redirect('/item-details/' + item._id);
+            }
+
             // Atomically claim the item so two concurrent payments cannot book it.
             const claimedItem = await Item.findOneAndUpdate(
                 { _id: item._id, status: 'Available' },
@@ -303,6 +373,10 @@ const paymentController = {
         }
     ),
 
+    /**
+     * Renders the payment terms page.
+     * GET /payment/terms
+     */
     getPaymentTerms: function (req, res) {
         res.render('payment/payment-terms');
     }

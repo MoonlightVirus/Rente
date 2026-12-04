@@ -105,7 +105,11 @@ const itemDeetsController = {
                 isOwner = true;
             }
 
+            const rentError = req.session.rentError || null;
+            delete req.session.rentError;
+
             res.render('marketplace/item-details', {
+                rentError: rentError,
                 item: {
                     id: String(item._id),
                     title: item.title,

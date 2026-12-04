@@ -542,7 +542,7 @@
 
 #rent-form{
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     width: 90%;
 }
 

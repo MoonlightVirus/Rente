@@ -86,7 +86,10 @@
             {{#unless isOwner}}
             <div id="item-rent-now">
                 <form id="rent-form" method="GET" action="/payment/options/{{item.id}}">
-                    <button id="rent-btn">Rent Item</button>                                                                                                                                                                                                                                                                                     
+                    <button id="rent-btn">Rent Item</button>
+                    {{#if rentError}}
+                    <p class="rent-error-msg" style="color: red; margin-top: 8px; font-size: 0.9rem; width: 100%;">{{rentError}}</p>
+                    {{/if}}
                 </form>
             </div>
             {{/unless}}

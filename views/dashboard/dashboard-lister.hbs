@@ -84,7 +84,15 @@
         <section>
             <h2>Current Items Rented Out</h2>
             <div class="table-wrap">
-                <table>
+                <table class="rented-table">
+                    <colgroup>
+                        <col class="col-item">
+                        <col class="col-id">
+                        <col class="col-fee">
+                        <col class="col-borrower">
+                        <col class="col-period">
+                        <col class="col-status">
+                    </colgroup>
                     <thead>
                         <tr>
                             <th>ITEM DETAILS</th>
@@ -104,11 +112,11 @@
                             <td>{{fee}}</td>
                             <td>{{borrower}}</td>
                             <td>{{period}}</td>
-                            <td>
+                            <td class="status-cell">
                                 <span class="status {{statusClass}}">{{statusLabel}}</span>
                                 {{#if isActive}}
-                                <form action="/rentals/{{rentalId}}/mark-returned" method="post" style="display:inline-flex; align-items:center; gap:6px;">
-                                    <select name="item_condition" aria-label="Item condition when returned">
+                                <form action="/rentals/{{rentalId}}/mark-returned" method="post" class="rental-action-form">
+                                    <select name="item_condition" aria-label="Item condition when returned" class="rental-action-select">
                                         <option value="not_damaged">No damage</option>
                                         <option value="damaged">Damaged</option>
                                     </select>
@@ -116,8 +124,8 @@
                                 </form>
                                 {{/if}}
                                 {{#if isReturned}}
-                                <form action="/rentals/{{rentalId}}/complete" method="post" style="display:inline-flex; align-items:center; gap:6px;">
-                                    <select name="deposit_refunded" aria-label="Deposit refund decision" required>
+                                <form action="/rentals/{{rentalId}}/complete" method="post" class="rental-action-form">
+                                    <select name="deposit_refunded" aria-label="Deposit refund decision" required class="rental-action-select deposit-select">
                                         <option value="false" {{#if depositWithholdDefault}}selected{{/if}}>Withhold deposit</option>
                                         <option value="true" {{#unless depositWithholdDefault}}selected{{/unless}}>Refund deposit</option>
                                     </select>
