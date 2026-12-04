@@ -91,16 +91,9 @@ const paymentController = {
             if (item && hasMatchingCheckout) {
                 startDate = req.session.checkout.startDate;
                 returnDate = req.session.checkout.returnDate;
-            } else {
-                startDate = minDate;
-
-                let minDays = 1;
-
-                startDate = minDate;
-                returnDate = addDays(startDate, (item.minDays||1)-1);
-            
-
-                returnDate = addDays(startDate, minDays);
+            }  else {
+            startDate = minDate;
+            returnDate = addDays(startDate, (item.minDays || 1) - 1);
             }
             let listerTemp = null;
 

@@ -2,6 +2,7 @@
 <html>
 
 <head>
+    <link rel="stylesheet" href="../../css/paymentsprites.css">
     <link rel="stylesheet" href="../../css/global-style.css">
     <link rel="stylesheet" href="../../css/marketplace-styles.css">
     <link rel="stylesheet" href="../../css/payments.css">
@@ -17,8 +18,23 @@
     <!-- Partials already being used -->
 
 
-<p><strong>Start date:</strong> {{startDate}}</p>
-<p><strong>Return date:</strong> {{returnDate}}</p>
+<div class="payment-date-grid">
+    <div class="payment-date-field">
+        <p class="payment-date-label">Start date</p>
+        <div class="payment-date-card">
+            <span class="payment-date-value">{{startDate}}</span>
+            <span class="iconWhite payment-calendar-icon" aria-hidden="true"></span>
+        </div>
+    </div>
+
+    <div class="payment-date-field">
+        <p class="payment-date-label">Return date</p>
+        <div class="payment-date-card">
+            <span class="payment-date-value">{{returnDate}}</span>
+            <span class="iconWhite payment-calendar-icon" aria-hidden="true"></span>
+        </div>
+    </div>
+</div>
     <form id="payment-form" action="/payment/payment/{{itemId}}" method="POST">
         <div class="full-body">
             <div class="full-wrapper-column">
@@ -28,7 +44,8 @@
 
                     {{#if listerAccounts.length}}
                         {{#each listerAccounts}}
-                            <div class="card-basic">
+                            <div class="card-basic lister-payment-card" data-payment-method="{{this.paymentMethod}}">
+                                <span class="paymentsprite payment-account-icon" aria-hidden="true"></span>
                                 <span class="type">{{this.paymentMethod}}</span>
                                 <p><strong>Account Name:</strong> {{this.accountName}}</p>
                                 {{#if this.accountNumber}}
@@ -37,7 +54,7 @@
                             </div>
                         {{/each}}
                     {{else}}
-                        <div class="card-basic">
+                        <div class="card-basic lister-payment-card lister-payment-empty">
                             <p>The lister has not listed any payment accounts yet. Coordinate via chat upon request.</p>
                         </div>
                     {{/if}}
