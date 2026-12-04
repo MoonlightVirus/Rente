@@ -4,6 +4,7 @@ const Review = require('../models/ReviewModel.js');
 const Rental = require('../models/RentalModel.js');
 const { displayName, avatar, timeAgo, formatDate } = require('./viewHelpers.js');
 const { dateInputValue } = require('./marketplaceHelpers.js');
+const { recalculateListerScore } = require('./ratingHelpers.js');
 
 const itemDeetsController = {
  
@@ -206,6 +207,7 @@ const itemDeetsController = {
                 reviewText: req.body.reviewText,
                 rating: rating
             });
+            await recalculateListerScore(item.owner);
             req.session.successMessage = 'Review posted successfully.';
             if (req.headers['x-requested-with'] === 'XMLHttpRequest') { 
                 res.json({ success: true }); 
